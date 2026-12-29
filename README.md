@@ -1,5 +1,7 @@
 # Slimestone-killer
 
+Related projects: the [Flying Machine DB](https://github.com/KK-mp4/fmdb) by KK-mp4 and the [Bedrock flying machine simulator](https://github.com/77Tigers/FastFlyingMachineSimulatorMCBE) by 77Tigers.
+
 A program that designs Minecraft flying machines (Java 26.3). It goes from a **graph** (which segment pushes or pulls which) to a **timing** to **real blocks**, and
 flies every result in a simulator.
 
