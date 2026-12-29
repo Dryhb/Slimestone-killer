@@ -1,6 +1,6 @@
 # All ideas, sorted (project halted 2026-12-28)
 
-Goal: a flyer faster than 5 b/s with a push limit (PL) under 16, best 12. **Best real engine above 5 b/s: 5.333 b/s at PL 16** (`search/suite/fm987_4in15_4in15_pl16.layout`).
+Goal: a flyer faster than 5 b/s with a push limit (PL) under 16, best 12. **Best real engine above 5 b/s: 5.333 b/s at PL 15** (`engine_PL15_48` in `search/imported/`, not ours). Ours: PL 16 (`search/suite/fm987_4in15_4in15_pl16.layout`).
 Start with [README.md](README.md). Measurements: [CHAINS.md](CHAINS.md), [RING.md](RING.md). Where the Discord ideas came from: `DISCORD_IDEAS.md` (kept out of git).
 
 Words: one slot = 3 gt. 5.333 b/s = 4 moves and 1 rest in 5 slots (15 gt). A chain = equal layers in a row with open ends; an engine = both ends closed.
@@ -68,3 +68,12 @@ State: **not found, and not ruled out.** (Next layer sits: forward +2 along the 
 - Rings of 5 from our own builder: nothing flies. The builder makes far heavier segments than Pingu.
 - Slime and honey in one segment in our builder: not lighter in a small test.
 - Not tested, outside what our tools know: going up or down, the 3 gt wire chain, falling blocks, boats, the 4.5 gt double sticky.
+- From PL 15 to 14, 2026-12-29: in every slot the strokes together move the moving segments' own blocks and the pistons that do not fire, so PL 14 needs at most
+  14 times the number of strokes in that slot. `engine_PL15_48` has 29 in one: it has to lose a block. Pingu's 46-block PL 16 has a single stroke of 16, so it is the best start. About 5 minutes of random search: nothing.
+- The PL 15 trick (move blocks to a lighter segment, let another stroke take a loose one) on four PL 16 machines: every change and every pair of nearby changes
+  at the heavy strokes, then random triples. `fm987` (and `fm987_v2`) go from two strokes of 16 to one with one block more (`search/pl16_step/`); no PL 15.
+  A second round from there: nothing. Starting at PL 16 with one heavy stroke, the last one did not go.
+- From `engine_PL15_48` itself (every pair of nearby changes, about 660,000 tries per run): nothing with fewer blocks, nothing at PL 14.
+- It and `fm987` laid over each other differ in 34 places (15 of them hold a piston). No mix within 6 cells of either one is better. This search does not find the
+  known PL 15 from `fm987`, so "no PL 15" from it says little.
+

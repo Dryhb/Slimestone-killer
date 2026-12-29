@@ -1,7 +1,8 @@
 # Docs: where to start (project halted 2026-12-28)
 
 **Where we stand**
-- Best real engine above 5 b/s: 5.333 b/s at **PL 16**, `search/suite/fm987_4in15_4in15_pl16.layout`. Nothing under 16 flies above 5 b/s yet.
+- Best real engine above 5 b/s: 5.333 b/s at **PL 15**, 48 blocks (not ours: `engine_PL15_48` in `search/imported/`; simulator only). Ours is PL 16. Same graph as
+  `fm987_4in15`, with the blocks spread more evenly over the segments.
 - Best lead: Pingu's backward chain, 5.333 b/s at **PL 12**. It runs in our engine, but its two ends are open, so it is not an engine.
 - No forward or sideways chain at 5.333 b/s found yet. Not ruled out.
 - Nothing is running.
