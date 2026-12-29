@@ -244,6 +244,7 @@ dialog::backdrop{background:#04080acc;backdrop-filter:blur(2px)}
 
 /* Help dialog */
 #help-dialog{width:680px}
+#propose-dialog{width:520px}
 .help-body{padding:16px;overflow-y:auto;max-height:72vh;display:grid;gap:14px}
 .help-body section h3{margin:0 0 6px;font-size:13px;color:var(--accent)}
 .help-body dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}

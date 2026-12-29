@@ -3,6 +3,7 @@
 // with the quick site's toggleable per-node (A/B/C/...) coloring and bottom gt timing table.
 
 import { exportLitematic, LITEMATIC_VERSIONS, DEFAULT_LITEMATIC_VERSION, versionCompatibility } from './litematic.js';
+import { importMachine, proposal } from './import.js';
 
 const $ = id => document.getElementById(id);
 const D = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
@@ -28,6 +29,7 @@ const TAG_OPTIONS = [
   ['search', 'Search'],
   ['catalog', 'Catalog'],
   ['Pingu-compute', 'Pingu-compute'],
+  ['imported', 'Imported'],
   ['updaters', 'Updaters'],
   ['0-tick', '0-tick'],
   ['sticky-push', 'Sticky push'],
@@ -60,6 +62,11 @@ const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(pr
 
 const speed = x => 20 * x.steps / x.c;
 const blockCount = x => x.cells.length + x.pistons.length + x.updaters.length;
+// Machines that were imported in this browser stay in it.
+const IMPORT_KEY = 'slimestone_imports_v1';
+let imported = [];
+try { imported = JSON.parse(localStorage.getItem(IMPORT_KEY) || '[]'); } catch {}
+MACHINES.push(...imported);
 const PARETO_SET = new Set();
 function computeGlobalPareto() {
   PARETO_SET.clear();
@@ -213,6 +220,8 @@ function pick(x) {
   st.textContent = m.flies ? (m.problems === 0 ? 'flies · 0 problems' : `flies · ${m.problems} rule notes`) : `snapshot mismatch`;
   st.className = 'fact ' + (m.flies ? 'ok' : 'warn');
   $('machine-note').textContent = m.note;
+  $('remove-import').hidden = !imported.includes(m);
+  $('propose-import').hidden = !(imported.includes(m) && m.source);
   $('machine-meta').innerHTML = [
     ['Cycle', `${m.c} gt`],
     ['Steps', `${m.steps} block${m.steps === 1 ? '' : 's'}`],
@@ -772,6 +781,7 @@ const PARETO_SOURCES = [
   ['search', 'Search'],
   ['catalog', 'Catalog'],
   ['Pingu-compute', 'Pingu-compute'],
+  ['imported', 'Imported'],
   ['0-tick', '0-tick'],
 ];
 
@@ -1285,6 +1295,74 @@ async function doExport(atCurrentTick) {
     st.hidden = false;
   }
 }
+
+async function importFile(file) {
+  const x = await importMachine(file);
+  let name = x.name;
+  for (let n = 2; MACHINES.some(o => o.name === name); n++) name = `${x.name}_${n}`;
+  x.name = name;
+  MACHINES.push(x);
+  imported.push(x);
+  try { localStorage.setItem(IMPORT_KEY, JSON.stringify(imported)); } catch {}
+  computeGlobalPareto();
+  location.hash = encodeURIComponent(x.name);
+  pick(x);
+}
+
+// A window with a real link: a tab that a script opens after a question may be blocked.
+$('propose-import').onclick = () => {
+  // Every imported machine can go along in the same pull request; only the one shown is ticked to begin with.
+  const all = imported.filter(x => x.source);
+  const boxes = all.map(x => {
+    const label = document.createElement('label'), box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = x === m;
+    label.style.display = 'block';
+    label.append(box, ` ${x.name}: ${x.source.text.split('\n', 1)[0]}`);
+    return { x, box, label };
+  });
+  const show = () => {
+    const chosen = boxes.filter(b => b.box.checked).map(b => b.x);
+    $('propose-open').hidden = !chosen.length;
+    const p = chosen.length ? proposal(chosen) : { file: 'none', lines: 0, fits: true, address: '' };
+    $('propose-file').textContent = `The file name: ${p.file}`;
+    $('propose-lines').textContent = `Each ticked machine: its name, the line beside it, its blocks and how it starts (${p.lines} lines in all)`;
+    $('propose-large').hidden = p.fits;
+    const copy = $('propose-copy');
+    copy.hidden = p.fits;
+    copy.textContent = 'Copy text';
+    copy.onclick = () => navigator.clipboard.writeText(p.text).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Could not copy'; });
+    $('propose-open').href = p.address;
+  };
+  boxes.forEach(b => { b.box.onchange = show; });
+  $('propose-list').replaceChildren(...boxes.map(b => b.label));
+  show();
+  $('propose-dialog').showModal();
+};
+$('open-import').onclick = () => $('import-file').click();
+$('import-file').onchange = async e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length) return;
+  const button = $('open-import'), refused = [];
+  button.disabled = true;
+  for (const [i, file] of files.entries()) {
+    button.textContent = files.length > 1 ? `Flying ${i + 1}/${files.length}…` : 'Flying…';
+    try { await importFile(file); }
+    catch (err) { refused.push(`${file.name} was not imported: ${err.message || err}`); }
+  }
+  if (refused.length) alert(refused.join('\n'));
+  button.disabled = false;
+  button.textContent = 'Import';
+};
+$('remove-import').onclick = () => {
+  imported = imported.filter(x => x !== m);
+  localStorage.setItem(IMPORT_KEY, JSON.stringify(imported));
+  MACHINES.splice(MACHINES.indexOf(m), 1);
+  computeGlobalPareto();
+  location.hash = '';
+  pick(MACHINES[0]);
+};
 
 $('run-title').onclick = openBank;
 $('open-pareto').onclick = openPareto;

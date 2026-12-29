@@ -30,12 +30,20 @@ On the website: <https://dryhb.github.io/Slimestone-killer/>. **B** opens the ba
 The layout files are in `search/suite/`. To run the website on your own computer:
 
 ```bash
-python3 -m http.server 8126 --bind 127.0.0.1 --directory web
+python3 py/serve.py
 ```
 
 Then open http://localhost:8126.
 
-The website is the plain files in `web/`. Every push to `main` publishes it on GitHub Pages ([static.yml](.github/workflows/static.yml)).
+**Import** adds a machine from a `.litematic`, `.layout` or machine `.txt` file, also on the public website: the engine runs in your browser, flies it, finds what starts it and its lowest push limit, and the page
+keeps it in your browser. The file is not sent anywhere. The engine there is `web/import.wasm`: after a change to the engine or the importer, build it again with `wasm/build.sh` (needs Rust's `wasm32-wasip1` target and
+[wasi-sdk](https://github.com/WebAssembly/wasi-sdk/releases) in `.toolchain/`) and commit it.
+
+**Add to database** (on an imported machine) opens GitHub with a new file in `search/imported/`, which the visitor proposes as a pull request. Every other imported machine can be ticked to go along, as one `.bundle` file. A check on the pull request flies it and says the push limit
+([check-machines.yml](.github/workflows/check-machines.yml)). After a merge the website makes the bank anew by itself. By hand: add `search/imported/NAME.txt` (first line `# whose it is`; from a schematic:
+`python3 py/serve.py --text FILE.litematic`).
+
+The website is the plain files in `web/`. Every push to `main` makes `web/data.js` anew from all machine files and publishes it on GitHub Pages ([static.yml](.github/workflows/static.yml)).
 
 ## Build
 
@@ -82,7 +90,7 @@ cargo test --release --manifest-path jsim/Cargo.toml --target-dir target
 | `jsim/` | Rust wrapper around the engine |
 | `tools/` | the builder, `graph-construct` and other tools |
 | `catalog/` | known machines |
-| `search/`, `flyers/` | machines found here (`search/pingu/`: Pingu's) |
+| `search/`, `flyers/` | machines found here (`search/pingu/`: Pingu's, `search/imported/`: others') |
 | `web/` | the website |
 | `cases/`, `py/` | test cases and scripts |
 | `docs/` | notes, ideas and findings |

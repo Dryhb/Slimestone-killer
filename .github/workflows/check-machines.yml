@@ -1,0 +1,57 @@
+# For pull requests that bring machines: does the engine fly them, and at which push limit? The answer is on the summary page of the run.
+name: Check machines
+on:
+  pull_request:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fly the machines that the pull request adds or changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed() { git diff --name-only --diff-filter=ACMR "$BASE...HEAD" "$@"; }
+          others=$(git diff --name-only "$BASE...HEAD" | grep -v '^search/imported/[^/]*\.\(txt\|layout\|bundle\)$' || true)
+          if [ -n "$others" ]; then
+            { echo "## Look out: this changes more than machine files"; echo '```'; echo "$others"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          files=$(changed -- 'search/imported/*.txt' 'search/imported/*.layout' 'search/imported/*.bundle')
+          [ -n "$files" ] || { echo "No machine files in this pull request." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # The importer of the main branch, so that a pull request cannot change what checks it.
+          git worktree add ../base "$BASE"
+          cargo build --release --manifest-path ../base/tools/Cargo.toml --target-dir target --bin import
+          failed=0
+          check() {
+            if result=$(timeout 120 ./target/release/import "$1" machine check 2>&1); then
+              line=$(printf '%s' "$result" | python3 -I -c 'import json,sys; m=json.load(sys.stdin); print("flies %d blocks in %d gt (%.2f b/s), push limit %d" % (m["steps"], m["c"], 20*m["steps"]/m["c"], m["limit"]))')
+            else
+              line="REFUSED: $(printf '%s' "$result" | tail -c 300 | tr '\n`' '  ')"
+              failed=1
+            fi
+            printf -- '- `%s`: %s\n' "$(printf '%s' "$2" | tr -d '`')" "$line" | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          while IFS= read -r file; do
+            case "$file" in
+              *.bundle)
+                # Each machine of a bundle goes into a file of its own, named by number: never by what the bundle says.
+                rm -rf "$RUNNER_TEMP/parts"; mkdir "$RUNNER_TEMP/parts"
+                awk -v dir="$RUNNER_TEMP/parts" '/^=== /{ if (++n > 50) exit; if (out) close(out); out = dir "/" n (/\.layout\r?$/ ? ".layout" : ".txt"); print substr($0, 5) > (dir "/" n ".name"); close(dir "/" n ".name"); printf "" > out; next } out { print > out }' "$file"
+                n=1
+                while [ -f "$RUNNER_TEMP/parts/$n.name" ]; do
+                  part="$RUNNER_TEMP/parts/$n.txt"; [ -f "$part" ] || part="$RUNNER_TEMP/parts/$n.layout"
+                  check "$part" "$file: $(cat "$RUNNER_TEMP/parts/$n.name")"
+                  n=$((n + 1))
+                done
+                [ "$n" -gt 1 ] || { echo "- \`$file\`: REFUSED: no machine in it" | tee -a "$GITHUB_STEP_SUMMARY"; failed=1; }
+                ;;
+              *) check "$file" "$file" ;;
+            esac
+          done <<< "$files"
+          exit $failed

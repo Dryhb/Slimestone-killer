@@ -1,53 +1,8 @@
 //! Writes `web/data.js`: every machine that has a graph, for the page `web/index.html`. Our own flyers first, then the known ones that the importer reads.
 use jsim::Machine;
 use slimestone_tools::catalog;
-use slimestone_tools::construct::{import::watched, layout::{Kind, Layout}};
-
-fn one(name: &str, note: &str, kind: &str, layout: &Layout) -> String {
-    let w = &layout.world;
-    let words: Vec<String> = w.segments.iter().map(|s| (0..w.c).map(|t| if s.back.has(t as usize) { '-' } else if s.goes(t) { '1' } else { '0' }).collect()).collect();
-    let loads = layout.loads();
-    let lengths: Vec<i32> = (0..w.segments.len()).map(|s| {
-        let xs: Vec<i32> = layout.cells.iter().filter(|c| c.segment == s).map(|c| c.x).collect();
-        if xs.is_empty() { 0 } else { xs.iter().max().unwrap() - xs.iter().min().unwrap() + 1 }
-    }).collect();
-    let cells: Vec<_> = layout.cells.iter().map(|c| {
-        let (kind, face) = match c.kind {
-            Kind::Glue => (if w.slime[c.segment] { "slime" } else { "honey" }, 0),
-            Kind::Observer(d) => ("observer", d),
-            Kind::Idle(d, sticky) => ("idle", d + if sticky { 6 } else { 0 }),
-            Kind::Redstone => ("redstone", 0),
-            Kind::Stone => ("sandstone", 0),
-            Kind::Lamp => ("redstone_lamp", 0),
-            Kind::Glass => ("glass", 0),
-            Kind::Terracotta => ("terracotta", 0),
-        };
-        format!("[{kind:?},{},{face},{},{},{}]", c.segment, c.x, c.lane.0, c.lane.1)
-    }).collect();
-    let pistons: Vec<_> = w.pistons.iter().zip(&layout.pistons).map(|(q, &((y, z), x))| {
-        let r = &q.roles[0];
-        let moves: Vec<usize> = r.track.moves.iter().collect();
-        let back: Vec<usize> = r.track.back.iter().collect();
-        let shots: Vec<[i32; 2]> = r.shots.iter().map(|s| [s.fire, s.back() - s.fire]).collect();
-        let by: Vec<usize> = r.sources(q.victim, r.shots[0]).map_or(vec![], |s| s.iter().collect());
-        format!(r#"{{"victim":{},"pull":{},"sticky":{},"leaves":{},"face":{},"at":[{},{y},{z}],"moves":{moves:?},"back":{back:?},"shots":{shots:?},"by":{by:?}}}"#,
-            q.victim, q.sticky, q.sticky || q.leaves, q.leaves, u8::from(q.face != 1), x + r.x)
-    }).collect();
-    let updaters: Vec<_> = layout.updaters.iter().map(|u| format!(r#"{{"of":{},"face":{},"sticky":{},"at":[{},{},{}]}}"#, u.of, u.face, u.sticky, u.x, u.lane.0, u.lane.1)).collect();
-    let zero = w.pistons.iter().flat_map(|q| &q.roles[0].shots).any(|s| s.zero());
-    let backward = w.segments.iter().any(|s| !s.back.is_empty());
-    let leaves = w.pistons.iter().any(|q| q.leaves);
-    let mut tags: Vec<&str> = vec![kind];
-    if kind == "pingu" { tags = vec!["Pingu-compute"]; }
-    if !layout.updaters.is_empty() { tags.push("updaters"); }
-    if zero { tags.push("0-tick"); }
-    if leaves { tags.push("sticky-push"); }
-    if backward { tags.push("backward"); }
-    let probs = layout.problems();
-    let slime: Vec<bool> = w.slime.clone();
-    format!(r#"{{"name":{name:?},"note":{note:?},"kind":{kind:?},"tags":{tags:?},"c":{},"steps":{},"limit":{},"loads":{loads:?},"lengths":{lengths:?},"slime":{slime:?},"flies":{},"problems":{},"words":{words:?},"cells":[{}],"pistons":[{}],"updaters":[{}]}}"#,
-        w.c, w.steps(), layout.limit(), layout.broken().is_none(), probs.len(), cells.join(","), pistons.join(","), updaters.join(","))
-}
+use slimestone_tools::construct::{import::watched, layout::Layout};
+use slimestone_tools::entry::{brought, entry, measure, parts};
 
 fn main() {
     let root = catalog::folder().join("..");
@@ -58,11 +13,11 @@ fn main() {
         files.sort();
         for file in files {
             let layout = Layout::read(&std::fs::read_to_string(&file).expect("a file")).expect("a layout");
-            out.push(one(&file.file_stem().unwrap_or_default().to_string_lossy(), note, kind, &layout));
+            out.push(entry(&file.file_stem().unwrap_or_default().to_string_lossy(), note, kind, &layout, None));
         }
     }
     for known in catalog::all().expect("the catalog").iter().filter(|k| k.flat() && k.in26 && k.file.is_some() && k.blocks < 200) {
-        if let Ok(w) = known.machine().and_then(|m| watched(&m, 12)) { out.push(one(&known.title(), &format!("fmdb catalog, {} {}", known.who, known.date), "catalog", &w.layout)); }
+        if let Ok(w) = known.machine().and_then(|m| watched(&m, 12)) { out.push(entry(&known.title(), &format!("fmdb catalog, {} {}", known.who, known.date), "catalog", &w.layout, None)); }
     }
     // Pingu's machines, as blocks and their start. The page shows the PL that the engine needs, which is in the name (or given below).
     let mut pingu: Vec<_> = std::fs::read_dir(root.join("search/pingu")).map(|all| all.map(|f| f.expect("a file").path()).filter(|p| p.extension().is_some_and(|e| e == "txt")).collect()).unwrap_or_default();
@@ -74,10 +29,42 @@ fn main() {
             Ok(w) => {
                 let l = &w.layout;
                 let short = format!("pingu_{}in{}_pl{pl}_{}b", l.world.steps(), l.world.c, l.cells.len() + l.pistons.len() + l.updaters.len());
-                let entry = one(&short, &format!("by Pingu, {name}"), "pingu", l);
-                out.push(entry.replacen(&format!("\"limit\":{},", w.layout.limit()), &format!("\"limit\":{pl},"), 1));
+                out.push(entry(&short, &format!("by Pingu, {name}"), "pingu", l, Some(pl)));
             }
             Err(why) => eprintln!("{name}: {why}"),
+        }
+    }
+    // Machines of others that are kept in the bank (they come as pull requests): a machine file, a layout, or a bundle of them. The first line of a
+    // machine says what it is: "# ...". A bad one is named and left out: it must not stop the website.
+    let mut others: Vec<_> = std::fs::read_dir(root.join("search/imported")).map(|all| all.map(|f| f.expect("a file").path()).filter(|p| p.extension().is_some_and(|e| e == "txt" || e == "layout" || e == "bundle")).collect()).unwrap_or_default();
+    others.sort();
+    for file in others {
+        let stem = file.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+        let ending = file.extension().unwrap_or_default().to_string_lossy().into_owned();
+        let machines = match std::fs::read_to_string(&file).map_err(|e| e.to_string()).and_then(|text| parts(&stem, &ending, &text)) {
+            Ok(machines) => machines,
+            Err(why) => { eprintln!("{stem}: {why}"); continue; }
+        };
+        for (name, is_layout, text) in machines {
+            let one = std::panic::catch_unwind(|| {
+                let note = text.lines().next().and_then(|l| l.strip_prefix("# ")).unwrap_or("imported");
+                let (_, pl, layout) = measure(&brought(&text, is_layout)?)?;
+                // Two machines with one name could not both be picked on the page.
+                let mut own = name.clone();
+                for n in 2.. {
+                    let made = entry(&own, note, "imported", &layout, Some(pl));
+                    let head = &made[..made.find(",\"note\"").unwrap_or(made.len())];
+                    if !out.iter().any(|e| e.starts_with(head)) {
+                        return Ok::<_, String>(made);
+                    }
+                    own = format!("{name}_{n}");
+                }
+                unreachable!()
+            });
+            match one.unwrap_or_else(|_| Err("the engine could not read it".into())) {
+                Ok(entry) => out.push(entry),
+                Err(why) => eprintln!("{name}: {why}"),
+            }
         }
     }
     let path = root.join("web/data.js");
