@@ -13,7 +13,8 @@ fn main() {
         files.sort();
         for file in files {
             let layout = Layout::read(&std::fs::read_to_string(&file).expect("a file")).expect("a layout");
-            out.push(entry(&file.file_stem().unwrap_or_default().to_string_lossy(), note, kind, &layout, None));
+            // The PL that it says is the one that the engine needs: what the graph alone says can be one too low.
+            out.push(entry(&file.file_stem().unwrap_or_default().to_string_lossy(), note, kind, &layout, layout.actual_limit()));
         }
     }
     for known in catalog::all().expect("the catalog").iter().filter(|k| k.flat() && k.in26 && k.file.is_some() && k.blocks < 200) {
