@@ -11,7 +11,7 @@ fn main() {
         let (w, mut sim) = (&l.world, Sim::new());
         println!("== {file}: {} gt, problems {:?}", w.c, l.problems());
         for start in 0..w.c {
-            l.snapshot(start).load(&mut sim, [0; 3], 12.max(l.limit())).expect("it fits");
+            l.snapshot(start).load(&mut sim, [0; 3], 12.max(l.room())).expect("it fits");
             for t in start..start + CYCLES * w.c {
                 if let Err(stop) = sim.tick() { println!("start {start} tick {t}: {stop}"); continue 'file; }
                 let got: BTreeSet<(Pos, bool)> = sim.strokes().iter().map(|s| (s.piston, s.extends)).collect();

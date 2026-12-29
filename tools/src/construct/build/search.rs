@@ -302,7 +302,7 @@ impl Builder<'_> {
             }
             return None;
         }
-        let ok = layout.flies(layout.limit().max(GAME), 1, 4);
+        let ok = layout.flies(layout.room().max(GAME), 1, 4);
         if !ok {
             return None;
         }

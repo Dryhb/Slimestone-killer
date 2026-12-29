@@ -348,7 +348,7 @@ impl Layout {
 
     /// Smallest push limit at which the layout actually flies in `jsim` (may be below worst-case `limit()` when simultaneous moves share pistons).
     pub fn actual_limit(&self) -> Option<usize> {
-        let top = self.limit();
+        let top = self.room();
         if !self.flies(top.max(1), 2, 16) {
             return None;
         }
@@ -370,7 +370,7 @@ impl Layout {
     /// Why nobody should get to see this flyer, if it does not fly in the engine. Only that counts: the tables are more careful than the game, and they
     /// just give the reason.
     pub fn broken(&self) -> Option<String> {
-        (!self.goes_on(self.limit().max(GAME), 4, 20)).then(|| self.problems().into_iter().chain(self.early()).next().unwrap_or_else(|| "no reason found".into()))
+        (!self.goes_on(self.room().max(GAME), 4, 20)).then(|| self.problems().into_iter().chain(self.early()).next().unwrap_or_else(|| "no reason found".into()))
     }
 
     /// All blocks at rest, where they are at tick t of the cycle. None if two are in one place.
@@ -403,7 +403,7 @@ impl Layout {
     /// Something that a player can build and set off, which then flies along +x at the speed of this layout. None if nothing does. If one thing is not
     /// enough, as pistons act in two places at once, then a second one some ticks later.
     pub fn machine(&self) -> Option<Machine> {
-        let (mut sim, limit, c, step) = (Sim::new(), self.limit().max(GAME), self.world.c, self.world.steps());
+        let (mut sim, limit, c, step) = (Sim::new(), self.room().max(GAME), self.world.c, self.world.steps());
         let mut good = |machine: &Machine| {
             [[0, 0, 0], [1000, 7, -350], [-513, -41, 222], [77, 90, 1001], [-2048, 3, -999]].into_iter().all(|by| {
                 let fate = jsim::fate(&mut sim, &machine.moved(by), limit, 8 * c + 100, 2);
@@ -441,7 +441,7 @@ impl Layout {
 
     /// The blocks at rest of tick t, and power from outside for every piston that should fire and does not, until all goes by itself.
     fn helped(&self, t: i32) -> Option<Machine> {
-        let (mut sim, limit, c, w) = (Sim::new(), self.limit().max(GAME), self.world.c, &self.world);
+        let (mut sim, limit, c, w) = (Sim::new(), self.room().max(GAME), self.world.c, &self.world);
         let mut machine = self.built(t)?;
         let at = |q: usize, t: i32| { let ((y, z), x) = self.pistons[q]; [x + w.pistons[q].roles[0].at(t), y, z] };
         // Those that are out by now, so that they pull in time.

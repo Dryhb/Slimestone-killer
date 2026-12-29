@@ -343,11 +343,27 @@ impl Layout {
         self.loads().into_iter().max().unwrap_or(0)
     }
 
-    /// The most blocks that each segment moves at once: itself and the pistons it carries.
+    /// A push limit that is surely enough to run it in the engine: every stroke counts all that it could take. `limit` may say less than the engine
+    /// needs, where it guesses wrong which stroke takes a shared block.
+    pub fn room(&self) -> usize {
+        self.counted.clone().unwrap_or_else(|| self.most_loads()).into_iter().max().unwrap_or(0)
+    }
+
+    /// The most blocks that each segment moves at once, as the engine will have it. Every block moves once a tick: what several strokes reach is taken
+    /// by one of them. Pushes move before pulls, and among strokes of one kind it is shared out as evenly as it goes.
     pub fn loads(&self) -> Vec<usize> {
         if let Some(loads) = &self.counted {
             return loads.clone();
         }
+        // Where a piston may do one of several things, who takes it is open: then all of them count it.
+        if self.world.pistons.iter().any(|q| q.roles.len() > 1) {
+            return self.most_loads();
+        }
+        super::loads::strokes(self)
+    }
+
+    /// Per segment: the most blocks that it could move, with every piston that any of its blocks touches.
+    fn most_loads(&self) -> Vec<usize> {
         let mut own = vec![0; self.world.segments.len()];
         for cell in &self.cells {
             own[cell.segment] += 1;

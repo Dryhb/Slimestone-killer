@@ -229,7 +229,7 @@ pub fn convert(options: &Options) {
 pub fn fly(options: &Options) {
     for file in options.from(0) {
         let layout = match open(file) { Ok(layout) => layout, Err(reason) => { println!("skip {reason}"); continue; } };
-        let (limit, flies) = (layout.limit().max(super::LIMIT), |limit| layout.flies(limit, 16, 30));
+        let (limit, flies) = (layout.room().max(super::LIMIT), |limit| layout.flies(limit, 16, 30));
         let start = layout.machine().map_or("no way found to start it from rest".into(), |machine| format!("starts by {:?}{}", machine.start, machine.later.iter().map(|(at, t)| format!(", {t:?} after {at} gt")).collect::<String>()));
         println!("{file}: every {} gt, {} moves, PL {}, {} problems, {}, {start}", layout.world.c, layout.world.steps(), layout.limit(), layout.problems().len(), if flies(limit) { "flies" } else { "DOES NOT FLY" });
         if let Some((tick, cell)) = layout.stray(limit, 4) { println!("   after tick {tick} this is not where it should be: {cell:?}"); }
