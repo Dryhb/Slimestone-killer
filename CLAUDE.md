@@ -44,6 +44,7 @@ PROGRESS.md and BLOCK_BUILDING_PLAN.md are dated notes: check counts and file na
 - `web/data.js` is generated: edit `tools/src/bin/site.rs`, never the data. It reads `flyers/`, `search/{suite,ring,best,pingu}` and `catalog/`.
 - Rebuild `target/release/site` before you run it. An old binary drops what newer code adds.
 - Serve it with the `graphs` entry of `.claude/launch.json` (port 8126).
+- `./publish.sh` puts `web/` on GitHub Pages for everyone to see. Run it only when the user asks.
 
 ## Do not edit by hand
 

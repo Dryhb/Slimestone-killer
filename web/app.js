@@ -420,19 +420,12 @@ function renderGraph() {
 
   svg.querySelectorAll('.body').forEach(el => {
     const s = +el.dataset.seg;
-    el.addEventListener('pointerenter', () => { hoverSeg = s; renderGraph(); });
-    el.addEventListener('pointerleave', () => { hoverSeg = null; renderGraph(); });
     el.addEventListener('pointerdown', e => {
       e.stopPropagation();
       const pt = svgPoint(svg, e);
       dragNode = { s, start: pt, orig: P[s].slice(), moved: false };
       svg.setPointerCapture(e.pointerId);
     });
-  });
-  svg.querySelectorAll('[data-arrow-hit]').forEach(el => {
-    const idx = +el.dataset.arrowHit;
-    el.addEventListener('pointerenter', () => { hoverArrow = idx; renderGraph(); });
-    el.addEventListener('pointerleave', () => { hoverArrow = null; renderGraph(); });
   });
 }
 
@@ -1329,8 +1322,36 @@ $('canvas').addEventListener('wheel', e => {
 
 // Graph node drag & pan/zoom
 const board = $('board');
+// Hover is followed here, not on the nodes and arrows: every redraw replaces them, so they would never hear that the mouse left.
+let mutedPart = null; // the part that was clicked away: no hover highlight until the mouse leaves it
+const partAt = el => {
+  const node = el.closest('.body'), arrow = el.closest('[data-arrow-hit]');
+  return node ? `n${node.dataset.seg}` : arrow ? `a${arrow.dataset.arrowHit}` : null;
+};
+function setHover(part) {
+  if (part !== mutedPart) mutedPart = null;
+  const shown = part === mutedPart ? null : part;
+  const seg = shown?.[0] === 'n' ? +shown.slice(1) : null;
+  const arrow = shown?.[0] === 'a' ? +shown.slice(1) : null;
+  if (seg === hoverSeg && arrow === hoverArrow) return;
+  hoverSeg = seg;
+  hoverArrow = arrow;
+  renderGraph();
+}
+function select(s) {
+  selectedSeg = s;
+  updateSegInfo();
+  renderGraph();
+  renderTimingTable();
+}
+board.addEventListener('pointerleave', () => setHover(null));
 board.addEventListener('pointerdown', e => {
-  if (e.target === board) {
+  const part = partAt(e.target);
+  if (part) { // an arrow: nodes keep their press to themselves
+    mutedPart = part;
+    setHover(part);
+    select(null);
+  } else if (e.target === board) {
     panning = { x: e.clientX, y: e.clientY, orig: { ...graphPan } };
     board.classList.add('panning');
     board.setPointerCapture(e.pointerId);
@@ -1347,14 +1368,21 @@ board.addEventListener('pointermove', e => {
     graphPan.x = panning.orig.x + (e.clientX - panning.x) / r.width * 500;
     graphPan.y = panning.orig.y + (e.clientY - panning.y) / r.height * 400;
     renderGraph();
+  } else {
+    setHover(partAt(e.target));
   }
 });
-board.addEventListener('pointerup', () => {
+board.addEventListener('pointerup', e => {
   if (dragNode && !dragNode.moved) {
-    selectedSeg = selectedSeg === dragNode.s ? null : dragNode.s;
-    updateSegInfo();
-    renderGraph();
-    renderTimingTable();
+    if (selectedSeg === dragNode.s) {
+      mutedPart = `n${dragNode.s}`;
+      setHover(mutedPart);
+      select(null);
+    } else {
+      select(dragNode.s);
+    }
+  } else if (panning && selectedSeg != null && Math.hypot(e.clientX - panning.x, e.clientY - panning.y) < 4) {
+    select(null); // a click on empty space
   }
   dragNode = null;
   panning = null;

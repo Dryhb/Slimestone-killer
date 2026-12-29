@@ -27,6 +27,25 @@ python3 -m http.server 8126 --bind 127.0.0.1 --directory web
 
 Then open http://localhost:8126. **B** opens the bank of machines (3D view, carry graph, timing table, `.litematic` export), **P** the chart of speed against push limit.
 
+## Put it on GitHub Pages
+
+The website is plain files, with nothing to build or test. `./publish.sh` pushes only `web/`, as last committed, to the branch `gh-pages`; the rest of the project stays on your computer. GitHub Pages is free for a public repository.
+
+1. Make an empty public repository on github.com.
+2. Tell git where it is (once):
+
+```bash
+git remote add pages git@github.com:YOUR-NAME/REPOSITORY.git
+```
+
+3. Publish, and again after every change you commit:
+
+```bash
+./publish.sh
+```
+
+4. Once: in the repository's *Settings → Pages*, choose *Deploy from a branch*, then `gh-pages` and `/ (root)`. The site is then at `https://YOUR-NAME.github.io/REPOSITORY/`.
+
 ## Build
 
 You need Rust, `gcc` and Python 3. `env.sh` uses a Rust toolchain in `.toolchain/`, which is not in git: without one, use your own `cargo` and skip the first line.
