@@ -1,0 +1,6 @@
+1 0 0 piston sticky=0 facing=up extended=0
+0 1 0 slime_block
+1 1 0 slime_block
+2 1 0 piston sticky=1 facing=down extended=0
+1 2 0 redstone_block
+0 3 0 piston sticky=1 facing=down extended=0

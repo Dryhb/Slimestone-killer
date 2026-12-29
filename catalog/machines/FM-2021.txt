@@ -1,0 +1,28 @@
+0 0 0 honey_block
+1 0 0 honey_block
+2 0 0 honey_block
+3 0 0 glass
+0 1 0 honey_block
+2 1 0 piston sticky=0 facing=up extended=0
+3 1 0 piston sticky=0 facing=up extended=0
+0 2 0 honey_block
+1 3 0 observer facing=west powered=0
+2 3 0 sandstone
+0 4 0 piston sticky=1 facing=down extended=0
+1 4 0 honey_block
+2 4 0 honey_block
+3 4 0 honey_block
+4 4 0 honey_block
+5 4 0 glass
+2 5 0 piston sticky=0 facing=up extended=0
+3 5 0 piston sticky=0 facing=east extended=0
+5 5 0 glass
+1 6 0 observer facing=east powered=0
+5 6 0 glass
+1 7 0 honey_block
+2 7 0 honey_block
+3 7 0 sandstone
+4 7 0 observer facing=east powered=0
+3 8 0 honey_block
+4 8 0 honey_block
+power 0 4 0 4

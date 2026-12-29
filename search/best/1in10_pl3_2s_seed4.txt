@@ -1,0 +1,7 @@
+32769 32768 32768 slime_block
+32768 32768 32769 slime_block
+32769 32769 32768 observer facing=north powered=0
+32768 32769 32769 observer facing=south powered=0
+32768 32768 32768 piston sticky=0 facing=east extended=0
+32769 32768 32769 piston sticky=1 facing=west extended=0
+fire 32768 32769 32769

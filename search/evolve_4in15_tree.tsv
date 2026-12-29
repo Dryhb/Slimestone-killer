@@ -1,0 +1,91 @@
+4	15	101	6	A>C 4, A>E 3, B<D 4, C<A 3, D>A 1, D>B 4, E<A 1, E>F 3, F<E 1		no timing				
+4	15	101	4	A>B 1, A<C 1, A>D 1, B<A 2, C>B 2, C>D 1, C<D 2, D<A 2, D>B 1, D>C 2, D<C 1		no timing				
+4	15	101	5	A>B 1, A<C 1, A>D 2, A<D 1, A<E 2, B>A 1, B<A 1, B>C 2, B<C 1, B>E 1, C>B 1, C<B 2, D>A 1, D<A 1, D>E 1, E>D 1		no timing				
+4	15	101	8	A>D 1, A<D 1, A>F 1, A<G 1, B>E 1, B>F 2, B>H 1, C<B 1, C<E 1, D>A 1, D<F 1, D<G 1, D>H 1, E<A 2, E>C 1, E<C 1, E<H 2, F>C 1, F<G 1, G<B 1, G>C 1, G<D 1, G>E 1, H<A 1, H>B 1, H<B 1, H>D 1, H>E 1, H>G 1		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C<B 1, C<D 1, D<A 1, D<B 2	23.00	not built				
+4	15	101	4	A>C 4, B<D 4, C<A 3, D>A 1, D>B 4	27.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C>B 1, C<D 1, D<A 1, D>B 1, D>C 1	37.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C<A 1, C<B 1, C<D 1, D<A 1, D<B 2	24.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C>B 1, C<D 1, D<A 1, D<B 2	24.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 2, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, D<A 1, D>B 1, D>C 1	24.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C<B 1, C<D 1, D<A 1, D>B 1, D<B 1	25.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 1, B<C 2, B>D 1, B<D 2, C>A 1, C<B 1, D<A 1, D<B 2	24.00	not built				
+4	15	101	10	A<C 1, A<E 1, A<I 1, B<D 1, B<I 1, B>J 1, C>A 1, C>B 1, C>D 1, C>E 1, C<G 1, D<A 1, D>G 1, D>H 1, D<J 1, E>A 1, E>D 2, E>F 1, E<F 1, E>H 1, E>I 1, E<I 1, E>J 1, F<A 1, F>C 1, F>E 1, F>G 1, G<B 1, G>F 1, G>H 1, G>J 1, H<B 1, H>E 1, H<G 1, I<C 1, I<F 1, I>H 1, J<B 1, J>C 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 2, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1, D>C 1	24.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>B 1, C<D 1, D>A 1, D<A 1, D<B 2	24.00	not built				
+4	15	101	4	A<B 2, A>D 1, A<D 1, B<A 2, B>C 1, B<C 1, B>D 1, C>A 2, C>B 1, C<B 1, C>D 1, D>C 2		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 2, B>C 2, B<C 1, B>D 1, B<D 2, C>A 1, C<B 1, D<A 1, D<B 2	38.00	not built				
+4	15	101	4	A>B 1, A<C 1, A<D 1, B<A 1, B>C 2, B<C 1, B>D 2, C>A 2, C>B 1, C<D 1, D<A 1, D<B 2	37.00	not built				
+4	15	101	5	A>B 1, A>C 1, A<D 2, A>E 1, A<E 2, B>A 1, B>C 1, C>A 1, C<B 1, C<E 1, D<C 1, E<A 2, E>B 1, E<B 1, E>C 1, E>D 2		no timing				
+4	15	101	4	A<B 2, A>D 1, A<D 1, B<A 2, B>C 1, B<C 1, B>D 1, C>A 2, C>B 2, C<D 1, D>C 1, D<C 1	39.00	not built				
+4	15	101	9	A>E 1, B>A 1, B>D 1, B<F 1, C<A 1, C>G 1, C>H 1, D>B 1, D>E 1, E>B 1, E<B 1, E<C 1, E>D 1, E<D 1, E>G 1, E>H 1, E<I 1, F>H 1, F>I 1, F<I 1, G<B 1, G>C 3, G<E 1, G>F 1, G<F 2, H<A 1, H<D 1, H>G 1, H<G 1, H>I 1, I<A 1, I>E 1, I>H 1		no timing				
+4	15	101	5	A<B 2, A<C 1, A>D 2, A<E 1, B<A 1, B>C 1, B<C 1, B>D 1, B<D 1, B>E 1, B<E 1, C>A 1, D<A 1, D>B 1, D>C 1, D>E 1, E>A 1, E<B 1	25.00	not built				
+4	15	101	12	A>J 1, A<J 1, A<K 1, A<L 1, B<L 1, C<D 1, C<E 1, C>F 1, C<F 1, C>G 1, C<I 2, D<F 1, D>J 1, D<J 1, E>D 1, E>H 1, E<I 1, E<L 1, F>B 1, G>A 1, G<A 2, G<C 2, G>H 1, H<D 1, H>E 1, H<G 1, H<K 2, H>L 1, I>B 1, I<G 1, I<K 1, J<A 1, J>C 1, J<C 1, J>D 1, J<F 1, J>H 1, J<I 1, K>B 1, K<E 2, L>B 1, L<G 1, L<H 1		no timing				
+4	15	101	11	A<B 1, A>E 1, A>F 1, A<G 1, A<J 1, B>E 1, B>F 1, B<J 1, C>D 1, C<H 1, D<B 1, D<C 1, D>G 1, D<I 1, D<J 1, D<K 1, E>D 2, E>G 1, E<I 1, F>J 1, G<A 1, G>B 1, G>C 1, G>I 1, G<K 1, H<A 1, H<F 1, H<G 1, H>K 1, I>B 1, I>C 1, I>E 1, I<F 1, I>H 1, J<C 1, J<E 1, J<H 1, J>K 1, K>A 2, K>D 1, K>H 1, K>I 1		no timing				
+4	15	101	4	A<B 2, A>D 1, A<D 1, B<A 2, B>C 1, B<C 1, B>D 1, C>A 2, C>B 1, C<B 1, C<D 1, D>C 2	25.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, B>C 1, B<C 1, B>D 2, C>A 2, C<B 1, C<D 1, D<A 2, D>B 1, D>C 1	24.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1, D>C 1	23.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 2, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1	24.00	not built				
+4	15	101	7	A>E 1, A>F 1, B<A 1, B<C 1, B>D 1, B<D 1, B<F 1, C>B 1, C<E 1, C<F 1, C<G 2, D<A 1, D>E 1, D>G 1, E>B 1, E<B 1, E<D 2, F>A 1, F>C 2, F<E 1, F<G 1, G<A 1, G>B 1, G<C 1, G>F 1	30.00	not built				
+4	15	101	9	A>G 1, A>H 1, B<A 1, B>D 2, B<E 1, B>F 1, B>G 1, C<A 1, C<E 1, C<F 1, C>G 1, C<G 1, C>H 2, C>I 1, D<B 1, D<C 1, D<F 1, D>I 1, E<B 2, E>C 1, F>A 1, F>C 1, F<D 1, F>E 1, F>I 1, F<I 1, G>C 1, G<E 1, H>A 1, I>B 1, I<D 1, I>F 1, I>H 1		no timing				
+4	15	101	11	A<C 1, A<E 1, A<G 1, B>F 1, B>G 1, B<K 1, C>B 1, D>B 1, D>C 1, D<C 1, D<F 1, D>H 2, D<K 1, E>D 1, E<D 1, F>A 1, F<A 1, G<H 1, G>J 1, H>D 1, H>F 1, H>I 1, H<I 1, I<A 1, I>E 1, I<E 1, I>J 3, I<K 1, J>A 1, J<B 1, J>D 1, J>E 1, J>G 2, J>I 1, J<I 1, J<K 1, K>B 1, K<C 1, K<F 1, K<H 1		no timing				
+4	15	101	9	A>B 1, B<C 1, B>F 1, B<H 1, B<I 1, C<A 1, C>D 1, C<E 1, C>F 1, D<A 1, D>C 1, D>G 1, D>H 1, D>I 1, E>B 2, E<C 1, E>H 1, F>D 1, F<D 1, F>E 1, F<E 1, F>G 1, F<I 1, G>C 1, G<F 1, G>H 1, G>I 1, H<A 1, H>E 1, H>F 1, H>G 1, H<G 1, I>A 1, I<B 1, I<D 1		no timing				
+4	15	101	8	A>E 1, A<F 1, B>A 1, B>C 1, B<E 1, B>F 2, B>G 1, C<B 1, C<G 1, D>A 1, D<C 1, D<E 1, D<F 1, D<H 1, E>A 1, E>B 1, E<B 1, E>D 1, E>G 1, F>A 1, F<B 1, F<D 1, F>H 1, G>C 1, G>D 1, G<D 1, G>E 1, G>H 1, G<H 1, H<C 1, H<G 1		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C<B 2, C<D 1, D<A 1, D<B 1	24.00	not built				
+4	15	101	12	A>B 1, A<D 1, A>E 1, A>L 2, B<A 1, B>G 1, C<D 2, C>H 1, C>I 1, C>J 1, D<A 2, D>I 1, E>F 1, E>J 1, E>L 1, F<C 1, F>G 1, F>H 1, F>I 1, F>K 2, F<L 1, G>I 1, H>D 1, H<F 1, H>J 1, H<J 1, I<A 1, I>F 1, J<B 2, J<C 2, J>E 2, J>H 1, J>K 1, K<E 1, L>B 1, L>C 1, L>F 1, L>G 1, L<G 1, L<H 1, L>K 1		no timing				
+4	15	101	4	A>B 1, A<B 1, A>C 1, A<C 1, A>D 1, B<A 1, B<C 1, B>D 2, C>A 2, C<B 1, C<D 1, D<A 1, D>B 1, D>C 1	40.00	not built				
+4	15	101	4	A>B 1, A<B 1, A>C 1, B>A 1, B<A 1, B<C 2, B<D 1, C>B 1, C>D 1, C<D 2, D>A 1, D<A 1, D<B 1, D>C 1	24.00	not built				
+4	15	101	4	A>B 1, A<B 2, A>C 1, A<C 2, A>D 1, A<D 1, B<A 2, B>C 1, B>D 1, C>A 1, C<B 1, C<D 1, D>A 1	24.00	not built				
+4	15	101	5	A<B 1, A>C 1, A<D 1, A<E 1, B<A 1, B>C 1, B<D 1, C>B 1, C<D 1, C>E 1, D>A 1, D<B 2, D<E 2, E>A 1, E<A 1, E>C 1, E<C 1, E>D 1	26.00	not built				
+4	15	101	6	A<B 2, A<C 1, A<D 1, A>E 1, A<E 1, A>F 2, A<F 1, B>A 1, B<A 1, B>C 2, B<D 1, B>F 1, C>B 1, C>E 1, C<E 1, D>A 1, E>A 1, E<B 1, E<D 2, F>C 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 2, B<A 1, B>C 1, B<C 1, B<D 1, C>A 1, C<A 1, C<B 1, C<D 1, D<A 1, D>B 1, D>C 1	24.00	not built				
+4	15	101	5	A<B 1, A<C 1, A<D 1, A<E 1, B>A 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, B>E 1, B<E 1, C>A 1, C>B 1, C<D 1, C<E 1, D<B 1, E<A 1, E<B 1	27.00	not built				
+4	15	101	7	A<B 1, A<D 2, B<A 2, B>E 1, B<E 1, B<F 1, B>G 2, C<D 1, C>G 1, D<A 1, D>B 3, D<C 1, D>E 1, D>F 1, D<F 1, E<C 2, E>D 1, E<G 1, F<C 1, F<E 1, G<A 1, G<F 1	29.00	not built				
+4	15	101	6	A>B 1, A>D 1, A>E 1, A<E 1, B<C 1, B>F 1, C<A 1, C<D 1, C>E 2, D>A 1, D<B 2, D>F 1, D<F 1, E<A 1, E>C 1, E<F 1, F<A 1, F<B 1, F<C 2, F>D 1, F<D 1	28.00	not built				
+4	15	101	5	A<B 1, B>A 1, B>C 2, B<C 1, B>D 1, B<D 2, B>E 1, B<E 2, C<A 2, C>B 2, C<B 1, C<D 1, C<E 1, D<A 1, E>C 1	42.00	not built				
+4	15	101	4	A>C 1, A>D 1, A<D 1, B>C 1, B>D 1, C<A 1, C>B 2, C<B 1, C>D 1, D>A 3, D<B 1, D>C 2		no timing				
+4	15	101	5	A>B 2, A>C 2, A<D 1, A<E 1, B<A 1, B>C 1, B<D 1, B>E 1, C>D 1, C<D 1, C>E 1, D>B 1, D<B 1, D<C 1, D>E 1, E>A 2, E<A 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1	23.00	not built				
+4	15	101	4	A<B 2, A>C 1, A>D 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C<A 1, C<B 1, C<D 1, D<A 1, D<B 1	25.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 1, B<C 2, B>D 1, B<D 1, C>B 1, C>D 1, D>A 1, D<A 1, D<B 2	24.00	not built				
+4	15	101	8	A>B 1, A<D 1, A>G 2, A<G 1, A>H 1, B>A 1, B<A 1, B<F 2, C>F 1, C<H 1, D<A 1, D>C 1, D>E 1, D>H 1, E>B 1, E>D 1, E>F 1, F>C 1, F>E 2, G<H 1, H>A 1, H>B 1, H<B 1, H>C 2, H>D 2, H<E 1, H<G 1		no timing				
+4	15	101	8	A<E 1, A>F 1, A>G 1, B<A 2, B>D 1, B<E 1, B<F 1, C>A 1, C<E 1, C>G 1, C>H 1, C<H 1, D>B 1, D<B 2, D<F 1, E>A 1, E>B 1, E>D 1, E>H 1, F<C 1, F>D 1, F<E 1, F<G 1, G>C 1, G<C 1, G<H 1, H<C 1, H<D 1, H>F 1, H<G 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 1, B>A 1, B>C 1, B<C 1, B>D 2, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1, D>C 1	25.00	not built				
+4	15	101	5	A<B 2, A<C 1, A>D 2, A<E 2, B<A 1, B>C 1, B>D 1, C>A 2, C<B 1, C<D 1, C<E 1, D<A 1, D>B 1, D>C 1, D>E 1, E<C 1	26.00	not built				
+4	15	101	6	A>C 1, A<C 1, A>E 1, A<E 1, A>F 2, B<C 1, B<D 1, B<F 1, C>A 2, C>B 2, C<B 1, C>D 2, C<E 1, D>B 1, D<C 1, E>A 2, E<D 1, E<F 1, F<E 1	43.00	not built				
+4	15	101	4	A<B 3, A<C 1, A>D 1, B<A 1, B>C 1, B<C 1, B>D 2, C>A 1, C<A 1, C<D 1, D<A 1, D>B 1, D>C 1	24.00	not built				
+4	15	101	4	A<C 1, A<D 1, B>A 1, B<A 2, B>C 2, B<C 1, B>D 1, B<D 1, C<A 1, C<B 1, C<D 1, D<B 3	23.00	not built				
+4	15	101	5	A<B 2, A<C 1, A>D 1, A<E 2, B<A 1, B>C 1, B<D 1, C>A 2, C<B 1, C<D 1, C<E 1, D<A 1, D<B 1, D<E 1, E>C 1, E<C 1, E>D 1	24.00	not built				
+4	15	101	7	A>C 1, A<D 1, A>F 1, B>C 1, B<C 1, B>E 1, B<F 1, C>A 1, C>B 2, C<D 1, C<G 1, D>E 1, D<G 1, E>B 1, E<D 1, E<G 1, F>A 1, F>D 1, F>E 1, F>G 1, G>A 1, G<A 1, G>B 1, G>C 1, G>E 1, G>F 2		no timing				
+4	15	101	5	A<B 2, A<C 1, A>D 1, A<D 1, A<E 1, B<C 1, B<E 2, C>A 2, C<D 1, C>E 1, D>A 1, D<B 1, D>C 1, E<A 1, E>B 1, E<C 1, E<D 1	27.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C>D 1, D<A 1, D<B 1, D>C 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, D<A 1, D<B 1, D<C 1	24.00	not built				
+4	15	101	4	A<B 1, A<C 1, A>D 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 2, C<B 2, C<D 1, D<A 1, D<B 1	23.00	not built				
+4	15	101	10	A<C 1, A>E 1, A>F 1, A<G 1, A>I 1, B<A 1, B>J 1, B<J 1, C>F 1, C<F 1, C<H 1, C>I 1, C<I 1, D>A 1, D<B 1, D>E 1, D>G 2, E>B 1, E<D 2, E<G 1, E<H 1, F>E 1, G<A 1, G<C 1, G>D 1, G>H 1, G>J 1, H>F 1, H>I 1, I<E 1, I>J 1, J<A 1, J>B 1, J<B 1, J>C 1, J<C 1, J>D 1, J<H 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B>A 1, B<A 1, B>C 1, B<C 1, C>A 1, C<B 1, C>D 1, C<D 1, D<A 1, D<B 1, D>C 1	25.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, C>A 2, C>D 1, C<D 1, D<A 1, D<B 2, D>C 1	25.00	not built				
+4	15	101	5	A<B 2, A<C 1, A>D 2, A<E 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 1, C<D 1, C<E 1, D<A 1, D>B 1, D<C 1, D>E 1, D<E 1, E<A 1	26.00	not built				
+4	15	101	5	A<B 1, A<D 1, B>A 1, B<A 2, B>C 2, B<C 1, B>D 1, B<D 1, B>E 1, B<E 2, C>A 1, C>B 1, C<D 1, C>E 1, D<B 2, E<C 1	26.00	not built				
+4	15	101	8	A<B 1, A>D 1, A<D 1, A<G 1, B<E 1, B>H 1, C>B 1, C<E 1, C<F 1, C>G 1, C>H 1, D<A 2, D>C 1, D>F 1, D<G 1, D>H 1, E>A 1, E>B 1, E>C 1, E<D 1, E>H 1, F>A 1, F<D 1, F<E 2, F<G 1, G>C 1, G>F 1, H<B 1, H>C 1, H>F 1		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 2, B>C 2, B<C 1, B<D 1, C>A 1, C<B 1, C>D 1, C<D 1, D<B 2	25.00	not built				
+4	15	101	4	A<B 1, A<D 2, B<A 2, B>C 2, B<C 2, B>D 1, C>B 1, C<B 1, C<D 1, D>A 1, D<A 1, D<B 1	23.00	not built				
+4	15	101	12	A<F 1, A>H 1, A<J 1, A<K 1, B>A 1, B<H 1, B<K 1, C>D 2, C>G 1, C<I 1, C<L 1, D>B 1, D>C 1, E<H 1, E<K 1, E>L 1, E<L 1, F<I 1, F<J 1, F<L 1, G<A 1, G<B 1, G>C 1, G<C 1, G<D 1, G>E 1, G>F 1, G<F 1, H>E 1, H>I 1, H>J 1, I>B 1, I<D 1, I>K 1, J<A 1, J>E 1, J>G 1, J<G 1, J>H 1, J<I 1, K>A 1, K<B 1, K>C 1, K>F 1, K<G 1, K<J 1, L>E 1		no timing				
+4	15	101	4	A>B 1, A<B 1, A<D 1, B>A 1, B>C 1, B<C 2, B<D 1, C>A 1, C>B 1, C>D 1, C<D 1, D<A 2, D<B 1, D>C 1	23.00	not built				
+4	15	101	10	A<I 1, B>D 1, B>F 1, B>H 1, B>I 1, C<B 1, C<J 2, D>A 1, D>C 1, D<C 1, D<E 2, D>G 1, E>A 2, E>B 1, E<C 1, E<D 1, E<F 1, F<B 1, F>D 1, F<E 1, G>C 1, G>H 1, G<H 1, G>J 1, H>F 1, H<F 1, H>G 1, H<G 1, H>J 1, I<B 1, I<D 1, I>H 1, J<A 1, J>E 1, J<G 1, J<I 2		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 1, B<A 1, B>C 1, B<C 1, B>D 1, B<D 1, C>A 1, C<B 1, C<D 1, D<A 1, D<B 2, D>C 1	24.00	not built				
+4	15	101	5	A<B 1, A<C 1, A>D 1, A>E 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, B>E 1, B<E 1, C>A 2, C<B 1, C<D 1, C<E 1, D<A 1, E<B 2	25.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 1, B>A 2, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C<B 1, C<D 1, D<A 1, D<B 2	25.00	not built				
+4	15	101	8	A>C 1, A<C 1, A>D 1, A>E 1, A>G 1, A<G 1, A>H 1, B>E 1, B<H 1, C<B 2, C>D 1, C>G 1, D<A 1, D>E 1, D<E 1, E>D 2, E>F 1, E<F 1, F>A 1, F<A 1, F>B 1, F<G 1, F<H 1, G>C 1, G>H 1, H>A 1, H<B 1, H<C 1, H>F 2	28.00	not built				
+4	15	101	4	A<B 1, A<C 1, A<D 2, B>A 1, B<A 1, B>C 1, B<C 1, B>D 1, B<D 1, C>A 1, C<B 1, D<A 1, D<B 2, D>C 1	23.00	not built				
+4	15	101	10	A>C 2, A>D 1, A<E 1, A<F 1, A>I 1, B>A 1, B<A 1, B>G 1, B>J 1, C<B 2, C<D 1, D<C 1, D<E 1, D<H 1, E>B 1, F>E 1, F<E 1, F<G 1, F>I 2, F<I 1, G>A 1, G<D 1, G<F 1, G>H 1, G>J 2, H<D 1, H>F 1, H<F 1, H<J 1, I>A 1, I>B 1, I<C 1, I<G 1, I>H 1, J<G 1, J>H 1		no timing				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 2, B>A 1, B<A 1, B>C 1, B<C 1, B>D 1, C<A 1, C<B 1, D<A 1, D<B 1, D>C 1	24.00	not built				
+4	15	101	5	A>B 1, A<B 1, A>C 1, A>D 1, B>A 1, B<A 2, B<C 1, B>D 1, B<D 1, B>E 1, B<E 1, C>B 1, C>E 1, D>C 1, D>E 1, E<A 1, E>B 1, E<C 1, E>D 1		no timing				
+4	15	101	4	A<B 1, A<C 1, A<D 2, B>A 1, B<A 1, B<C 1, B>D 1, B<D 1, C>A 1, C<B 1, D<A 1, D<B 2, D>C 2	23.00	not built				
+4	15	101	4	A<B 2, A>C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 1, C<A 1, C<B 1, C<D 1, D<A 1, D<B 1, D>C 1		no timing				
+4	15	101	4	A<B 1, A<C 1, A>D 1, B<A 1, B>C 2, B<C 1, B>D 1, B<D 1, C>A 1, C<B 2, C<D 1, D>A 1, D<A 1, D<B 1	23.00	not built				
+4	15	101	8	A>D 1, A>E 1, A>H 2, A<H 1, B<A 1, B>E 1, B>G 2, C>A 1, C>B 1, C<D 2, C<E 1, C>F 2, D<B 1, D<C 2, D<E 1, D>G 1, D>H 1, E<B 2, E>C 1, E>D 1, F>A 1, G<A 1, H<C 1, H>F 1, H<F 1, H<G 1	31.00	not built				
+4	15	101	4	A<B 2, A<C 1, A>D 1, A<D 1, B<A 1, B>C 1, B<C 1, B>D 1, C>A 2, C<B 2, C<D 1, D<A 1, D>C 1	24.00	not built				
+4	15	101	5	A<B 1, A<D 2, A<E 1, B>C 1, C>B 1, C<B 1, C<D 1, C>E 1, C<E 1, D>A 1, D<A 1, D<B 1, D<E 1, E<A 2, E>C 1, E<C 2, E>D 1	24.00	not built				
+4	15	101	8	A>C 1, A>D 1, A<E 1, A<F 1, A<G 1, B>C 2, B<D 1, B<E 1, B>F 1, B<G 1, C<B 1, D>A 1, D<A 1, D<H 1, E<F 1, F>A 1, F<B 1, F<C 1, F>G 1, F<H 1, G<A 1, G>B 1, G<E 1, G<F 1, G<H 2, H<B 1, H>D 1, H<D 1, H<E 1, H>G 1	30.00	not built				
+4	15	101	4	A>B 1, A<B 2, A<D 1, B>A 1, B>C 1, B<C 2, B<D 1, C>A 1, C>B 1, C>D 1, C<D 1, D<A 2, D>C 1	22.00	not built				
+4	15	101	10	A<B 1, A<D 2, A>E 1, A>G 1, B<A 1, B>D 1, B>I 1, C>B 1, C<B 1, C>D 1, C<F 1, C<J 1, D>A 1, D>C 2, D>I 1, E<C 1, E<F 1, E>G 1, E<J 1, F<A 1, F<E 1, F<G 1, F>H 1, F<J 1, G>C 1, G>E 2, G>F 1, G>H 1, G<H 1, G<I 1, G<J 1, H<F 1, H<G 1, I<A 1, J<B 1, J<H 1, J>I 1	33.00	not built				

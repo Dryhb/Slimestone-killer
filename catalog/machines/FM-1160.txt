@@ -1,0 +1,3836 @@
+35 0 52 glass
+35 0 53 glass
+35 0 54 glass
+35 0 55 piston sticky=1 facing=south extended=0
+35 0 56 piston_head sticky=0 facing=north short=0
+34 0 57 redstone_block
+35 0 57 piston sticky=0 facing=north extended=1
+34 0 58 piston sticky=1 facing=north extended=0
+34 0 59 piston sticky=1 facing=south extended=1
+34 0 60 piston_head sticky=1 facing=south short=0
+34 0 61 piston sticky=0 facing=north extended=0
+4 1 13 redstone_block
+4 1 14 glass
+4 1 16 redstone_block
+5 1 16 redstone_block
+4 1 17 piston sticky=1 facing=north extended=0
+5 1 17 glass
+6 1 17 redstone_block
+4 1 18 glass
+5 1 18 piston sticky=1 facing=south extended=0
+6 1 18 glass
+4 1 19 glass
+5 1 19 piston_head sticky=0 facing=north short=0
+8 1 19 redstone_block
+4 1 20 glass
+5 1 20 piston sticky=0 facing=north extended=1
+6 1 20 redstone_block
+7 1 20 redstone_block
+8 1 20 glass
+4 1 21 glass
+6 1 21 piston sticky=1 facing=north extended=0
+7 1 21 glass
+10 1 21 redstone_block
+4 1 22 glass
+6 1 22 glass
+7 1 22 glass
+8 1 22 redstone_block
+9 1 22 redstone_block
+10 1 22 glass
+4 1 23 glass
+6 1 23 glass
+7 1 23 glass
+8 1 23 piston sticky=1 facing=north extended=0
+9 1 23 glass
+12 1 23 redstone_block
+4 1 24 glass
+6 1 24 glass
+7 1 24 piston sticky=1 facing=south extended=0
+8 1 24 glass
+9 1 24 glass
+10 1 24 redstone_block
+11 1 24 redstone_block
+12 1 24 glass
+4 1 25 glass
+5 1 25 redstone_block
+6 1 25 glass
+7 1 25 piston_head sticky=0 facing=north short=0
+8 1 25 glass
+9 1 25 glass
+10 1 25 piston sticky=1 facing=north extended=0
+11 1 25 glass
+14 1 25 redstone_block
+4 1 26 glass
+5 1 26 glass
+6 1 26 glass
+7 1 26 piston sticky=0 facing=north extended=1
+8 1 26 glass
+9 1 26 piston sticky=1 facing=south extended=0
+10 1 26 glass
+11 1 26 glass
+12 1 26 redstone_block
+13 1 26 redstone_block
+14 1 26 glass
+4 1 27 piston sticky=1 facing=south extended=0
+5 1 27 glass
+6 1 27 glass
+8 1 27 glass
+9 1 27 piston_head sticky=0 facing=north short=0
+10 1 27 glass
+11 1 27 glass
+12 1 27 piston sticky=1 facing=north extended=0
+13 1 27 glass
+16 1 27 redstone_block
+4 1 28 piston_head sticky=0 facing=north short=0
+6 1 28 glass
+8 1 28 glass
+9 1 28 piston sticky=0 facing=north extended=1
+10 1 28 glass
+11 1 28 piston sticky=1 facing=south extended=0
+12 1 28 glass
+13 1 28 glass
+14 1 28 redstone_block
+15 1 28 redstone_block
+16 1 28 glass
+4 1 29 piston sticky=0 facing=north extended=1
+5 1 29 redstone_block
+6 1 29 glass
+8 1 29 glass
+10 1 29 glass
+11 1 29 piston_head sticky=0 facing=north short=0
+12 1 29 glass
+13 1 29 glass
+14 1 29 piston sticky=1 facing=north extended=0
+15 1 29 glass
+18 1 29 redstone_block
+5 1 30 piston sticky=1 facing=north extended=0
+6 1 30 piston sticky=1 facing=south extended=0
+8 1 30 glass
+10 1 30 glass
+11 1 30 piston sticky=0 facing=north extended=1
+12 1 30 glass
+13 1 30 piston sticky=1 facing=south extended=0
+14 1 30 glass
+15 1 30 glass
+16 1 30 redstone_block
+17 1 30 redstone_block
+18 1 30 glass
+5 1 31 piston sticky=1 facing=south extended=1
+6 1 31 piston_head sticky=0 facing=north short=0
+8 1 31 glass
+10 1 31 glass
+12 1 31 glass
+13 1 31 piston_head sticky=0 facing=north short=0
+14 1 31 glass
+15 1 31 glass
+16 1 31 piston sticky=1 facing=north extended=0
+17 1 31 glass
+20 1 31 redstone_block
+5 1 32 piston_head sticky=1 facing=south short=0
+6 1 32 piston sticky=0 facing=north extended=1
+8 1 32 piston sticky=1 facing=south extended=0
+10 1 32 glass
+12 1 32 glass
+13 1 32 piston sticky=0 facing=north extended=1
+14 1 32 glass
+15 1 32 piston sticky=1 facing=south extended=0
+16 1 32 glass
+17 1 32 glass
+18 1 32 redstone_block
+19 1 32 redstone_block
+20 1 32 glass
+5 1 33 piston sticky=0 facing=north extended=0
+8 1 33 piston_head sticky=0 facing=north short=0
+10 1 33 glass
+12 1 33 glass
+14 1 33 glass
+15 1 33 piston_head sticky=0 facing=north short=0
+16 1 33 glass
+17 1 33 glass
+18 1 33 piston sticky=1 facing=north extended=0
+19 1 33 glass
+22 1 33 redstone_block
+8 1 34 piston sticky=0 facing=north extended=1
+10 1 34 piston sticky=1 facing=south extended=0
+12 1 34 glass
+14 1 34 glass
+15 1 34 piston sticky=0 facing=north extended=1
+16 1 34 glass
+17 1 34 piston sticky=1 facing=south extended=0
+18 1 34 glass
+19 1 34 glass
+20 1 34 redstone_block
+21 1 34 redstone_block
+22 1 34 glass
+10 1 35 piston_head sticky=0 facing=north short=0
+12 1 35 glass
+14 1 35 glass
+16 1 35 glass
+17 1 35 piston_head sticky=0 facing=north short=0
+18 1 35 glass
+19 1 35 glass
+20 1 35 piston sticky=1 facing=north extended=0
+21 1 35 glass
+24 1 35 redstone_block
+10 1 36 piston sticky=0 facing=north extended=1
+12 1 36 piston sticky=1 facing=south extended=0
+14 1 36 glass
+16 1 36 glass
+17 1 36 piston sticky=0 facing=north extended=1
+18 1 36 glass
+19 1 36 piston sticky=1 facing=south extended=0
+20 1 36 glass
+21 1 36 glass
+22 1 36 redstone_block
+23 1 36 redstone_block
+24 1 36 glass
+12 1 37 piston_head sticky=0 facing=north short=0
+14 1 37 glass
+16 1 37 glass
+18 1 37 glass
+19 1 37 piston_head sticky=0 facing=north short=0
+20 1 37 glass
+21 1 37 glass
+22 1 37 piston sticky=1 facing=north extended=0
+23 1 37 glass
+26 1 37 redstone_block
+12 1 38 piston sticky=0 facing=north extended=1
+14 1 38 piston sticky=1 facing=south extended=0
+16 1 38 glass
+18 1 38 glass
+19 1 38 piston sticky=0 facing=north extended=1
+20 1 38 glass
+21 1 38 piston sticky=1 facing=south extended=0
+22 1 38 glass
+23 1 38 glass
+24 1 38 redstone_block
+25 1 38 redstone_block
+26 1 38 glass
+14 1 39 piston_head sticky=0 facing=north short=0
+16 1 39 glass
+18 1 39 glass
+20 1 39 glass
+21 1 39 piston_head sticky=0 facing=north short=0
+22 1 39 glass
+23 1 39 glass
+24 1 39 piston sticky=1 facing=north extended=0
+25 1 39 glass
+28 1 39 redstone_block
+14 1 40 piston sticky=0 facing=north extended=1
+16 1 40 piston sticky=1 facing=south extended=0
+18 1 40 glass
+20 1 40 glass
+21 1 40 piston sticky=0 facing=north extended=1
+22 1 40 glass
+23 1 40 piston sticky=1 facing=south extended=0
+24 1 40 glass
+25 1 40 glass
+26 1 40 redstone_block
+27 1 40 redstone_block
+28 1 40 glass
+16 1 41 piston_head sticky=0 facing=north short=0
+18 1 41 glass
+20 1 41 glass
+22 1 41 glass
+23 1 41 piston_head sticky=0 facing=north short=0
+24 1 41 glass
+25 1 41 glass
+26 1 41 piston sticky=1 facing=north extended=0
+27 1 41 glass
+30 1 41 redstone_block
+16 1 42 piston sticky=0 facing=north extended=1
+18 1 42 piston sticky=1 facing=south extended=0
+20 1 42 glass
+22 1 42 glass
+23 1 42 piston sticky=0 facing=north extended=1
+24 1 42 glass
+25 1 42 piston sticky=1 facing=south extended=0
+26 1 42 glass
+27 1 42 glass
+28 1 42 redstone_block
+29 1 42 redstone_block
+30 1 42 glass
+18 1 43 piston_head sticky=0 facing=north short=0
+20 1 43 glass
+22 1 43 glass
+24 1 43 glass
+25 1 43 piston_head sticky=0 facing=north short=0
+26 1 43 glass
+27 1 43 glass
+28 1 43 piston sticky=1 facing=north extended=0
+29 1 43 glass
+32 1 43 redstone_block
+18 1 44 piston sticky=0 facing=north extended=1
+20 1 44 piston sticky=1 facing=south extended=0
+22 1 44 glass
+24 1 44 glass
+25 1 44 piston sticky=0 facing=north extended=1
+26 1 44 glass
+27 1 44 piston sticky=1 facing=south extended=0
+28 1 44 glass
+29 1 44 glass
+30 1 44 redstone_block
+31 1 44 redstone_block
+32 1 44 glass
+20 1 45 piston_head sticky=0 facing=north short=0
+22 1 45 glass
+24 1 45 glass
+26 1 45 glass
+27 1 45 piston_head sticky=0 facing=north short=0
+28 1 45 glass
+29 1 45 glass
+30 1 45 piston sticky=1 facing=north extended=0
+31 1 45 glass
+34 1 45 redstone_block
+20 1 46 piston sticky=0 facing=north extended=1
+22 1 46 piston sticky=1 facing=south extended=0
+24 1 46 glass
+26 1 46 glass
+27 1 46 piston sticky=0 facing=north extended=1
+28 1 46 glass
+29 1 46 piston sticky=1 facing=south extended=0
+30 1 46 glass
+31 1 46 glass
+32 1 46 redstone_block
+33 1 46 redstone_block
+34 1 46 glass
+22 1 47 piston_head sticky=0 facing=north short=0
+24 1 47 glass
+26 1 47 glass
+28 1 47 glass
+29 1 47 piston_head sticky=0 facing=north short=0
+30 1 47 glass
+31 1 47 glass
+32 1 47 piston sticky=1 facing=north extended=0
+33 1 47 glass
+22 1 48 piston sticky=0 facing=north extended=1
+24 1 48 piston sticky=1 facing=south extended=0
+26 1 48 glass
+28 1 48 glass
+29 1 48 piston sticky=0 facing=north extended=1
+30 1 48 glass
+31 1 48 piston sticky=1 facing=south extended=0
+32 1 48 glass
+33 1 48 glass
+34 1 48 redstone_block
+35 1 48 redstone_block
+24 1 49 piston_head sticky=0 facing=north short=0
+26 1 49 glass
+28 1 49 glass
+30 1 49 glass
+31 1 49 piston_head sticky=0 facing=north short=0
+32 1 49 glass
+33 1 49 glass
+34 1 49 piston sticky=1 facing=north extended=0
+35 1 49 glass
+24 1 50 piston sticky=0 facing=north extended=1
+26 1 50 piston sticky=1 facing=south extended=0
+28 1 50 glass
+30 1 50 glass
+31 1 50 piston sticky=0 facing=north extended=1
+32 1 50 glass
+33 1 50 piston sticky=1 facing=south extended=0
+34 1 50 glass
+35 1 50 glass
+26 1 51 piston_head sticky=0 facing=north short=0
+28 1 51 glass
+30 1 51 glass
+32 1 51 glass
+33 1 51 piston_head sticky=0 facing=north short=0
+34 1 51 glass
+35 1 51 glass
+26 1 52 piston sticky=0 facing=north extended=1
+28 1 52 piston sticky=1 facing=south extended=0
+30 1 52 glass
+32 1 52 glass
+33 1 52 piston sticky=0 facing=north extended=1
+34 1 52 glass
+35 1 52 piston sticky=1 facing=south extended=0
+28 1 53 piston_head sticky=0 facing=north short=0
+30 1 53 glass
+32 1 53 glass
+34 1 53 glass
+35 1 53 piston_head sticky=0 facing=north short=0
+28 1 54 piston sticky=0 facing=north extended=1
+30 1 54 piston sticky=1 facing=south extended=0
+32 1 54 glass
+34 1 54 glass
+35 1 54 piston sticky=0 facing=north extended=1
+30 1 55 piston_head sticky=0 facing=north short=0
+32 1 55 glass
+34 1 55 glass
+30 1 56 piston sticky=0 facing=north extended=1
+32 1 56 piston sticky=1 facing=south extended=0
+34 1 56 glass
+32 1 57 piston_head sticky=0 facing=north short=0
+34 1 57 glass
+32 1 58 piston sticky=0 facing=north extended=1
+34 1 58 piston sticky=1 facing=south extended=0
+34 1 59 piston_head sticky=0 facing=north short=0
+34 1 60 piston sticky=0 facing=north extended=1
+4 2 13 piston sticky=1 facing=up extended=1
+4 2 14 piston sticky=1 facing=south extended=0
+4 2 15 piston_head sticky=0 facing=north short=0
+4 2 16 piston sticky=0 facing=north extended=1
+6 2 17 piston sticky=1 facing=up extended=1
+6 2 18 piston sticky=1 facing=south extended=0
+6 2 19 piston_head sticky=0 facing=north short=0
+8 2 19 piston sticky=1 facing=up extended=1
+6 2 20 piston sticky=0 facing=north extended=1
+8 2 20 piston sticky=1 facing=south extended=0
+8 2 21 piston_head sticky=0 facing=north short=0
+10 2 21 piston sticky=1 facing=up extended=1
+8 2 22 piston sticky=0 facing=north extended=1
+10 2 22 piston sticky=1 facing=south extended=0
+10 2 23 piston_head sticky=0 facing=north short=0
+12 2 23 piston sticky=1 facing=up extended=1
+10 2 24 piston sticky=0 facing=north extended=1
+12 2 24 piston sticky=1 facing=south extended=0
+12 2 25 piston_head sticky=0 facing=north short=0
+14 2 25 piston sticky=1 facing=up extended=1
+6 2 26 redstone_block
+12 2 26 piston sticky=0 facing=north extended=1
+14 2 26 piston sticky=1 facing=south extended=0
+6 2 27 glass
+14 2 27 piston_head sticky=0 facing=north short=0
+16 2 27 piston sticky=1 facing=up extended=1
+6 2 28 glass
+8 2 28 redstone_block
+14 2 28 piston sticky=0 facing=north extended=1
+16 2 28 piston sticky=1 facing=south extended=0
+6 2 29 redstone_block
+8 2 29 glass
+16 2 29 piston_head sticky=0 facing=north short=0
+18 2 29 piston sticky=1 facing=up extended=1
+6 2 30 glass
+8 2 30 glass
+10 2 30 redstone_block
+16 2 30 piston sticky=0 facing=north extended=1
+18 2 30 piston sticky=1 facing=south extended=0
+6 2 31 redstone_block
+8 2 31 redstone_block
+10 2 31 glass
+18 2 31 piston_head sticky=0 facing=north short=0
+20 2 31 piston sticky=1 facing=up extended=1
+6 2 32 piston_head sticky=1 facing=north short=0
+8 2 32 glass
+10 2 32 glass
+12 2 32 redstone_block
+18 2 32 piston sticky=0 facing=north extended=1
+20 2 32 piston sticky=1 facing=south extended=0
+6 2 33 piston sticky=1 facing=north extended=1
+8 2 33 redstone_block
+10 2 33 redstone_block
+12 2 33 glass
+20 2 33 piston_head sticky=0 facing=north short=0
+22 2 33 piston sticky=1 facing=up extended=1
+6 2 34 glass
+8 2 34 piston_head sticky=1 facing=north short=0
+10 2 34 glass
+12 2 34 glass
+14 2 34 redstone_block
+20 2 34 piston sticky=0 facing=north extended=1
+22 2 34 piston sticky=1 facing=south extended=0
+6 2 35 piston sticky=1 facing=south extended=0
+8 2 35 piston sticky=1 facing=north extended=1
+10 2 35 redstone_block
+12 2 35 redstone_block
+14 2 35 glass
+22 2 35 piston_head sticky=0 facing=north short=0
+24 2 35 piston sticky=1 facing=up extended=1
+6 2 36 piston_head sticky=0 facing=north short=0
+7 2 36 piston sticky=1 facing=south extended=1
+8 2 36 glass
+10 2 36 piston_head sticky=1 facing=north short=0
+12 2 36 glass
+14 2 36 glass
+16 2 36 redstone_block
+22 2 36 piston sticky=0 facing=north extended=1
+24 2 36 piston sticky=1 facing=south extended=0
+6 2 37 piston sticky=0 facing=north extended=1
+7 2 37 piston_head sticky=1 facing=south short=0
+8 2 37 piston sticky=1 facing=south extended=0
+10 2 37 piston sticky=1 facing=north extended=1
+12 2 37 redstone_block
+14 2 37 redstone_block
+16 2 37 glass
+24 2 37 piston_head sticky=0 facing=north short=0
+26 2 37 piston sticky=1 facing=up extended=1
+7 2 38 piston sticky=0 facing=north extended=0
+8 2 38 piston_head sticky=0 facing=north short=0
+9 2 38 piston sticky=1 facing=south extended=1
+10 2 38 glass
+12 2 38 piston_head sticky=1 facing=north short=0
+14 2 38 glass
+16 2 38 glass
+18 2 38 redstone_block
+24 2 38 piston sticky=0 facing=north extended=1
+26 2 38 piston sticky=1 facing=south extended=0
+8 2 39 piston sticky=0 facing=north extended=1
+9 2 39 piston_head sticky=1 facing=south short=0
+10 2 39 piston sticky=1 facing=south extended=0
+12 2 39 piston sticky=1 facing=north extended=1
+14 2 39 redstone_block
+16 2 39 redstone_block
+18 2 39 glass
+26 2 39 piston_head sticky=0 facing=north short=0
+28 2 39 piston sticky=1 facing=up extended=1
+9 2 40 piston sticky=0 facing=north extended=0
+10 2 40 piston_head sticky=0 facing=north short=0
+11 2 40 piston sticky=1 facing=south extended=1
+12 2 40 glass
+14 2 40 piston_head sticky=1 facing=north short=0
+16 2 40 glass
+18 2 40 glass
+20 2 40 redstone_block
+26 2 40 piston sticky=0 facing=north extended=1
+28 2 40 piston sticky=1 facing=south extended=0
+10 2 41 piston sticky=0 facing=north extended=1
+11 2 41 piston_head sticky=1 facing=south short=0
+12 2 41 piston sticky=1 facing=south extended=0
+14 2 41 piston sticky=1 facing=north extended=1
+16 2 41 redstone_block
+18 2 41 redstone_block
+20 2 41 glass
+28 2 41 piston_head sticky=0 facing=north short=0
+30 2 41 piston sticky=1 facing=up extended=1
+11 2 42 piston sticky=0 facing=north extended=0
+12 2 42 piston_head sticky=0 facing=north short=0
+13 2 42 piston sticky=1 facing=south extended=1
+14 2 42 glass
+16 2 42 piston_head sticky=1 facing=north short=0
+18 2 42 glass
+20 2 42 glass
+22 2 42 redstone_block
+28 2 42 piston sticky=0 facing=north extended=1
+30 2 42 piston sticky=1 facing=south extended=0
+12 2 43 piston sticky=0 facing=north extended=1
+13 2 43 piston_head sticky=1 facing=south short=0
+14 2 43 piston sticky=1 facing=south extended=0
+16 2 43 piston sticky=1 facing=north extended=1
+18 2 43 redstone_block
+20 2 43 redstone_block
+22 2 43 glass
+30 2 43 piston_head sticky=0 facing=north short=0
+32 2 43 piston sticky=1 facing=up extended=1
+13 2 44 piston sticky=0 facing=north extended=0
+14 2 44 piston_head sticky=0 facing=north short=0
+15 2 44 piston sticky=1 facing=south extended=1
+16 2 44 glass
+18 2 44 piston_head sticky=1 facing=north short=0
+20 2 44 glass
+22 2 44 glass
+24 2 44 redstone_block
+30 2 44 piston sticky=0 facing=north extended=1
+32 2 44 piston sticky=1 facing=south extended=0
+14 2 45 piston sticky=0 facing=north extended=1
+15 2 45 piston_head sticky=1 facing=south short=0
+16 2 45 piston sticky=1 facing=south extended=0
+18 2 45 piston sticky=1 facing=north extended=1
+20 2 45 redstone_block
+22 2 45 redstone_block
+24 2 45 glass
+32 2 45 piston_head sticky=0 facing=north short=0
+34 2 45 piston sticky=1 facing=up extended=1
+15 2 46 piston sticky=0 facing=north extended=0
+16 2 46 piston_head sticky=0 facing=north short=0
+17 2 46 piston sticky=1 facing=south extended=1
+18 2 46 glass
+20 2 46 piston_head sticky=1 facing=north short=0
+22 2 46 glass
+24 2 46 glass
+26 2 46 redstone_block
+32 2 46 piston sticky=0 facing=north extended=1
+34 2 46 piston sticky=1 facing=south extended=0
+16 2 47 piston sticky=0 facing=north extended=1
+17 2 47 piston_head sticky=1 facing=south short=0
+18 2 47 piston sticky=1 facing=south extended=0
+20 2 47 piston sticky=1 facing=north extended=1
+22 2 47 redstone_block
+24 2 47 redstone_block
+26 2 47 glass
+34 2 47 piston_head sticky=0 facing=north short=0
+17 2 48 piston sticky=0 facing=north extended=0
+18 2 48 piston_head sticky=0 facing=north short=0
+19 2 48 piston sticky=1 facing=south extended=1
+20 2 48 glass
+22 2 48 piston_head sticky=1 facing=north short=0
+24 2 48 glass
+26 2 48 glass
+28 2 48 redstone_block
+34 2 48 piston sticky=0 facing=north extended=1
+18 2 49 piston sticky=0 facing=north extended=1
+19 2 49 piston_head sticky=1 facing=south short=0
+20 2 49 piston sticky=1 facing=south extended=0
+22 2 49 piston sticky=1 facing=north extended=1
+24 2 49 redstone_block
+26 2 49 redstone_block
+28 2 49 glass
+19 2 50 piston sticky=0 facing=north extended=0
+20 2 50 piston_head sticky=0 facing=north short=0
+21 2 50 piston sticky=1 facing=south extended=1
+22 2 50 glass
+24 2 50 piston_head sticky=1 facing=north short=0
+26 2 50 glass
+28 2 50 glass
+30 2 50 redstone_block
+20 2 51 piston sticky=0 facing=north extended=1
+21 2 51 piston_head sticky=1 facing=south short=0
+22 2 51 piston sticky=1 facing=south extended=0
+24 2 51 piston sticky=1 facing=north extended=1
+26 2 51 redstone_block
+28 2 51 redstone_block
+30 2 51 glass
+21 2 52 piston sticky=0 facing=north extended=0
+22 2 52 piston_head sticky=0 facing=north short=0
+23 2 52 piston sticky=1 facing=south extended=1
+24 2 52 glass
+26 2 52 piston_head sticky=1 facing=north short=0
+28 2 52 glass
+30 2 52 glass
+32 2 52 redstone_block
+22 2 53 piston sticky=0 facing=north extended=1
+23 2 53 piston_head sticky=1 facing=south short=0
+24 2 53 piston sticky=1 facing=south extended=0
+26 2 53 piston sticky=1 facing=north extended=1
+28 2 53 redstone_block
+30 2 53 redstone_block
+32 2 53 glass
+23 2 54 piston sticky=0 facing=north extended=0
+24 2 54 piston_head sticky=0 facing=north short=0
+25 2 54 piston sticky=1 facing=south extended=1
+26 2 54 glass
+28 2 54 piston_head sticky=1 facing=north short=0
+30 2 54 glass
+32 2 54 glass
+34 2 54 redstone_block
+24 2 55 piston sticky=0 facing=north extended=1
+25 2 55 piston_head sticky=1 facing=south short=0
+26 2 55 piston sticky=1 facing=south extended=0
+28 2 55 piston sticky=1 facing=north extended=1
+30 2 55 redstone_block
+32 2 55 redstone_block
+34 2 55 glass
+25 2 56 piston sticky=0 facing=north extended=0
+26 2 56 piston_head sticky=0 facing=north short=0
+27 2 56 piston sticky=1 facing=south extended=1
+28 2 56 glass
+30 2 56 piston_head sticky=1 facing=north short=0
+32 2 56 glass
+34 2 56 glass
+26 2 57 piston sticky=0 facing=north extended=1
+27 2 57 piston_head sticky=1 facing=south short=0
+28 2 57 piston sticky=1 facing=south extended=0
+30 2 57 piston sticky=1 facing=north extended=1
+32 2 57 redstone_block
+34 2 57 redstone_block
+27 2 58 piston sticky=0 facing=north extended=0
+28 2 58 piston_head sticky=0 facing=north short=0
+29 2 58 piston sticky=1 facing=south extended=1
+30 2 58 glass
+32 2 58 piston_head sticky=1 facing=north short=0
+34 2 58 glass
+28 2 59 piston sticky=0 facing=north extended=1
+29 2 59 piston_head sticky=1 facing=south short=0
+30 2 59 piston sticky=1 facing=south extended=0
+32 2 59 piston sticky=1 facing=north extended=1
+34 2 59 redstone_block
+29 2 60 piston sticky=0 facing=north extended=0
+30 2 60 piston_head sticky=0 facing=north short=0
+31 2 60 piston sticky=1 facing=south extended=1
+32 2 60 glass
+34 2 60 piston_head sticky=1 facing=north short=0
+30 2 61 piston sticky=0 facing=north extended=1
+31 2 61 piston_head sticky=1 facing=south short=0
+32 2 61 piston sticky=1 facing=south extended=0
+34 2 61 piston sticky=1 facing=north extended=1
+31 2 62 piston sticky=0 facing=north extended=0
+32 2 62 piston_head sticky=0 facing=north short=0
+33 2 62 piston sticky=1 facing=south extended=1
+34 2 62 glass
+32 2 63 piston sticky=0 facing=north extended=1
+33 2 63 piston_head sticky=1 facing=south short=0
+34 2 63 piston sticky=1 facing=south extended=0
+33 2 64 piston sticky=0 facing=north extended=0
+34 2 64 piston_head sticky=0 facing=north short=0
+34 2 65 piston sticky=0 facing=north extended=1
+4 3 13 piston_head sticky=1 facing=up short=0
+4 3 14 piston_head sticky=0 facing=north short=0
+4 3 15 piston sticky=0 facing=north extended=1
+4 3 16 glass
+4 3 17 glass
+6 3 17 piston_head sticky=1 facing=up short=0
+4 3 18 glass
+6 3 18 piston_head sticky=0 facing=north short=0
+4 3 19 piston sticky=1 facing=south extended=0
+6 3 19 piston sticky=0 facing=north extended=1
+8 3 19 piston_head sticky=1 facing=up short=0
+4 3 20 piston_head sticky=0 facing=north short=0
+6 3 20 glass
+8 3 20 piston_head sticky=0 facing=north short=0
+3 3 21 redstone_block
+4 3 21 piston sticky=0 facing=north extended=1
+6 3 21 glass
+8 3 21 piston sticky=0 facing=north extended=1
+10 3 21 piston_head sticky=1 facing=up short=0
+3 3 22 glass
+5 3 22 redstone_block
+6 3 22 glass
+8 3 22 glass
+10 3 22 piston_head sticky=0 facing=north short=0
+3 3 23 redstone_block
+5 3 23 glass
+6 3 23 redstone_block
+8 3 23 glass
+10 3 23 piston sticky=0 facing=north extended=1
+12 3 23 piston_head sticky=1 facing=up short=0
+3 3 24 glass
+4 3 24 redstone_block
+5 3 24 piston sticky=1 facing=south extended=1
+6 3 24 glass
+7 3 24 redstone_block
+8 3 24 glass
+10 3 24 glass
+12 3 24 piston_head sticky=0 facing=north short=0
+3 3 25 glass
+4 3 25 glass
+5 3 25 piston_head sticky=1 facing=south short=0
+7 3 25 glass
+8 3 25 redstone_block
+10 3 25 glass
+12 3 25 piston sticky=0 facing=north extended=1
+14 3 25 piston_head sticky=1 facing=up short=0
+3 3 26 piston sticky=1 facing=south extended=1
+4 3 26 glass
+5 3 26 piston sticky=0 facing=north extended=0
+6 3 26 redstone_block
+7 3 26 piston sticky=1 facing=south extended=1
+8 3 26 glass
+9 3 26 redstone_block
+10 3 26 glass
+12 3 26 glass
+14 3 26 piston_head sticky=0 facing=north short=0
+3 3 27 piston_head sticky=1 facing=south short=0
+4 3 27 redstone_block
+6 3 27 piston sticky=1 facing=north extended=0
+7 3 27 piston_head sticky=1 facing=south short=0
+9 3 27 glass
+10 3 27 redstone_block
+12 3 27 glass
+14 3 27 piston sticky=0 facing=north extended=1
+16 3 27 piston_head sticky=1 facing=up short=0
+3 3 28 piston sticky=0 facing=north extended=0
+4 3 28 glass
+6 3 28 glass
+7 3 28 piston sticky=0 facing=north extended=0
+8 3 28 redstone_block
+9 3 28 piston sticky=1 facing=south extended=1
+10 3 28 glass
+11 3 28 redstone_block
+12 3 28 glass
+14 3 28 glass
+16 3 28 piston_head sticky=0 facing=north short=0
+4 3 29 glass
+6 3 29 redstone_block
+8 3 29 piston sticky=1 facing=north extended=0
+9 3 29 piston_head sticky=1 facing=south short=0
+11 3 29 glass
+12 3 29 redstone_block
+14 3 29 glass
+16 3 29 piston sticky=0 facing=north extended=1
+18 3 29 piston_head sticky=1 facing=up short=0
+4 3 30 glass
+6 3 30 glass
+8 3 30 glass
+9 3 30 piston sticky=0 facing=north extended=0
+10 3 30 redstone_block
+11 3 30 piston sticky=1 facing=south extended=1
+12 3 30 glass
+13 3 30 redstone_block
+14 3 30 glass
+16 3 30 glass
+18 3 30 piston_head sticky=0 facing=north short=0
+4 3 31 glass
+6 3 31 glass
+8 3 31 redstone_block
+10 3 31 piston sticky=1 facing=north extended=0
+11 3 31 piston_head sticky=1 facing=south short=0
+13 3 31 glass
+14 3 31 redstone_block
+16 3 31 glass
+18 3 31 piston sticky=0 facing=north extended=1
+20 3 31 piston_head sticky=1 facing=up short=0
+4 3 32 glass
+6 3 32 redstone_block
+8 3 32 glass
+10 3 32 glass
+11 3 32 piston sticky=0 facing=north extended=0
+12 3 32 redstone_block
+13 3 32 piston sticky=1 facing=south extended=1
+14 3 32 glass
+15 3 32 redstone_block
+16 3 32 glass
+18 3 32 glass
+20 3 32 piston_head sticky=0 facing=north short=0
+3 3 33 piston sticky=1 facing=east extended=0
+4 3 33 redstone_block
+6 3 33 glass
+8 3 33 glass
+10 3 33 redstone_block
+12 3 33 piston sticky=1 facing=north extended=0
+13 3 33 piston_head sticky=1 facing=south short=0
+15 3 33 glass
+16 3 33 redstone_block
+18 3 33 glass
+20 3 33 piston sticky=0 facing=north extended=1
+22 3 33 piston_head sticky=1 facing=up short=0
+3 3 34 piston sticky=1 facing=south extended=0
+4 3 34 glass
+6 3 34 glass
+8 3 34 redstone_block
+10 3 34 glass
+12 3 34 glass
+13 3 34 piston sticky=0 facing=north extended=0
+14 3 34 redstone_block
+15 3 34 piston sticky=1 facing=south extended=1
+16 3 34 glass
+17 3 34 redstone_block
+18 3 34 glass
+20 3 34 glass
+22 3 34 piston_head sticky=0 facing=north short=0
+4 3 35 piston sticky=1 facing=south extended=1
+5 3 35 piston sticky=1 facing=east extended=1
+6 3 35 piston_head sticky=1 facing=east short=0
+7 3 35 redstone_block
+8 3 35 glass
+10 3 35 glass
+12 3 35 redstone_block
+14 3 35 piston sticky=1 facing=north extended=0
+15 3 35 piston_head sticky=1 facing=south short=0
+17 3 35 glass
+18 3 35 redstone_block
+20 3 35 glass
+22 3 35 piston sticky=0 facing=north extended=1
+24 3 35 piston_head sticky=1 facing=up short=0
+3 3 36 piston sticky=0 facing=north extended=0
+4 3 36 piston_head sticky=1 facing=south short=0
+5 3 36 piston sticky=1 facing=south extended=0
+6 3 36 glass
+8 3 36 glass
+10 3 36 redstone_block
+12 3 36 glass
+14 3 36 glass
+15 3 36 piston sticky=0 facing=north extended=0
+16 3 36 redstone_block
+17 3 36 piston sticky=1 facing=south extended=1
+18 3 36 glass
+19 3 36 redstone_block
+20 3 36 glass
+22 3 36 glass
+24 3 36 piston_head sticky=0 facing=north short=0
+4 3 37 piston sticky=0 facing=north extended=0
+6 3 37 piston sticky=1 facing=south extended=1
+7 3 37 piston sticky=1 facing=east extended=1
+8 3 37 piston_head sticky=1 facing=east short=0
+9 3 37 redstone_block
+10 3 37 glass
+12 3 37 glass
+14 3 37 redstone_block
+16 3 37 piston sticky=1 facing=north extended=0
+17 3 37 piston_head sticky=1 facing=south short=0
+19 3 37 glass
+20 3 37 redstone_block
+22 3 37 glass
+24 3 37 piston sticky=0 facing=north extended=1
+26 3 37 piston_head sticky=1 facing=up short=0
+5 3 38 piston sticky=0 facing=north extended=0
+6 3 38 piston_head sticky=1 facing=south short=0
+7 3 38 piston sticky=1 facing=south extended=0
+8 3 38 glass
+10 3 38 glass
+12 3 38 redstone_block
+14 3 38 glass
+16 3 38 glass
+17 3 38 piston sticky=0 facing=north extended=0
+18 3 38 redstone_block
+19 3 38 piston sticky=1 facing=south extended=1
+20 3 38 glass
+21 3 38 redstone_block
+22 3 38 glass
+24 3 38 glass
+26 3 38 piston_head sticky=0 facing=north short=0
+6 3 39 piston sticky=0 facing=north extended=0
+8 3 39 piston sticky=1 facing=south extended=1
+9 3 39 piston sticky=1 facing=east extended=1
+10 3 39 piston_head sticky=1 facing=east short=0
+11 3 39 redstone_block
+12 3 39 glass
+14 3 39 glass
+16 3 39 redstone_block
+18 3 39 piston sticky=1 facing=north extended=0
+19 3 39 piston_head sticky=1 facing=south short=0
+21 3 39 glass
+22 3 39 redstone_block
+24 3 39 glass
+26 3 39 piston sticky=0 facing=north extended=1
+28 3 39 piston_head sticky=1 facing=up short=0
+7 3 40 piston sticky=0 facing=north extended=0
+8 3 40 piston_head sticky=1 facing=south short=0
+9 3 40 piston sticky=1 facing=south extended=0
+10 3 40 glass
+12 3 40 glass
+14 3 40 redstone_block
+16 3 40 glass
+18 3 40 glass
+19 3 40 piston sticky=0 facing=north extended=0
+20 3 40 redstone_block
+21 3 40 piston sticky=1 facing=south extended=1
+22 3 40 glass
+23 3 40 redstone_block
+24 3 40 glass
+26 3 40 glass
+28 3 40 piston_head sticky=0 facing=north short=0
+8 3 41 piston sticky=0 facing=north extended=0
+10 3 41 piston sticky=1 facing=south extended=1
+11 3 41 piston sticky=1 facing=east extended=1
+12 3 41 piston_head sticky=1 facing=east short=0
+13 3 41 redstone_block
+14 3 41 glass
+16 3 41 glass
+18 3 41 redstone_block
+20 3 41 piston sticky=1 facing=north extended=0
+21 3 41 piston_head sticky=1 facing=south short=0
+23 3 41 glass
+24 3 41 redstone_block
+26 3 41 glass
+28 3 41 piston sticky=0 facing=north extended=1
+30 3 41 piston_head sticky=1 facing=up short=0
+9 3 42 piston sticky=0 facing=north extended=0
+10 3 42 piston_head sticky=1 facing=south short=0
+11 3 42 piston sticky=1 facing=south extended=0
+12 3 42 glass
+14 3 42 glass
+16 3 42 redstone_block
+18 3 42 glass
+20 3 42 glass
+21 3 42 piston sticky=0 facing=north extended=0
+22 3 42 redstone_block
+23 3 42 piston sticky=1 facing=south extended=1
+24 3 42 glass
+25 3 42 redstone_block
+26 3 42 glass
+28 3 42 glass
+30 3 42 piston_head sticky=0 facing=north short=0
+10 3 43 piston sticky=0 facing=north extended=0
+12 3 43 piston sticky=1 facing=south extended=1
+13 3 43 piston sticky=1 facing=east extended=1
+14 3 43 piston_head sticky=1 facing=east short=0
+15 3 43 redstone_block
+16 3 43 glass
+18 3 43 glass
+20 3 43 redstone_block
+22 3 43 piston sticky=1 facing=north extended=0
+23 3 43 piston_head sticky=1 facing=south short=0
+25 3 43 glass
+26 3 43 redstone_block
+28 3 43 glass
+30 3 43 piston sticky=0 facing=north extended=1
+32 3 43 piston_head sticky=1 facing=up short=0
+11 3 44 piston sticky=0 facing=north extended=0
+12 3 44 piston_head sticky=1 facing=south short=0
+13 3 44 piston sticky=1 facing=south extended=0
+14 3 44 glass
+16 3 44 glass
+18 3 44 redstone_block
+20 3 44 glass
+22 3 44 glass
+23 3 44 piston sticky=0 facing=north extended=0
+24 3 44 redstone_block
+25 3 44 piston sticky=1 facing=south extended=1
+26 3 44 glass
+27 3 44 redstone_block
+28 3 44 glass
+30 3 44 glass
+32 3 44 piston_head sticky=0 facing=north short=0
+12 3 45 piston sticky=0 facing=north extended=0
+14 3 45 piston sticky=1 facing=south extended=1
+15 3 45 piston sticky=1 facing=east extended=1
+16 3 45 piston_head sticky=1 facing=east short=0
+17 3 45 redstone_block
+18 3 45 glass
+20 3 45 glass
+22 3 45 redstone_block
+24 3 45 piston sticky=1 facing=north extended=0
+25 3 45 piston_head sticky=1 facing=south short=0
+27 3 45 glass
+28 3 45 redstone_block
+30 3 45 glass
+32 3 45 piston sticky=0 facing=north extended=1
+34 3 45 piston_head sticky=1 facing=up short=0
+13 3 46 piston sticky=0 facing=north extended=0
+14 3 46 piston_head sticky=1 facing=south short=0
+15 3 46 piston sticky=1 facing=south extended=0
+16 3 46 glass
+18 3 46 glass
+20 3 46 redstone_block
+22 3 46 glass
+24 3 46 glass
+25 3 46 piston sticky=0 facing=north extended=0
+26 3 46 redstone_block
+27 3 46 piston sticky=1 facing=south extended=1
+28 3 46 glass
+29 3 46 redstone_block
+30 3 46 glass
+32 3 46 glass
+34 3 46 piston_head sticky=0 facing=north short=0
+14 3 47 piston sticky=0 facing=north extended=0
+16 3 47 piston sticky=1 facing=south extended=1
+17 3 47 piston sticky=1 facing=east extended=1
+18 3 47 piston_head sticky=1 facing=east short=0
+19 3 47 redstone_block
+20 3 47 glass
+22 3 47 glass
+24 3 47 redstone_block
+26 3 47 piston sticky=1 facing=north extended=0
+27 3 47 piston_head sticky=1 facing=south short=0
+29 3 47 glass
+30 3 47 redstone_block
+32 3 47 glass
+34 3 47 piston sticky=0 facing=north extended=1
+15 3 48 piston sticky=0 facing=north extended=0
+16 3 48 piston_head sticky=1 facing=south short=0
+17 3 48 piston sticky=1 facing=south extended=0
+18 3 48 glass
+20 3 48 glass
+22 3 48 redstone_block
+24 3 48 glass
+26 3 48 glass
+27 3 48 piston sticky=0 facing=north extended=0
+28 3 48 redstone_block
+29 3 48 piston sticky=1 facing=south extended=1
+30 3 48 glass
+31 3 48 redstone_block
+32 3 48 glass
+34 3 48 glass
+16 3 49 piston sticky=0 facing=north extended=0
+18 3 49 piston sticky=1 facing=south extended=1
+19 3 49 piston sticky=1 facing=east extended=1
+20 3 49 piston_head sticky=1 facing=east short=0
+21 3 49 redstone_block
+22 3 49 glass
+24 3 49 glass
+26 3 49 redstone_block
+28 3 49 piston sticky=1 facing=north extended=0
+29 3 49 piston_head sticky=1 facing=south short=0
+31 3 49 glass
+32 3 49 redstone_block
+34 3 49 glass
+17 3 50 piston sticky=0 facing=north extended=0
+18 3 50 piston_head sticky=1 facing=south short=0
+19 3 50 piston sticky=1 facing=south extended=0
+20 3 50 glass
+22 3 50 glass
+24 3 50 redstone_block
+26 3 50 glass
+28 3 50 glass
+29 3 50 piston sticky=0 facing=north extended=0
+30 3 50 redstone_block
+31 3 50 piston sticky=1 facing=south extended=1
+32 3 50 glass
+33 3 50 redstone_block
+34 3 50 glass
+18 3 51 piston sticky=0 facing=north extended=0
+20 3 51 piston sticky=1 facing=south extended=1
+21 3 51 piston sticky=1 facing=east extended=1
+22 3 51 piston_head sticky=1 facing=east short=0
+23 3 51 redstone_block
+24 3 51 glass
+26 3 51 glass
+28 3 51 redstone_block
+30 3 51 piston sticky=1 facing=north extended=0
+31 3 51 piston_head sticky=1 facing=south short=0
+33 3 51 glass
+34 3 51 redstone_block
+19 3 52 piston sticky=0 facing=north extended=0
+20 3 52 piston_head sticky=1 facing=south short=0
+21 3 52 piston sticky=1 facing=south extended=0
+22 3 52 glass
+24 3 52 glass
+26 3 52 redstone_block
+28 3 52 glass
+30 3 52 glass
+31 3 52 piston sticky=0 facing=north extended=0
+32 3 52 redstone_block
+33 3 52 piston sticky=1 facing=south extended=1
+34 3 52 glass
+35 3 52 redstone_block
+20 3 53 piston sticky=0 facing=north extended=0
+22 3 53 piston sticky=1 facing=south extended=1
+23 3 53 piston sticky=1 facing=east extended=1
+24 3 53 piston_head sticky=1 facing=east short=0
+25 3 53 redstone_block
+26 3 53 glass
+28 3 53 glass
+30 3 53 redstone_block
+32 3 53 piston sticky=1 facing=north extended=0
+33 3 53 piston_head sticky=1 facing=south short=0
+35 3 53 glass
+21 3 54 piston sticky=0 facing=north extended=0
+22 3 54 piston_head sticky=1 facing=south short=0
+23 3 54 piston sticky=1 facing=south extended=0
+24 3 54 glass
+26 3 54 glass
+28 3 54 redstone_block
+30 3 54 glass
+32 3 54 glass
+33 3 54 piston sticky=0 facing=north extended=0
+34 3 54 redstone_block
+35 3 54 glass
+22 3 55 piston sticky=0 facing=north extended=0
+24 3 55 piston sticky=1 facing=south extended=1
+25 3 55 piston sticky=1 facing=east extended=1
+26 3 55 piston_head sticky=1 facing=east short=0
+27 3 55 redstone_block
+28 3 55 glass
+30 3 55 glass
+32 3 55 redstone_block
+34 3 55 piston sticky=1 facing=north extended=0
+35 3 55 piston sticky=1 facing=south extended=0
+36 3 55 redstone_block
+23 3 56 piston sticky=0 facing=north extended=0
+24 3 56 piston_head sticky=1 facing=south short=0
+25 3 56 piston sticky=1 facing=south extended=0
+26 3 56 glass
+28 3 56 glass
+30 3 56 redstone_block
+32 3 56 glass
+34 3 56 glass
+35 3 56 piston_head sticky=0 facing=north short=0
+36 3 56 glass
+24 3 57 piston sticky=0 facing=north extended=0
+26 3 57 piston sticky=1 facing=south extended=1
+27 3 57 piston sticky=1 facing=east extended=1
+28 3 57 piston_head sticky=1 facing=east short=0
+29 3 57 redstone_block
+30 3 57 glass
+32 3 57 glass
+34 3 57 redstone_block
+35 3 57 piston sticky=0 facing=north extended=1
+36 3 57 glass
+25 3 58 piston sticky=0 facing=north extended=0
+26 3 58 piston_head sticky=1 facing=south short=0
+27 3 58 piston sticky=1 facing=south extended=0
+28 3 58 glass
+30 3 58 glass
+32 3 58 redstone_block
+34 3 58 glass
+36 3 58 glass
+26 3 59 piston sticky=0 facing=north extended=0
+28 3 59 piston sticky=1 facing=south extended=1
+29 3 59 piston sticky=1 facing=east extended=1
+30 3 59 piston_head sticky=1 facing=east short=0
+31 3 59 redstone_block
+32 3 59 glass
+34 3 59 glass
+36 3 59 redstone_block
+27 3 60 piston sticky=0 facing=north extended=0
+28 3 60 piston_head sticky=1 facing=south short=0
+29 3 60 piston sticky=1 facing=south extended=0
+30 3 60 glass
+32 3 60 glass
+34 3 60 redstone_block
+36 3 60 glass
+28 3 61 piston sticky=0 facing=north extended=0
+30 3 61 piston sticky=1 facing=south extended=1
+31 3 61 piston sticky=1 facing=east extended=1
+32 3 61 piston_head sticky=1 facing=east short=0
+33 3 61 redstone_block
+34 3 61 glass
+36 3 61 piston sticky=1 facing=south extended=0
+29 3 62 piston sticky=0 facing=north extended=0
+30 3 62 piston_head sticky=1 facing=south short=0
+31 3 62 piston sticky=1 facing=south extended=0
+32 3 62 glass
+34 3 62 glass
+36 3 62 piston_head sticky=0 facing=north short=0
+30 3 63 piston sticky=0 facing=north extended=0
+32 3 63 piston sticky=1 facing=south extended=1
+33 3 63 piston sticky=1 facing=east extended=1
+34 3 63 piston_head sticky=1 facing=east short=0
+35 3 63 redstone_block
+36 3 63 piston sticky=0 facing=north extended=1
+31 3 64 piston sticky=0 facing=north extended=0
+32 3 64 piston_head sticky=1 facing=south short=0
+33 3 64 piston sticky=1 facing=south extended=0
+34 3 64 glass
+32 3 65 piston sticky=0 facing=north extended=0
+34 3 65 piston sticky=1 facing=south extended=1
+33 3 66 piston sticky=0 facing=north extended=0
+34 3 66 piston_head sticky=1 facing=south short=0
+34 3 67 piston sticky=0 facing=north extended=0
+4 4 13 piston sticky=1 facing=south extended=1
+5 4 13 redstone_block
+4 4 14 piston_head sticky=1 facing=south short=0
+5 4 14 glass
+3 4 15 redstone_block
+4 4 15 piston sticky=1 facing=south extended=1
+5 4 15 glass
+3 4 16 glass
+4 4 16 piston_head sticky=1 facing=south short=0
+5 4 16 redstone_block
+3 4 17 glass
+4 4 17 piston sticky=1 facing=south extended=0
+5 4 17 glass
+6 4 17 piston sticky=1 facing=south extended=1
+7 4 17 redstone_block
+3 4 18 redstone_block
+4 4 18 piston sticky=1 facing=south extended=1
+5 4 18 glass
+6 4 18 piston_head sticky=1 facing=south short=0
+7 4 18 glass
+3 4 19 glass
+4 4 19 piston_head sticky=1 facing=south short=0
+5 4 19 redstone_block
+6 4 19 piston sticky=1 facing=south extended=1
+7 4 19 glass
+8 4 19 piston sticky=1 facing=south extended=1
+9 4 19 redstone_block
+3 4 20 glass
+4 4 20 piston sticky=1 facing=south extended=0
+5 4 20 glass
+6 4 20 piston_head sticky=1 facing=south short=0
+7 4 20 glass
+8 4 20 piston_head sticky=1 facing=south short=0
+9 4 20 glass
+3 4 21 glass
+4 4 21 piston sticky=1 facing=south extended=0
+6 4 21 piston sticky=1 facing=south extended=0
+7 4 21 redstone_block
+8 4 21 piston sticky=1 facing=south extended=1
+9 4 21 glass
+10 4 21 piston sticky=1 facing=south extended=1
+11 4 21 redstone_block
+3 4 22 glass
+4 4 22 piston sticky=1 facing=south extended=1
+5 4 22 redstone_block
+6 4 22 piston sticky=1 facing=south extended=1
+7 4 22 glass
+8 4 22 piston_head sticky=1 facing=south short=0
+9 4 22 glass
+10 4 22 piston_head sticky=1 facing=south short=0
+11 4 22 glass
+4 4 23 piston_head sticky=1 facing=south short=0
+5 4 23 piston sticky=1 facing=north extended=0
+6 4 23 piston_head sticky=1 facing=south short=0
+8 4 23 piston sticky=1 facing=south extended=0
+9 4 23 redstone_block
+10 4 23 piston sticky=1 facing=south extended=1
+11 4 23 glass
+12 4 23 piston sticky=1 facing=south extended=1
+13 4 23 redstone_block
+3 4 24 piston sticky=0 facing=north extended=0
+4 4 24 piston sticky=1 facing=south extended=1
+5 4 24 glass
+6 4 24 piston sticky=1 facing=south extended=0
+7 4 24 redstone_block
+8 4 24 piston sticky=1 facing=south extended=1
+9 4 24 glass
+10 4 24 piston_head sticky=1 facing=south short=0
+11 4 24 glass
+12 4 24 piston_head sticky=1 facing=south short=0
+13 4 24 glass
+3 4 25 glass
+4 4 25 piston_head sticky=1 facing=south short=0
+5 4 25 glass
+6 4 25 piston sticky=1 facing=south extended=0
+7 4 25 piston sticky=1 facing=north extended=0
+8 4 25 piston_head sticky=1 facing=south short=0
+10 4 25 piston sticky=1 facing=south extended=0
+11 4 25 redstone_block
+12 4 25 piston sticky=1 facing=south extended=1
+13 4 25 glass
+14 4 25 piston sticky=1 facing=south extended=1
+15 4 25 redstone_block
+3 4 26 redstone_block
+4 4 26 piston sticky=1 facing=south extended=1
+5 4 26 glass
+6 4 26 piston sticky=1 facing=south extended=1
+7 4 26 glass
+8 4 26 piston sticky=1 facing=south extended=0
+9 4 26 redstone_block
+10 4 26 piston sticky=1 facing=south extended=1
+11 4 26 glass
+12 4 26 piston_head sticky=1 facing=south short=0
+13 4 26 glass
+14 4 26 piston_head sticky=1 facing=south short=0
+15 4 26 glass
+3 4 27 glass
+4 4 27 piston_head sticky=1 facing=south short=0
+5 4 27 glass
+6 4 27 piston_head sticky=1 facing=south short=0
+7 4 27 glass
+8 4 27 piston sticky=1 facing=south extended=0
+9 4 27 piston sticky=1 facing=north extended=0
+10 4 27 piston_head sticky=1 facing=south short=0
+12 4 27 piston sticky=1 facing=south extended=0
+13 4 27 redstone_block
+14 4 27 piston sticky=1 facing=south extended=1
+15 4 27 glass
+16 4 27 piston sticky=1 facing=south extended=1
+17 4 27 redstone_block
+3 4 28 glass
+4 4 28 piston sticky=1 facing=south extended=0
+5 4 28 redstone_block
+6 4 28 piston sticky=1 facing=south extended=1
+7 4 28 glass
+8 4 28 piston sticky=1 facing=south extended=1
+9 4 28 glass
+10 4 28 piston sticky=1 facing=south extended=0
+11 4 28 redstone_block
+12 4 28 piston sticky=1 facing=south extended=1
+13 4 28 glass
+14 4 28 piston_head sticky=1 facing=south short=0
+15 4 28 glass
+16 4 28 piston_head sticky=1 facing=south short=0
+17 4 28 glass
+3 4 29 glass
+4 4 29 piston sticky=1 facing=south extended=0
+5 4 29 glass
+6 4 29 piston_head sticky=1 facing=south short=0
+7 4 29 glass
+8 4 29 piston_head sticky=1 facing=south short=0
+9 4 29 glass
+10 4 29 piston sticky=1 facing=south extended=0
+11 4 29 piston sticky=1 facing=north extended=0
+12 4 29 piston_head sticky=1 facing=south short=0
+14 4 29 piston sticky=1 facing=south extended=0
+15 4 29 redstone_block
+16 4 29 piston sticky=1 facing=south extended=1
+17 4 29 glass
+18 4 29 piston sticky=1 facing=south extended=1
+19 4 29 redstone_block
+3 4 30 redstone_block
+4 4 30 piston sticky=1 facing=south extended=1
+5 4 30 glass
+6 4 30 piston sticky=1 facing=south extended=0
+7 4 30 redstone_block
+8 4 30 piston sticky=1 facing=south extended=1
+9 4 30 glass
+10 4 30 piston sticky=1 facing=south extended=1
+11 4 30 glass
+12 4 30 piston sticky=1 facing=south extended=0
+13 4 30 redstone_block
+14 4 30 piston sticky=1 facing=south extended=1
+15 4 30 glass
+16 4 30 piston_head sticky=1 facing=south short=0
+17 4 30 glass
+18 4 30 piston_head sticky=1 facing=south short=0
+19 4 30 glass
+3 4 31 glass
+4 4 31 piston_head sticky=1 facing=south short=0
+5 4 31 redstone_block
+6 4 31 piston sticky=1 facing=south extended=1
+7 4 31 glass
+8 4 31 piston_head sticky=1 facing=south short=0
+9 4 31 glass
+10 4 31 piston_head sticky=1 facing=south short=0
+11 4 31 glass
+12 4 31 piston sticky=1 facing=south extended=0
+13 4 31 piston sticky=1 facing=north extended=0
+14 4 31 piston_head sticky=1 facing=south short=0
+16 4 31 piston sticky=1 facing=south extended=0
+17 4 31 redstone_block
+18 4 31 piston sticky=1 facing=south extended=1
+19 4 31 glass
+20 4 31 piston sticky=1 facing=south extended=1
+21 4 31 redstone_block
+2 4 32 redstone_block
+3 4 32 glass
+4 4 32 piston sticky=1 facing=south extended=0
+5 4 32 glass
+6 4 32 piston_head sticky=1 facing=south short=0
+7 4 32 glass
+8 4 32 piston sticky=1 facing=south extended=0
+9 4 32 redstone_block
+10 4 32 piston sticky=1 facing=south extended=1
+11 4 32 glass
+12 4 32 piston sticky=1 facing=south extended=1
+13 4 32 glass
+14 4 32 piston sticky=1 facing=south extended=0
+15 4 32 redstone_block
+16 4 32 piston sticky=1 facing=south extended=1
+17 4 32 glass
+18 4 32 piston_head sticky=1 facing=south short=0
+19 4 32 glass
+20 4 32 piston_head sticky=1 facing=south short=0
+21 4 32 glass
+2 4 33 piston_head sticky=1 facing=north short=0
+3 4 33 piston sticky=0 facing=north extended=0
+4 4 33 piston sticky=1 facing=south extended=1
+5 4 33 piston sticky=1 facing=south extended=0
+6 4 33 piston sticky=1 facing=south extended=0
+7 4 33 redstone_block
+8 4 33 piston sticky=1 facing=south extended=1
+9 4 33 glass
+10 4 33 piston_head sticky=1 facing=south short=0
+11 4 33 glass
+12 4 33 piston_head sticky=1 facing=south short=0
+13 4 33 glass
+14 4 33 piston sticky=1 facing=south extended=0
+15 4 33 piston sticky=1 facing=north extended=0
+16 4 33 piston_head sticky=1 facing=south short=0
+18 4 33 piston sticky=1 facing=south extended=0
+19 4 33 redstone_block
+20 4 33 piston sticky=1 facing=south extended=1
+21 4 33 glass
+22 4 33 piston sticky=1 facing=south extended=1
+23 4 33 redstone_block
+1 4 34 redstone_block
+2 4 34 piston sticky=1 facing=north extended=1
+3 4 34 piston sticky=1 facing=south extended=0
+4 4 34 piston_head sticky=1 facing=south short=0
+5 4 34 piston_head sticky=0 facing=north short=0
+6 4 34 piston sticky=1 facing=south extended=0
+7 4 34 glass
+8 4 34 piston_head sticky=1 facing=south short=0
+9 4 34 glass
+10 4 34 piston sticky=1 facing=south extended=0
+11 4 34 redstone_block
+12 4 34 piston sticky=1 facing=south extended=1
+13 4 34 glass
+14 4 34 piston sticky=1 facing=south extended=1
+15 4 34 glass
+16 4 34 piston sticky=1 facing=south extended=0
+17 4 34 redstone_block
+18 4 34 piston sticky=1 facing=south extended=1
+19 4 34 glass
+20 4 34 piston_head sticky=1 facing=south short=0
+21 4 34 glass
+22 4 34 piston_head sticky=1 facing=south short=0
+23 4 34 glass
+1 4 35 glass
+2 4 35 piston sticky=1 facing=south extended=0
+4 4 35 redstone_block
+5 4 35 piston sticky=0 facing=north extended=1
+6 4 35 piston sticky=1 facing=south extended=0
+7 4 35 piston sticky=1 facing=south extended=0
+8 4 35 piston sticky=1 facing=south extended=0
+9 4 35 redstone_block
+10 4 35 piston sticky=1 facing=south extended=1
+11 4 35 glass
+12 4 35 piston_head sticky=1 facing=south short=0
+13 4 35 glass
+14 4 35 piston_head sticky=1 facing=south short=0
+15 4 35 glass
+16 4 35 piston sticky=1 facing=south extended=0
+17 4 35 piston sticky=1 facing=north extended=0
+18 4 35 piston_head sticky=1 facing=south short=0
+20 4 35 piston sticky=1 facing=south extended=0
+21 4 35 redstone_block
+22 4 35 piston sticky=1 facing=south extended=1
+23 4 35 glass
+24 4 35 piston sticky=1 facing=south extended=1
+25 4 35 redstone_block
+2 4 36 piston_head sticky=0 facing=north short=0
+3 4 36 piston sticky=0 facing=north extended=0
+5 4 36 piston sticky=1 facing=south extended=0
+7 4 36 piston_head sticky=0 facing=north short=0
+8 4 36 piston sticky=1 facing=south extended=0
+9 4 36 glass
+10 4 36 piston_head sticky=1 facing=south short=0
+11 4 36 glass
+12 4 36 piston sticky=1 facing=south extended=0
+13 4 36 redstone_block
+14 4 36 piston sticky=1 facing=south extended=1
+15 4 36 glass
+16 4 36 piston sticky=1 facing=south extended=1
+17 4 36 glass
+18 4 36 piston sticky=1 facing=south extended=0
+19 4 36 redstone_block
+20 4 36 piston sticky=1 facing=south extended=1
+21 4 36 glass
+22 4 36 piston_head sticky=1 facing=south short=0
+23 4 36 glass
+24 4 36 piston_head sticky=1 facing=south short=0
+25 4 36 glass
+1 4 37 redstone_block
+2 4 37 piston sticky=0 facing=north extended=1
+6 4 37 redstone_block
+7 4 37 piston sticky=0 facing=north extended=1
+8 4 37 piston sticky=1 facing=south extended=0
+9 4 37 piston sticky=1 facing=south extended=0
+10 4 37 piston sticky=1 facing=south extended=0
+11 4 37 redstone_block
+12 4 37 piston sticky=1 facing=south extended=1
+13 4 37 glass
+14 4 37 piston_head sticky=1 facing=south short=0
+15 4 37 glass
+16 4 37 piston_head sticky=1 facing=south short=0
+17 4 37 glass
+18 4 37 piston sticky=1 facing=south extended=0
+19 4 37 piston sticky=1 facing=north extended=0
+20 4 37 piston_head sticky=1 facing=south short=0
+22 4 37 piston sticky=1 facing=south extended=0
+23 4 37 redstone_block
+24 4 37 piston sticky=1 facing=south extended=1
+25 4 37 glass
+26 4 37 piston sticky=1 facing=south extended=1
+27 4 37 redstone_block
+1 4 38 piston sticky=1 facing=north extended=0
+5 4 38 piston sticky=0 facing=north extended=0
+7 4 38 piston sticky=1 facing=south extended=0
+9 4 38 piston_head sticky=0 facing=north short=0
+10 4 38 piston sticky=1 facing=south extended=0
+11 4 38 glass
+12 4 38 piston_head sticky=1 facing=south short=0
+13 4 38 glass
+14 4 38 piston sticky=1 facing=south extended=0
+15 4 38 redstone_block
+16 4 38 piston sticky=1 facing=south extended=1
+17 4 38 glass
+18 4 38 piston sticky=1 facing=south extended=1
+19 4 38 glass
+20 4 38 piston sticky=1 facing=south extended=0
+21 4 38 redstone_block
+22 4 38 piston sticky=1 facing=south extended=1
+23 4 38 glass
+24 4 38 piston_head sticky=1 facing=south short=0
+25 4 38 glass
+26 4 38 piston_head sticky=1 facing=south short=0
+27 4 38 glass
+1 4 39 piston sticky=1 facing=south extended=1
+8 4 39 redstone_block
+9 4 39 piston sticky=0 facing=north extended=1
+10 4 39 piston sticky=1 facing=south extended=0
+11 4 39 piston sticky=1 facing=south extended=0
+12 4 39 piston sticky=1 facing=south extended=0
+13 4 39 redstone_block
+14 4 39 piston sticky=1 facing=south extended=1
+15 4 39 glass
+16 4 39 piston_head sticky=1 facing=south short=0
+17 4 39 glass
+18 4 39 piston_head sticky=1 facing=south short=0
+19 4 39 glass
+20 4 39 piston sticky=1 facing=south extended=0
+21 4 39 piston sticky=1 facing=north extended=0
+22 4 39 piston_head sticky=1 facing=south short=0
+24 4 39 piston sticky=1 facing=south extended=0
+25 4 39 redstone_block
+26 4 39 piston sticky=1 facing=south extended=1
+27 4 39 glass
+28 4 39 piston sticky=1 facing=south extended=1
+29 4 39 redstone_block
+1 4 40 piston_head sticky=1 facing=south short=0
+7 4 40 piston sticky=0 facing=north extended=0
+9 4 40 piston sticky=1 facing=south extended=0
+11 4 40 piston_head sticky=0 facing=north short=0
+12 4 40 piston sticky=1 facing=south extended=0
+13 4 40 glass
+14 4 40 piston_head sticky=1 facing=south short=0
+15 4 40 glass
+16 4 40 piston sticky=1 facing=south extended=0
+17 4 40 redstone_block
+18 4 40 piston sticky=1 facing=south extended=1
+19 4 40 glass
+20 4 40 piston sticky=1 facing=south extended=1
+21 4 40 glass
+22 4 40 piston sticky=1 facing=south extended=0
+23 4 40 redstone_block
+24 4 40 piston sticky=1 facing=south extended=1
+25 4 40 glass
+26 4 40 piston_head sticky=1 facing=south short=0
+27 4 40 glass
+28 4 40 piston_head sticky=1 facing=south short=0
+29 4 40 glass
+1 4 41 piston sticky=0 facing=north extended=0
+10 4 41 redstone_block
+11 4 41 piston sticky=0 facing=north extended=1
+12 4 41 piston sticky=1 facing=south extended=0
+13 4 41 piston sticky=1 facing=south extended=0
+14 4 41 piston sticky=1 facing=south extended=0
+15 4 41 redstone_block
+16 4 41 piston sticky=1 facing=south extended=1
+17 4 41 glass
+18 4 41 piston_head sticky=1 facing=south short=0
+19 4 41 glass
+20 4 41 piston_head sticky=1 facing=south short=0
+21 4 41 glass
+22 4 41 piston sticky=1 facing=south extended=0
+23 4 41 piston sticky=1 facing=north extended=0
+24 4 41 piston_head sticky=1 facing=south short=0
+26 4 41 piston sticky=1 facing=south extended=0
+27 4 41 redstone_block
+28 4 41 piston sticky=1 facing=south extended=1
+29 4 41 glass
+30 4 41 piston sticky=1 facing=south extended=1
+31 4 41 redstone_block
+9 4 42 piston sticky=0 facing=north extended=0
+11 4 42 piston sticky=1 facing=south extended=0
+13 4 42 piston_head sticky=0 facing=north short=0
+14 4 42 piston sticky=1 facing=south extended=0
+15 4 42 glass
+16 4 42 piston_head sticky=1 facing=south short=0
+17 4 42 glass
+18 4 42 piston sticky=1 facing=south extended=0
+19 4 42 redstone_block
+20 4 42 piston sticky=1 facing=south extended=1
+21 4 42 glass
+22 4 42 piston sticky=1 facing=south extended=1
+23 4 42 glass
+24 4 42 piston sticky=1 facing=south extended=0
+25 4 42 redstone_block
+26 4 42 piston sticky=1 facing=south extended=1
+27 4 42 glass
+28 4 42 piston_head sticky=1 facing=south short=0
+29 4 42 glass
+30 4 42 piston_head sticky=1 facing=south short=0
+31 4 42 glass
+12 4 43 redstone_block
+13 4 43 piston sticky=0 facing=north extended=1
+14 4 43 piston sticky=1 facing=south extended=0
+15 4 43 piston sticky=1 facing=south extended=0
+16 4 43 piston sticky=1 facing=south extended=0
+17 4 43 redstone_block
+18 4 43 piston sticky=1 facing=south extended=1
+19 4 43 glass
+20 4 43 piston_head sticky=1 facing=south short=0
+21 4 43 glass
+22 4 43 piston_head sticky=1 facing=south short=0
+23 4 43 glass
+24 4 43 piston sticky=1 facing=south extended=0
+25 4 43 piston sticky=1 facing=north extended=0
+26 4 43 piston_head sticky=1 facing=south short=0
+28 4 43 piston sticky=1 facing=south extended=0
+29 4 43 redstone_block
+30 4 43 piston sticky=1 facing=south extended=1
+31 4 43 glass
+32 4 43 piston sticky=1 facing=south extended=1
+33 4 43 redstone_block
+11 4 44 piston sticky=0 facing=north extended=0
+13 4 44 piston sticky=1 facing=south extended=0
+15 4 44 piston_head sticky=0 facing=north short=0
+16 4 44 piston sticky=1 facing=south extended=0
+17 4 44 glass
+18 4 44 piston_head sticky=1 facing=south short=0
+19 4 44 glass
+20 4 44 piston sticky=1 facing=south extended=0
+21 4 44 redstone_block
+22 4 44 piston sticky=1 facing=south extended=1
+23 4 44 glass
+24 4 44 piston sticky=1 facing=south extended=1
+25 4 44 glass
+26 4 44 piston sticky=1 facing=south extended=0
+27 4 44 redstone_block
+28 4 44 piston sticky=1 facing=south extended=1
+29 4 44 glass
+30 4 44 piston_head sticky=1 facing=south short=0
+31 4 44 glass
+32 4 44 piston_head sticky=1 facing=south short=0
+33 4 44 glass
+36 4 44 redstone_block
+14 4 45 redstone_block
+15 4 45 piston sticky=0 facing=north extended=1
+16 4 45 piston sticky=1 facing=south extended=0
+17 4 45 piston sticky=1 facing=south extended=0
+18 4 45 piston sticky=1 facing=south extended=0
+19 4 45 redstone_block
+20 4 45 piston sticky=1 facing=south extended=1
+21 4 45 glass
+22 4 45 piston_head sticky=1 facing=south short=0
+23 4 45 glass
+24 4 45 piston_head sticky=1 facing=south short=0
+25 4 45 glass
+26 4 45 piston sticky=1 facing=south extended=0
+27 4 45 piston sticky=1 facing=north extended=0
+28 4 45 piston_head sticky=1 facing=south short=0
+30 4 45 piston sticky=1 facing=south extended=0
+31 4 45 redstone_block
+32 4 45 piston sticky=1 facing=south extended=1
+33 4 45 glass
+34 4 45 piston sticky=1 facing=south extended=1
+35 4 45 redstone_block
+36 4 45 glass
+13 4 46 piston sticky=0 facing=north extended=0
+15 4 46 piston sticky=1 facing=south extended=0
+17 4 46 piston_head sticky=0 facing=north short=0
+18 4 46 piston sticky=1 facing=south extended=0
+19 4 46 glass
+20 4 46 piston_head sticky=1 facing=south short=0
+21 4 46 glass
+22 4 46 piston sticky=1 facing=south extended=0
+23 4 46 redstone_block
+24 4 46 piston sticky=1 facing=south extended=1
+25 4 46 glass
+26 4 46 piston sticky=1 facing=south extended=1
+27 4 46 glass
+28 4 46 piston sticky=1 facing=south extended=0
+29 4 46 redstone_block
+30 4 46 piston sticky=1 facing=south extended=1
+31 4 46 glass
+32 4 46 piston_head sticky=1 facing=south short=0
+33 4 46 glass
+34 4 46 piston_head sticky=1 facing=south short=0
+35 4 46 glass
+36 4 46 glass
+16 4 47 redstone_block
+17 4 47 piston sticky=0 facing=north extended=1
+18 4 47 piston sticky=1 facing=south extended=0
+19 4 47 piston sticky=1 facing=south extended=0
+20 4 47 piston sticky=1 facing=south extended=0
+21 4 47 redstone_block
+22 4 47 piston sticky=1 facing=south extended=1
+23 4 47 glass
+24 4 47 piston_head sticky=1 facing=south short=0
+25 4 47 glass
+26 4 47 piston_head sticky=1 facing=south short=0
+27 4 47 glass
+28 4 47 piston sticky=1 facing=south extended=0
+29 4 47 piston sticky=1 facing=north extended=0
+30 4 47 piston_head sticky=1 facing=south short=0
+32 4 47 piston sticky=1 facing=south extended=0
+33 4 47 redstone_block
+34 4 47 piston sticky=1 facing=south extended=1
+35 4 47 glass
+36 4 47 redstone_block
+15 4 48 piston sticky=0 facing=north extended=0
+17 4 48 piston sticky=1 facing=south extended=0
+19 4 48 piston_head sticky=0 facing=north short=0
+20 4 48 piston sticky=1 facing=south extended=0
+21 4 48 glass
+22 4 48 piston_head sticky=1 facing=south short=0
+23 4 48 glass
+24 4 48 piston sticky=1 facing=south extended=0
+25 4 48 redstone_block
+26 4 48 piston sticky=1 facing=south extended=1
+27 4 48 glass
+28 4 48 piston sticky=1 facing=south extended=1
+29 4 48 glass
+30 4 48 piston sticky=1 facing=south extended=0
+31 4 48 redstone_block
+32 4 48 piston sticky=1 facing=south extended=1
+33 4 48 glass
+34 4 48 piston_head sticky=1 facing=south short=0
+35 4 48 glass
+36 4 48 piston_head sticky=1 facing=north short=0
+18 4 49 redstone_block
+19 4 49 piston sticky=0 facing=north extended=1
+20 4 49 piston sticky=1 facing=south extended=0
+21 4 49 piston sticky=1 facing=south extended=0
+22 4 49 piston sticky=1 facing=south extended=0
+23 4 49 redstone_block
+24 4 49 piston sticky=1 facing=south extended=1
+25 4 49 glass
+26 4 49 piston_head sticky=1 facing=south short=0
+27 4 49 glass
+28 4 49 piston_head sticky=1 facing=south short=0
+29 4 49 glass
+30 4 49 piston sticky=1 facing=south extended=0
+31 4 49 piston sticky=1 facing=north extended=0
+32 4 49 piston_head sticky=1 facing=south short=0
+34 4 49 piston sticky=1 facing=south extended=0
+35 4 49 redstone_block
+36 4 49 piston sticky=1 facing=north extended=1
+17 4 50 piston sticky=0 facing=north extended=0
+19 4 50 piston sticky=1 facing=south extended=0
+21 4 50 piston_head sticky=0 facing=north short=0
+22 4 50 piston sticky=1 facing=south extended=0
+23 4 50 glass
+24 4 50 piston_head sticky=1 facing=south short=0
+25 4 50 glass
+26 4 50 piston sticky=1 facing=south extended=0
+27 4 50 redstone_block
+28 4 50 piston sticky=1 facing=south extended=1
+29 4 50 glass
+30 4 50 piston sticky=1 facing=south extended=1
+31 4 50 glass
+32 4 50 piston sticky=1 facing=south extended=0
+33 4 50 redstone_block
+34 4 50 piston sticky=1 facing=south extended=1
+35 4 50 glass
+36 4 50 piston sticky=1 facing=south extended=0
+20 4 51 redstone_block
+21 4 51 piston sticky=0 facing=north extended=1
+22 4 51 piston sticky=1 facing=south extended=0
+23 4 51 piston sticky=1 facing=south extended=0
+24 4 51 piston sticky=1 facing=south extended=0
+25 4 51 redstone_block
+26 4 51 piston sticky=1 facing=south extended=1
+27 4 51 glass
+28 4 51 piston_head sticky=1 facing=south short=0
+29 4 51 glass
+30 4 51 piston_head sticky=1 facing=south short=0
+31 4 51 glass
+32 4 51 piston sticky=1 facing=south extended=0
+33 4 51 piston sticky=1 facing=north extended=0
+34 4 51 piston_head sticky=1 facing=south short=0
+36 4 51 piston_head sticky=0 facing=north short=0
+19 4 52 piston sticky=0 facing=north extended=0
+21 4 52 piston sticky=1 facing=south extended=0
+23 4 52 piston_head sticky=0 facing=north short=0
+24 4 52 piston sticky=1 facing=south extended=0
+25 4 52 glass
+26 4 52 piston_head sticky=1 facing=south short=0
+27 4 52 glass
+28 4 52 piston sticky=1 facing=south extended=0
+29 4 52 redstone_block
+30 4 52 piston sticky=1 facing=south extended=1
+31 4 52 glass
+32 4 52 piston sticky=1 facing=south extended=1
+33 4 52 glass
+34 4 52 piston sticky=1 facing=south extended=0
+35 4 52 redstone_block
+36 4 52 piston sticky=0 facing=north extended=1
+22 4 53 redstone_block
+23 4 53 piston sticky=0 facing=north extended=1
+24 4 53 piston sticky=1 facing=south extended=0
+25 4 53 piston sticky=1 facing=south extended=0
+26 4 53 piston sticky=1 facing=south extended=0
+27 4 53 redstone_block
+28 4 53 piston sticky=1 facing=south extended=1
+29 4 53 glass
+30 4 53 piston_head sticky=1 facing=south short=0
+31 4 53 glass
+32 4 53 piston_head sticky=1 facing=south short=0
+33 4 53 glass
+34 4 53 piston sticky=1 facing=south extended=0
+35 4 53 piston sticky=1 facing=north extended=0
+21 4 54 piston sticky=0 facing=north extended=0
+23 4 54 piston sticky=1 facing=south extended=0
+25 4 54 piston_head sticky=0 facing=north short=0
+26 4 54 piston sticky=1 facing=south extended=0
+27 4 54 glass
+28 4 54 piston_head sticky=1 facing=south short=0
+29 4 54 glass
+30 4 54 piston sticky=1 facing=south extended=0
+31 4 54 redstone_block
+32 4 54 piston sticky=1 facing=south extended=1
+33 4 54 glass
+34 4 54 piston sticky=1 facing=south extended=1
+35 4 54 glass
+24 4 55 redstone_block
+25 4 55 piston sticky=0 facing=north extended=1
+26 4 55 piston sticky=1 facing=south extended=0
+27 4 55 piston sticky=1 facing=south extended=0
+28 4 55 piston sticky=1 facing=south extended=0
+29 4 55 redstone_block
+30 4 55 piston sticky=1 facing=south extended=1
+31 4 55 glass
+32 4 55 piston_head sticky=1 facing=south short=0
+33 4 55 glass
+34 4 55 piston_head sticky=1 facing=south short=0
+35 4 55 glass
+23 4 56 piston sticky=0 facing=north extended=0
+25 4 56 piston sticky=1 facing=south extended=0
+27 4 56 piston_head sticky=0 facing=north short=0
+28 4 56 piston sticky=1 facing=south extended=0
+29 4 56 glass
+30 4 56 piston_head sticky=1 facing=south short=0
+31 4 56 glass
+32 4 56 piston sticky=1 facing=south extended=0
+33 4 56 redstone_block
+34 4 56 piston sticky=1 facing=south extended=1
+35 4 56 glass
+26 4 57 redstone_block
+27 4 57 piston sticky=0 facing=north extended=1
+28 4 57 piston sticky=1 facing=south extended=0
+29 4 57 piston sticky=1 facing=south extended=0
+30 4 57 piston sticky=1 facing=south extended=0
+31 4 57 redstone_block
+32 4 57 piston sticky=1 facing=south extended=1
+33 4 57 glass
+34 4 57 piston_head sticky=1 facing=south short=0
+35 4 57 glass
+25 4 58 piston sticky=0 facing=north extended=0
+27 4 58 piston sticky=1 facing=south extended=0
+29 4 58 piston_head sticky=0 facing=north short=0
+30 4 58 piston sticky=1 facing=south extended=0
+31 4 58 glass
+32 4 58 piston_head sticky=1 facing=south short=0
+33 4 58 glass
+34 4 58 piston sticky=1 facing=south extended=0
+35 4 58 redstone_block
+28 4 59 redstone_block
+29 4 59 piston sticky=0 facing=north extended=1
+30 4 59 piston sticky=1 facing=south extended=0
+31 4 59 piston sticky=1 facing=south extended=0
+32 4 59 piston sticky=1 facing=south extended=0
+33 4 59 redstone_block
+34 4 59 piston sticky=1 facing=south extended=1
+35 4 59 glass
+27 4 60 piston sticky=0 facing=north extended=0
+29 4 60 piston sticky=1 facing=south extended=0
+31 4 60 piston_head sticky=0 facing=north short=0
+32 4 60 piston sticky=1 facing=south extended=0
+33 4 60 glass
+34 4 60 piston_head sticky=1 facing=south short=0
+35 4 60 glass
+30 4 61 redstone_block
+31 4 61 piston sticky=0 facing=north extended=1
+32 4 61 piston sticky=1 facing=south extended=0
+33 4 61 piston sticky=1 facing=south extended=0
+34 4 61 piston sticky=1 facing=south extended=0
+35 4 61 redstone_block
+29 4 62 piston sticky=0 facing=north extended=0
+31 4 62 piston sticky=1 facing=south extended=0
+33 4 62 piston_head sticky=0 facing=north short=0
+34 4 62 piston sticky=1 facing=south extended=0
+35 4 62 glass
+32 4 63 redstone_block
+33 4 63 piston sticky=0 facing=north extended=1
+34 4 63 piston sticky=1 facing=south extended=0
+35 4 63 piston sticky=1 facing=south extended=0
+31 4 64 piston sticky=0 facing=north extended=0
+33 4 64 piston sticky=1 facing=south extended=0
+35 4 64 piston_head sticky=0 facing=north short=0
+34 4 65 redstone_block
+35 4 65 piston sticky=0 facing=north extended=1
+33 4 66 piston sticky=0 facing=north extended=0
+1 5 38 piston sticky=1 facing=south extended=0
+1 5 39 piston_head sticky=0 facing=north short=0
+1 5 40 piston sticky=0 facing=north extended=1
+36 5 40 redstone_block
+36 5 41 glass
+36 5 42 glass
+36 5 43 redstone_block
+36 5 44 piston_head sticky=1 facing=north short=0
+36 5 45 piston sticky=1 facing=north extended=1
+36 5 46 glass
+36 5 47 piston sticky=1 facing=south extended=1
+36 5 48 piston_head sticky=1 facing=south short=0
+36 5 49 piston sticky=0 facing=north extended=0
+1 6 37 redstone_block
+36 6 37 redstone_block
+1 6 38 glass
+36 6 38 glass
+1 6 39 redstone_block
+36 6 39 redstone_block
+1 6 40 piston_head sticky=1 facing=north short=0
+36 6 40 piston_head sticky=1 facing=north short=0
+1 6 41 piston sticky=1 facing=north extended=1
+2 6 41 redstone_block
+36 6 41 piston sticky=1 facing=north extended=1
+1 6 42 piston sticky=1 facing=south extended=0
+2 6 42 glass
+36 6 42 glass
+1 6 43 piston_head sticky=0 facing=north short=0
+36 6 43 piston sticky=1 facing=south extended=1
+1 6 44 piston sticky=0 facing=north extended=1
+2 6 44 redstone_block
+36 6 44 piston_head sticky=1 facing=south short=0
+2 6 45 piston sticky=1 facing=north extended=0
+36 6 45 piston sticky=0 facing=north extended=0
+2 6 46 piston sticky=1 facing=south extended=1
+2 6 47 piston_head sticky=1 facing=south short=0
+2 6 48 piston sticky=0 facing=north extended=0
+32 7 0 redstone_block
+32 7 1 glass
+31 7 3 redstone_block
+32 7 3 redstone_block
+30 7 4 redstone_block
+31 7 4 glass
+32 7 4 piston sticky=1 facing=north extended=0
+30 7 5 glass
+31 7 5 piston sticky=1 facing=south extended=0
+32 7 5 glass
+28 7 6 redstone_block
+31 7 6 piston_head sticky=0 facing=north short=0
+32 7 6 glass
+28 7 7 glass
+29 7 7 redstone_block
+30 7 7 redstone_block
+31 7 7 piston sticky=0 facing=north extended=1
+32 7 7 glass
+26 7 8 redstone_block
+29 7 8 glass
+30 7 8 piston sticky=1 facing=north extended=0
+32 7 8 glass
+26 7 9 glass
+27 7 9 redstone_block
+28 7 9 redstone_block
+29 7 9 glass
+30 7 9 glass
+32 7 9 glass
+24 7 10 redstone_block
+27 7 10 glass
+28 7 10 piston sticky=1 facing=north extended=0
+29 7 10 glass
+30 7 10 glass
+32 7 10 glass
+24 7 11 glass
+25 7 11 redstone_block
+26 7 11 redstone_block
+27 7 11 glass
+28 7 11 glass
+29 7 11 piston sticky=1 facing=south extended=0
+30 7 11 glass
+32 7 11 glass
+22 7 12 redstone_block
+25 7 12 glass
+26 7 12 piston sticky=1 facing=north extended=0
+27 7 12 glass
+28 7 12 glass
+29 7 12 piston_head sticky=0 facing=north short=0
+30 7 12 glass
+31 7 12 redstone_block
+32 7 12 glass
+22 7 13 glass
+23 7 13 redstone_block
+24 7 13 redstone_block
+25 7 13 glass
+26 7 13 glass
+27 7 13 piston sticky=1 facing=south extended=0
+28 7 13 glass
+29 7 13 piston sticky=0 facing=north extended=1
+30 7 13 glass
+31 7 13 glass
+32 7 13 glass
+20 7 14 redstone_block
+23 7 14 glass
+24 7 14 piston sticky=1 facing=north extended=0
+25 7 14 glass
+26 7 14 glass
+27 7 14 piston_head sticky=0 facing=north short=0
+28 7 14 glass
+30 7 14 glass
+31 7 14 glass
+32 7 14 piston sticky=1 facing=south extended=0
+20 7 15 glass
+21 7 15 redstone_block
+22 7 15 redstone_block
+23 7 15 glass
+24 7 15 glass
+25 7 15 piston sticky=1 facing=south extended=0
+26 7 15 glass
+27 7 15 piston sticky=0 facing=north extended=1
+28 7 15 glass
+30 7 15 glass
+32 7 15 piston_head sticky=0 facing=north short=0
+18 7 16 redstone_block
+21 7 16 glass
+22 7 16 piston sticky=1 facing=north extended=0
+23 7 16 glass
+24 7 16 glass
+25 7 16 piston_head sticky=0 facing=north short=0
+26 7 16 glass
+28 7 16 glass
+30 7 16 glass
+31 7 16 redstone_block
+32 7 16 piston sticky=0 facing=north extended=1
+18 7 17 glass
+19 7 17 redstone_block
+20 7 17 redstone_block
+21 7 17 glass
+22 7 17 glass
+23 7 17 piston sticky=1 facing=south extended=0
+24 7 17 glass
+25 7 17 piston sticky=0 facing=north extended=1
+26 7 17 glass
+28 7 17 glass
+30 7 17 piston sticky=1 facing=south extended=0
+31 7 17 piston sticky=1 facing=north extended=0
+16 7 18 redstone_block
+19 7 18 glass
+20 7 18 piston sticky=1 facing=north extended=0
+21 7 18 glass
+22 7 18 glass
+23 7 18 piston_head sticky=0 facing=north short=0
+24 7 18 glass
+26 7 18 glass
+28 7 18 glass
+30 7 18 piston_head sticky=0 facing=north short=0
+31 7 18 piston sticky=1 facing=south extended=1
+16 7 19 glass
+17 7 19 redstone_block
+18 7 19 redstone_block
+19 7 19 glass
+20 7 19 glass
+21 7 19 piston sticky=1 facing=south extended=0
+22 7 19 glass
+23 7 19 piston sticky=0 facing=north extended=1
+24 7 19 glass
+26 7 19 glass
+28 7 19 piston sticky=1 facing=south extended=0
+30 7 19 piston sticky=0 facing=north extended=1
+31 7 19 piston_head sticky=1 facing=south short=0
+14 7 20 redstone_block
+17 7 20 glass
+18 7 20 piston sticky=1 facing=north extended=0
+19 7 20 glass
+20 7 20 glass
+21 7 20 piston_head sticky=0 facing=north short=0
+22 7 20 glass
+24 7 20 glass
+26 7 20 glass
+28 7 20 piston_head sticky=0 facing=north short=0
+31 7 20 piston sticky=0 facing=north extended=0
+14 7 21 glass
+15 7 21 redstone_block
+16 7 21 redstone_block
+17 7 21 glass
+18 7 21 glass
+19 7 21 piston sticky=1 facing=south extended=0
+20 7 21 glass
+21 7 21 piston sticky=0 facing=north extended=1
+22 7 21 glass
+24 7 21 glass
+26 7 21 piston sticky=1 facing=south extended=0
+28 7 21 piston sticky=0 facing=north extended=1
+12 7 22 redstone_block
+15 7 22 glass
+16 7 22 piston sticky=1 facing=north extended=0
+17 7 22 glass
+18 7 22 glass
+19 7 22 piston_head sticky=0 facing=north short=0
+20 7 22 glass
+22 7 22 glass
+24 7 22 glass
+26 7 22 piston_head sticky=0 facing=north short=0
+12 7 23 glass
+13 7 23 redstone_block
+14 7 23 redstone_block
+15 7 23 glass
+16 7 23 glass
+17 7 23 piston sticky=1 facing=south extended=0
+18 7 23 glass
+19 7 23 piston sticky=0 facing=north extended=1
+20 7 23 glass
+22 7 23 glass
+24 7 23 piston sticky=1 facing=south extended=0
+26 7 23 piston sticky=0 facing=north extended=1
+10 7 24 redstone_block
+13 7 24 glass
+14 7 24 piston sticky=1 facing=north extended=0
+15 7 24 glass
+16 7 24 glass
+17 7 24 piston_head sticky=0 facing=north short=0
+18 7 24 glass
+20 7 24 glass
+22 7 24 glass
+24 7 24 piston_head sticky=0 facing=north short=0
+10 7 25 glass
+11 7 25 redstone_block
+12 7 25 redstone_block
+13 7 25 glass
+14 7 25 glass
+15 7 25 piston sticky=1 facing=south extended=0
+16 7 25 glass
+17 7 25 piston sticky=0 facing=north extended=1
+18 7 25 glass
+20 7 25 glass
+22 7 25 piston sticky=1 facing=south extended=0
+24 7 25 piston sticky=0 facing=north extended=1
+8 7 26 redstone_block
+11 7 26 glass
+12 7 26 piston sticky=1 facing=north extended=0
+13 7 26 glass
+14 7 26 glass
+15 7 26 piston_head sticky=0 facing=north short=0
+16 7 26 glass
+18 7 26 glass
+20 7 26 glass
+22 7 26 piston_head sticky=0 facing=north short=0
+8 7 27 glass
+9 7 27 redstone_block
+10 7 27 redstone_block
+11 7 27 glass
+12 7 27 glass
+13 7 27 piston sticky=1 facing=south extended=0
+14 7 27 glass
+15 7 27 piston sticky=0 facing=north extended=1
+16 7 27 glass
+18 7 27 glass
+20 7 27 piston sticky=1 facing=south extended=0
+22 7 27 piston sticky=0 facing=north extended=1
+6 7 28 redstone_block
+9 7 28 glass
+10 7 28 piston sticky=1 facing=north extended=0
+11 7 28 glass
+12 7 28 glass
+13 7 28 piston_head sticky=0 facing=north short=0
+14 7 28 glass
+16 7 28 glass
+18 7 28 glass
+20 7 28 piston_head sticky=0 facing=north short=0
+6 7 29 glass
+7 7 29 redstone_block
+8 7 29 redstone_block
+9 7 29 glass
+10 7 29 glass
+11 7 29 piston sticky=1 facing=south extended=0
+12 7 29 glass
+13 7 29 piston sticky=0 facing=north extended=1
+14 7 29 glass
+16 7 29 glass
+18 7 29 piston sticky=1 facing=south extended=0
+20 7 29 piston sticky=0 facing=north extended=1
+4 7 30 redstone_block
+7 7 30 glass
+8 7 30 piston sticky=1 facing=north extended=0
+9 7 30 glass
+10 7 30 glass
+11 7 30 piston_head sticky=0 facing=north short=0
+12 7 30 glass
+14 7 30 glass
+16 7 30 glass
+18 7 30 piston_head sticky=0 facing=north short=0
+4 7 31 glass
+5 7 31 redstone_block
+6 7 31 redstone_block
+7 7 31 glass
+8 7 31 glass
+9 7 31 piston sticky=1 facing=south extended=0
+10 7 31 glass
+11 7 31 piston sticky=0 facing=north extended=1
+12 7 31 glass
+14 7 31 glass
+16 7 31 piston sticky=1 facing=south extended=0
+18 7 31 piston sticky=0 facing=north extended=1
+2 7 32 redstone_block
+5 7 32 glass
+6 7 32 piston sticky=1 facing=north extended=0
+7 7 32 glass
+8 7 32 glass
+9 7 32 piston_head sticky=0 facing=north short=0
+10 7 32 glass
+12 7 32 glass
+14 7 32 glass
+16 7 32 piston_head sticky=0 facing=north short=0
+2 7 33 glass
+3 7 33 redstone_block
+4 7 33 redstone_block
+5 7 33 glass
+6 7 33 glass
+7 7 33 piston sticky=1 facing=south extended=0
+8 7 33 glass
+9 7 33 piston sticky=0 facing=north extended=1
+10 7 33 glass
+12 7 33 glass
+14 7 33 piston sticky=1 facing=south extended=0
+16 7 33 piston sticky=0 facing=north extended=1
+36 7 33 redstone_block
+3 7 34 glass
+4 7 34 piston sticky=1 facing=north extended=0
+5 7 34 glass
+6 7 34 glass
+7 7 34 piston_head sticky=0 facing=north short=0
+8 7 34 glass
+10 7 34 glass
+12 7 34 glass
+14 7 34 piston_head sticky=0 facing=north short=0
+36 7 34 glass
+1 7 35 redstone_block
+2 7 35 redstone_block
+3 7 35 glass
+4 7 35 glass
+5 7 35 piston sticky=1 facing=south extended=0
+6 7 35 glass
+7 7 35 piston sticky=0 facing=north extended=1
+8 7 35 glass
+10 7 35 glass
+12 7 35 piston sticky=1 facing=south extended=0
+14 7 35 piston sticky=0 facing=north extended=1
+36 7 35 glass
+1 7 36 glass
+2 7 36 piston sticky=1 facing=north extended=0
+3 7 36 glass
+4 7 36 glass
+5 7 36 piston_head sticky=0 facing=north short=0
+6 7 36 glass
+8 7 36 glass
+10 7 36 glass
+12 7 36 piston_head sticky=0 facing=north short=0
+36 7 36 redstone_block
+1 7 37 glass
+2 7 37 glass
+3 7 37 piston sticky=1 facing=south extended=0
+4 7 37 glass
+5 7 37 piston sticky=0 facing=north extended=1
+6 7 37 glass
+8 7 37 glass
+10 7 37 piston sticky=1 facing=south extended=0
+12 7 37 piston sticky=0 facing=north extended=1
+36 7 37 piston_head sticky=1 facing=north short=0
+1 7 38 glass
+2 7 38 glass
+3 7 38 piston_head sticky=0 facing=north short=0
+4 7 38 glass
+6 7 38 glass
+8 7 38 glass
+10 7 38 piston_head sticky=0 facing=north short=0
+36 7 38 piston sticky=1 facing=north extended=1
+1 7 39 piston sticky=1 facing=south extended=0
+2 7 39 glass
+3 7 39 piston sticky=0 facing=north extended=1
+4 7 39 glass
+6 7 39 glass
+8 7 39 piston sticky=1 facing=south extended=0
+10 7 39 piston sticky=0 facing=north extended=1
+36 7 39 piston sticky=1 facing=south extended=1
+1 7 40 piston_head sticky=0 facing=north short=0
+2 7 40 glass
+4 7 40 glass
+6 7 40 glass
+8 7 40 piston_head sticky=0 facing=north short=0
+36 7 40 piston_head sticky=1 facing=south short=0
+1 7 41 piston sticky=0 facing=north extended=1
+2 7 41 glass
+4 7 41 glass
+6 7 41 piston sticky=1 facing=south extended=0
+8 7 41 piston sticky=0 facing=north extended=1
+36 7 41 piston sticky=0 facing=north extended=0
+2 7 42 glass
+4 7 42 glass
+6 7 42 piston_head sticky=0 facing=north short=0
+2 7 43 glass
+4 7 43 piston sticky=1 facing=south extended=0
+6 7 43 piston sticky=0 facing=north extended=1
+2 7 44 glass
+4 7 44 piston_head sticky=0 facing=north short=0
+2 7 45 piston sticky=1 facing=south extended=0
+4 7 45 piston sticky=0 facing=north extended=1
+2 7 46 piston_head sticky=0 facing=north short=0
+2 7 47 piston sticky=0 facing=north extended=1
+32 8 0 piston sticky=1 facing=up extended=1
+32 8 1 piston sticky=1 facing=south extended=0
+32 8 2 piston_head sticky=0 facing=north short=0
+32 8 3 piston sticky=0 facing=north extended=1
+30 8 4 piston sticky=1 facing=up extended=1
+30 8 5 piston sticky=1 facing=south extended=0
+28 8 6 piston sticky=1 facing=up extended=1
+30 8 6 piston_head sticky=0 facing=north short=0
+28 8 7 piston sticky=1 facing=south extended=0
+30 8 7 piston sticky=0 facing=north extended=1
+26 8 8 piston sticky=1 facing=up extended=1
+28 8 8 piston_head sticky=0 facing=north short=0
+26 8 9 piston sticky=1 facing=south extended=0
+28 8 9 piston sticky=0 facing=north extended=1
+24 8 10 piston sticky=1 facing=up extended=1
+26 8 10 piston_head sticky=0 facing=north short=0
+24 8 11 piston sticky=1 facing=south extended=0
+26 8 11 piston sticky=0 facing=north extended=1
+22 8 12 piston sticky=1 facing=up extended=1
+24 8 12 piston_head sticky=0 facing=north short=0
+22 8 13 piston sticky=1 facing=south extended=0
+24 8 13 piston sticky=0 facing=north extended=1
+30 8 13 redstone_block
+20 8 14 piston sticky=1 facing=up extended=1
+22 8 14 piston_head sticky=0 facing=north short=0
+30 8 14 glass
+20 8 15 piston sticky=1 facing=south extended=0
+22 8 15 piston sticky=0 facing=north extended=1
+28 8 15 redstone_block
+30 8 15 glass
+18 8 16 piston sticky=1 facing=up extended=1
+20 8 16 piston_head sticky=0 facing=north short=0
+28 8 16 glass
+30 8 16 redstone_block
+18 8 17 piston sticky=1 facing=south extended=0
+20 8 17 piston sticky=0 facing=north extended=1
+26 8 17 redstone_block
+28 8 17 glass
+30 8 17 glass
+16 8 18 piston sticky=1 facing=up extended=1
+18 8 18 piston_head sticky=0 facing=north short=0
+26 8 18 glass
+28 8 18 redstone_block
+30 8 18 redstone_block
+16 8 19 piston sticky=1 facing=south extended=0
+18 8 19 piston sticky=0 facing=north extended=1
+24 8 19 redstone_block
+26 8 19 glass
+28 8 19 glass
+30 8 19 piston_head sticky=1 facing=north short=0
+14 8 20 piston sticky=1 facing=up extended=1
+16 8 20 piston_head sticky=0 facing=north short=0
+24 8 20 glass
+26 8 20 redstone_block
+28 8 20 redstone_block
+30 8 20 piston sticky=1 facing=north extended=1
+14 8 21 piston sticky=1 facing=south extended=0
+16 8 21 piston sticky=0 facing=north extended=1
+22 8 21 redstone_block
+24 8 21 glass
+26 8 21 glass
+28 8 21 piston_head sticky=1 facing=north short=0
+30 8 21 glass
+12 8 22 piston sticky=1 facing=up extended=1
+14 8 22 piston_head sticky=0 facing=north short=0
+22 8 22 glass
+24 8 22 redstone_block
+26 8 22 redstone_block
+28 8 22 piston sticky=1 facing=north extended=1
+30 8 22 piston sticky=1 facing=south extended=0
+12 8 23 piston sticky=1 facing=south extended=0
+14 8 23 piston sticky=0 facing=north extended=1
+20 8 23 redstone_block
+22 8 23 glass
+24 8 23 glass
+26 8 23 piston_head sticky=1 facing=north short=0
+28 8 23 glass
+29 8 23 piston sticky=1 facing=south extended=1
+30 8 23 piston_head sticky=0 facing=north short=0
+10 8 24 piston sticky=1 facing=up extended=1
+12 8 24 piston_head sticky=0 facing=north short=0
+20 8 24 glass
+22 8 24 redstone_block
+24 8 24 redstone_block
+26 8 24 piston sticky=1 facing=north extended=1
+28 8 24 piston sticky=1 facing=south extended=0
+29 8 24 piston_head sticky=1 facing=south short=0
+30 8 24 piston sticky=0 facing=north extended=1
+10 8 25 piston sticky=1 facing=south extended=0
+12 8 25 piston sticky=0 facing=north extended=1
+18 8 25 redstone_block
+20 8 25 glass
+22 8 25 glass
+24 8 25 piston_head sticky=1 facing=north short=0
+26 8 25 glass
+27 8 25 piston sticky=1 facing=south extended=1
+28 8 25 piston_head sticky=0 facing=north short=0
+29 8 25 piston sticky=0 facing=north extended=0
+8 8 26 piston sticky=1 facing=up extended=1
+10 8 26 piston_head sticky=0 facing=north short=0
+18 8 26 glass
+20 8 26 redstone_block
+22 8 26 redstone_block
+24 8 26 piston sticky=1 facing=north extended=1
+26 8 26 piston sticky=1 facing=south extended=0
+27 8 26 piston_head sticky=1 facing=south short=0
+28 8 26 piston sticky=0 facing=north extended=1
+8 8 27 piston sticky=1 facing=south extended=0
+10 8 27 piston sticky=0 facing=north extended=1
+16 8 27 redstone_block
+18 8 27 glass
+20 8 27 glass
+22 8 27 piston_head sticky=1 facing=north short=0
+24 8 27 glass
+25 8 27 piston sticky=1 facing=south extended=1
+26 8 27 piston_head sticky=0 facing=north short=0
+27 8 27 piston sticky=0 facing=north extended=0
+6 8 28 piston sticky=1 facing=up extended=1
+8 8 28 piston_head sticky=0 facing=north short=0
+16 8 28 glass
+18 8 28 redstone_block
+20 8 28 redstone_block
+22 8 28 piston sticky=1 facing=north extended=1
+24 8 28 piston sticky=1 facing=south extended=0
+25 8 28 piston_head sticky=1 facing=south short=0
+26 8 28 piston sticky=0 facing=north extended=1
+6 8 29 piston sticky=1 facing=south extended=0
+8 8 29 piston sticky=0 facing=north extended=1
+14 8 29 redstone_block
+16 8 29 glass
+18 8 29 glass
+20 8 29 piston_head sticky=1 facing=north short=0
+22 8 29 glass
+23 8 29 piston sticky=1 facing=south extended=1
+24 8 29 piston_head sticky=0 facing=north short=0
+25 8 29 piston sticky=0 facing=north extended=0
+4 8 30 piston sticky=1 facing=up extended=1
+6 8 30 piston_head sticky=0 facing=north short=0
+14 8 30 glass
+16 8 30 redstone_block
+18 8 30 redstone_block
+20 8 30 piston sticky=1 facing=north extended=1
+22 8 30 piston sticky=1 facing=south extended=0
+23 8 30 piston_head sticky=1 facing=south short=0
+24 8 30 piston sticky=0 facing=north extended=1
+36 8 30 redstone_block
+4 8 31 piston sticky=1 facing=south extended=0
+6 8 31 piston sticky=0 facing=north extended=1
+12 8 31 redstone_block
+14 8 31 glass
+16 8 31 glass
+18 8 31 piston_head sticky=1 facing=north short=0
+20 8 31 glass
+21 8 31 piston sticky=1 facing=south extended=1
+22 8 31 piston_head sticky=0 facing=north short=0
+23 8 31 piston sticky=0 facing=north extended=0
+36 8 31 glass
+2 8 32 piston sticky=1 facing=up extended=1
+4 8 32 piston_head sticky=0 facing=north short=0
+12 8 32 glass
+14 8 32 redstone_block
+16 8 32 redstone_block
+18 8 32 piston sticky=1 facing=north extended=1
+20 8 32 piston sticky=1 facing=south extended=0
+21 8 32 piston_head sticky=1 facing=south short=0
+22 8 32 piston sticky=0 facing=north extended=1
+36 8 32 redstone_block
+2 8 33 piston sticky=1 facing=south extended=0
+4 8 33 piston sticky=0 facing=north extended=1
+10 8 33 redstone_block
+12 8 33 glass
+14 8 33 glass
+16 8 33 piston_head sticky=1 facing=north short=0
+18 8 33 glass
+19 8 33 piston sticky=1 facing=south extended=1
+20 8 33 piston_head sticky=0 facing=north short=0
+21 8 33 piston sticky=0 facing=north extended=0
+36 8 33 piston_head sticky=1 facing=north short=0
+2 8 34 piston_head sticky=0 facing=north short=0
+10 8 34 glass
+12 8 34 redstone_block
+14 8 34 redstone_block
+16 8 34 piston sticky=1 facing=north extended=1
+18 8 34 piston sticky=1 facing=south extended=0
+19 8 34 piston_head sticky=1 facing=south short=0
+20 8 34 piston sticky=0 facing=north extended=1
+36 8 34 piston sticky=1 facing=north extended=1
+2 8 35 piston sticky=0 facing=north extended=1
+8 8 35 redstone_block
+10 8 35 glass
+12 8 35 glass
+14 8 35 piston_head sticky=1 facing=north short=0
+16 8 35 glass
+17 8 35 piston sticky=1 facing=south extended=1
+18 8 35 piston_head sticky=0 facing=north short=0
+19 8 35 piston sticky=0 facing=north extended=0
+36 8 35 glass
+8 8 36 glass
+10 8 36 redstone_block
+12 8 36 redstone_block
+14 8 36 piston sticky=1 facing=north extended=1
+16 8 36 piston sticky=1 facing=south extended=0
+17 8 36 piston_head sticky=1 facing=south short=0
+18 8 36 piston sticky=0 facing=north extended=1
+36 8 36 piston sticky=1 facing=south extended=1
+6 8 37 redstone_block
+8 8 37 glass
+10 8 37 glass
+12 8 37 piston_head sticky=1 facing=north short=0
+14 8 37 glass
+15 8 37 piston sticky=1 facing=south extended=1
+16 8 37 piston_head sticky=0 facing=north short=0
+17 8 37 piston sticky=0 facing=north extended=0
+36 8 37 piston_head sticky=1 facing=south short=0
+6 8 38 glass
+8 8 38 redstone_block
+10 8 38 redstone_block
+12 8 38 piston sticky=1 facing=north extended=1
+14 8 38 piston sticky=1 facing=south extended=0
+15 8 38 piston_head sticky=1 facing=south short=0
+16 8 38 piston sticky=0 facing=north extended=1
+36 8 38 piston sticky=0 facing=north extended=0
+4 8 39 redstone_block
+6 8 39 glass
+8 8 39 glass
+10 8 39 piston_head sticky=1 facing=north short=0
+12 8 39 glass
+13 8 39 piston sticky=1 facing=south extended=1
+14 8 39 piston_head sticky=0 facing=north short=0
+15 8 39 piston sticky=0 facing=north extended=0
+4 8 40 glass
+6 8 40 redstone_block
+8 8 40 redstone_block
+10 8 40 piston sticky=1 facing=north extended=1
+12 8 40 piston sticky=1 facing=south extended=0
+13 8 40 piston_head sticky=1 facing=south short=0
+14 8 40 piston sticky=0 facing=north extended=1
+2 8 41 redstone_block
+4 8 41 glass
+6 8 41 glass
+8 8 41 piston_head sticky=1 facing=north short=0
+10 8 41 glass
+11 8 41 piston sticky=1 facing=south extended=1
+12 8 41 piston_head sticky=0 facing=north short=0
+13 8 41 piston sticky=0 facing=north extended=0
+2 8 42 glass
+4 8 42 redstone_block
+6 8 42 redstone_block
+8 8 42 piston sticky=1 facing=north extended=1
+10 8 42 piston sticky=1 facing=south extended=0
+11 8 42 piston_head sticky=1 facing=south short=0
+12 8 42 piston sticky=0 facing=north extended=1
+2 8 43 glass
+4 8 43 glass
+6 8 43 piston_head sticky=1 facing=north short=0
+8 8 43 glass
+9 8 43 piston sticky=1 facing=south extended=1
+10 8 43 piston_head sticky=0 facing=north short=0
+11 8 43 piston sticky=0 facing=north extended=0
+2 8 44 redstone_block
+4 8 44 redstone_block
+6 8 44 piston sticky=1 facing=north extended=1
+8 8 44 piston sticky=1 facing=south extended=0
+9 8 44 piston_head sticky=1 facing=south short=0
+10 8 44 piston sticky=0 facing=north extended=1
+2 8 45 glass
+4 8 45 piston_head sticky=1 facing=north short=0
+6 8 45 glass
+7 8 45 piston sticky=1 facing=south extended=1
+8 8 45 piston_head sticky=0 facing=north short=0
+9 8 45 piston sticky=0 facing=north extended=0
+2 8 46 redstone_block
+4 8 46 piston sticky=1 facing=north extended=1
+6 8 46 piston sticky=1 facing=south extended=0
+7 8 46 piston_head sticky=1 facing=south short=0
+8 8 46 piston sticky=0 facing=north extended=1
+2 8 47 piston_head sticky=1 facing=north short=0
+4 8 47 glass
+5 8 47 piston sticky=1 facing=south extended=1
+6 8 47 piston_head sticky=0 facing=north short=0
+7 8 47 piston sticky=0 facing=north extended=0
+2 8 48 piston sticky=1 facing=north extended=1
+4 8 48 piston sticky=1 facing=south extended=0
+5 8 48 piston_head sticky=1 facing=south short=0
+6 8 48 piston sticky=0 facing=north extended=1
+2 8 49 glass
+3 8 49 piston sticky=1 facing=south extended=1
+4 8 49 piston_head sticky=0 facing=north short=0
+5 8 49 piston sticky=0 facing=north extended=0
+2 8 50 piston sticky=1 facing=south extended=0
+3 8 50 piston_head sticky=1 facing=south short=0
+4 8 50 piston sticky=0 facing=north extended=1
+2 8 51 piston_head sticky=0 facing=north short=0
+3 8 51 piston sticky=0 facing=north extended=0
+2 8 52 piston sticky=0 facing=north extended=1
+32 9 0 piston_head sticky=1 facing=up short=0
+32 9 2 piston sticky=0 facing=north extended=0
+32 9 3 glass
+30 9 4 piston_head sticky=1 facing=up short=0
+32 9 4 glass
+30 9 5 piston_head sticky=0 facing=north short=0
+32 9 5 glass
+28 9 6 piston_head sticky=1 facing=up short=0
+30 9 6 piston sticky=0 facing=north extended=1
+32 9 6 piston sticky=1 facing=south extended=1
+28 9 7 piston_head sticky=0 facing=north short=0
+30 9 7 glass
+32 9 7 piston_head sticky=1 facing=south short=0
+33 9 7 redstone_block
+26 9 8 piston_head sticky=1 facing=up short=0
+28 9 8 piston sticky=0 facing=north extended=1
+30 9 8 glass
+32 9 8 piston sticky=0 facing=north extended=0
+33 9 8 glass
+26 9 9 piston_head sticky=0 facing=north short=0
+28 9 9 glass
+30 9 9 glass
+31 9 9 redstone_block
+33 9 9 redstone_block
+24 9 10 piston_head sticky=1 facing=up short=0
+26 9 10 piston sticky=0 facing=north extended=1
+28 9 10 glass
+30 9 10 redstone_block
+31 9 10 glass
+33 9 10 glass
+24 9 11 piston_head sticky=0 facing=north short=0
+26 9 11 glass
+28 9 11 glass
+29 9 11 redstone_block
+30 9 11 glass
+31 9 11 piston sticky=1 facing=south extended=1
+32 9 11 redstone_block
+33 9 11 glass
+22 9 12 piston_head sticky=1 facing=up short=0
+24 9 12 piston sticky=0 facing=north extended=1
+26 9 12 glass
+28 9 12 redstone_block
+29 9 12 glass
+31 9 12 piston_head sticky=1 facing=south short=0
+32 9 12 glass
+33 9 12 piston sticky=1 facing=south extended=0
+22 9 13 piston_head sticky=0 facing=north short=0
+24 9 13 glass
+26 9 13 glass
+27 9 13 redstone_block
+28 9 13 glass
+29 9 13 piston sticky=1 facing=south extended=1
+30 9 13 redstone_block
+31 9 13 piston sticky=0 facing=north extended=0
+32 9 13 glass
+33 9 13 piston_head sticky=0 facing=north short=0
+20 9 14 piston_head sticky=1 facing=up short=0
+22 9 14 piston sticky=0 facing=north extended=1
+24 9 14 glass
+26 9 14 redstone_block
+27 9 14 glass
+29 9 14 piston_head sticky=1 facing=south short=0
+30 9 14 piston sticky=1 facing=north extended=0
+32 9 14 redstone_block
+33 9 14 piston sticky=0 facing=north extended=1
+20 9 15 piston_head sticky=0 facing=north short=0
+22 9 15 glass
+24 9 15 glass
+25 9 15 redstone_block
+26 9 15 glass
+27 9 15 piston sticky=1 facing=south extended=1
+28 9 15 redstone_block
+29 9 15 piston sticky=0 facing=north extended=0
+30 9 15 glass
+32 9 15 glass
+18 9 16 piston_head sticky=1 facing=up short=0
+20 9 16 piston sticky=0 facing=north extended=1
+22 9 16 glass
+24 9 16 redstone_block
+25 9 16 glass
+27 9 16 piston_head sticky=1 facing=south short=0
+28 9 16 piston sticky=1 facing=north extended=0
+30 9 16 redstone_block
+32 9 16 glass
+18 9 17 piston_head sticky=0 facing=north short=0
+20 9 17 glass
+22 9 17 glass
+23 9 17 redstone_block
+24 9 17 glass
+25 9 17 piston sticky=1 facing=south extended=1
+26 9 17 redstone_block
+27 9 17 piston sticky=0 facing=north extended=0
+28 9 17 glass
+30 9 17 glass
+32 9 17 glass
+16 9 18 piston_head sticky=1 facing=up short=0
+18 9 18 piston sticky=0 facing=north extended=1
+20 9 18 glass
+22 9 18 redstone_block
+23 9 18 glass
+25 9 18 piston_head sticky=1 facing=south short=0
+26 9 18 piston sticky=1 facing=north extended=0
+28 9 18 redstone_block
+30 9 18 glass
+32 9 18 glass
+16 9 19 piston_head sticky=0 facing=north short=0
+18 9 19 glass
+20 9 19 glass
+21 9 19 redstone_block
+22 9 19 glass
+23 9 19 piston sticky=1 facing=south extended=1
+24 9 19 redstone_block
+25 9 19 piston sticky=0 facing=north extended=0
+26 9 19 glass
+28 9 19 glass
+30 9 19 redstone_block
+32 9 19 glass
+14 9 20 piston_head sticky=1 facing=up short=0
+16 9 20 piston sticky=0 facing=north extended=1
+18 9 20 glass
+20 9 20 redstone_block
+21 9 20 glass
+23 9 20 piston_head sticky=1 facing=south short=0
+24 9 20 piston sticky=1 facing=north extended=0
+26 9 20 redstone_block
+28 9 20 glass
+30 9 20 glass
+31 9 20 redstone_block
+32 9 20 piston_head sticky=1 facing=west short=0
+33 9 20 piston sticky=1 facing=west extended=1
+14 9 21 piston_head sticky=0 facing=north short=0
+16 9 21 glass
+18 9 21 glass
+19 9 21 redstone_block
+20 9 21 glass
+21 9 21 piston sticky=1 facing=south extended=1
+22 9 21 redstone_block
+23 9 21 piston sticky=0 facing=north extended=0
+24 9 21 glass
+26 9 21 glass
+28 9 21 redstone_block
+30 9 21 glass
+32 9 21 glass
+33 9 21 piston sticky=1 facing=south extended=1
+12 9 22 piston_head sticky=1 facing=up short=0
+14 9 22 piston sticky=0 facing=north extended=1
+16 9 22 glass
+18 9 22 redstone_block
+19 9 22 glass
+21 9 22 piston_head sticky=1 facing=south short=0
+22 9 22 piston sticky=1 facing=north extended=0
+24 9 22 redstone_block
+26 9 22 glass
+28 9 22 glass
+30 9 22 redstone_block
+31 9 22 piston sticky=1 facing=west extended=0
+32 9 22 piston sticky=1 facing=south extended=1
+33 9 22 piston_head sticky=1 facing=south short=0
+12 9 23 piston_head sticky=0 facing=north short=0
+14 9 23 glass
+16 9 23 glass
+17 9 23 redstone_block
+18 9 23 glass
+19 9 23 piston sticky=1 facing=south extended=1
+20 9 23 redstone_block
+21 9 23 piston sticky=0 facing=north extended=0
+22 9 23 glass
+24 9 23 glass
+26 9 23 redstone_block
+28 9 23 glass
+30 9 23 glass
+31 9 23 piston sticky=1 facing=south extended=0
+32 9 23 piston_head sticky=1 facing=south short=0
+33 9 23 piston sticky=0 facing=north extended=0
+35 9 23 redstone_block
+10 9 24 piston_head sticky=1 facing=up short=0
+12 9 24 piston sticky=0 facing=north extended=1
+14 9 24 glass
+16 9 24 redstone_block
+17 9 24 glass
+19 9 24 piston_head sticky=1 facing=south short=0
+20 9 24 piston sticky=1 facing=north extended=0
+22 9 24 redstone_block
+24 9 24 glass
+26 9 24 glass
+27 9 24 redstone_block
+28 9 24 piston_head sticky=1 facing=west short=0
+29 9 24 piston sticky=1 facing=west extended=1
+30 9 24 piston sticky=1 facing=south extended=1
+32 9 24 piston sticky=0 facing=north extended=0
+35 9 24 glass
+10 9 25 piston_head sticky=0 facing=north short=0
+12 9 25 glass
+14 9 25 glass
+15 9 25 redstone_block
+16 9 25 glass
+17 9 25 piston sticky=1 facing=south extended=1
+18 9 25 redstone_block
+19 9 25 piston sticky=0 facing=north extended=0
+20 9 25 glass
+22 9 25 glass
+24 9 25 redstone_block
+26 9 25 glass
+28 9 25 glass
+29 9 25 piston sticky=1 facing=south extended=0
+30 9 25 piston_head sticky=1 facing=south short=0
+31 9 25 piston sticky=0 facing=north extended=0
+35 9 25 redstone_block
+8 9 26 piston_head sticky=1 facing=up short=0
+10 9 26 piston sticky=0 facing=north extended=1
+12 9 26 glass
+14 9 26 redstone_block
+15 9 26 glass
+17 9 26 piston_head sticky=1 facing=south short=0
+18 9 26 piston sticky=1 facing=north extended=0
+20 9 26 redstone_block
+22 9 26 glass
+24 9 26 glass
+25 9 26 redstone_block
+26 9 26 piston_head sticky=1 facing=west short=0
+27 9 26 piston sticky=1 facing=west extended=1
+28 9 26 piston sticky=1 facing=south extended=1
+30 9 26 piston sticky=0 facing=north extended=0
+35 9 26 piston_head sticky=1 facing=north short=0
+36 9 26 redstone_block
+8 9 27 piston_head sticky=0 facing=north short=0
+10 9 27 glass
+12 9 27 glass
+13 9 27 redstone_block
+14 9 27 glass
+15 9 27 piston sticky=1 facing=south extended=1
+16 9 27 redstone_block
+17 9 27 piston sticky=0 facing=north extended=0
+18 9 27 glass
+20 9 27 glass
+22 9 27 redstone_block
+24 9 27 glass
+26 9 27 glass
+27 9 27 piston sticky=1 facing=south extended=0
+28 9 27 piston_head sticky=1 facing=south short=0
+29 9 27 piston sticky=0 facing=north extended=0
+35 9 27 piston sticky=1 facing=north extended=1
+36 9 27 glass
+6 9 28 piston_head sticky=1 facing=up short=0
+8 9 28 piston sticky=0 facing=north extended=1
+10 9 28 glass
+12 9 28 redstone_block
+13 9 28 glass
+15 9 28 piston_head sticky=1 facing=south short=0
+16 9 28 piston sticky=1 facing=north extended=0
+18 9 28 redstone_block
+20 9 28 glass
+22 9 28 glass
+23 9 28 redstone_block
+24 9 28 piston_head sticky=1 facing=west short=0
+25 9 28 piston sticky=1 facing=west extended=1
+26 9 28 piston sticky=1 facing=south extended=1
+28 9 28 piston sticky=0 facing=north extended=0
+35 9 28 glass
+36 9 28 glass
+6 9 29 piston_head sticky=0 facing=north short=0
+8 9 29 glass
+10 9 29 glass
+11 9 29 redstone_block
+12 9 29 glass
+13 9 29 piston sticky=1 facing=south extended=1
+14 9 29 redstone_block
+15 9 29 piston sticky=0 facing=north extended=0
+16 9 29 glass
+18 9 29 glass
+20 9 29 redstone_block
+22 9 29 glass
+24 9 29 glass
+25 9 29 piston sticky=1 facing=south extended=0
+26 9 29 piston_head sticky=1 facing=south short=0
+27 9 29 piston sticky=0 facing=north extended=0
+35 9 29 piston sticky=1 facing=south extended=1
+36 9 29 redstone_block
+4 9 30 piston_head sticky=1 facing=up short=0
+6 9 30 piston sticky=0 facing=north extended=1
+8 9 30 glass
+10 9 30 redstone_block
+11 9 30 glass
+13 9 30 piston_head sticky=1 facing=south short=0
+14 9 30 piston sticky=1 facing=north extended=0
+16 9 30 redstone_block
+18 9 30 glass
+20 9 30 glass
+21 9 30 redstone_block
+22 9 30 piston_head sticky=1 facing=west short=0
+23 9 30 piston sticky=1 facing=west extended=1
+24 9 30 piston sticky=1 facing=south extended=1
+26 9 30 piston sticky=0 facing=north extended=0
+35 9 30 piston_head sticky=1 facing=south short=0
+36 9 30 piston_head sticky=1 facing=north short=0
+4 9 31 piston_head sticky=0 facing=north short=0
+6 9 31 glass
+8 9 31 glass
+9 9 31 redstone_block
+10 9 31 glass
+11 9 31 piston sticky=1 facing=south extended=1
+12 9 31 redstone_block
+13 9 31 piston sticky=0 facing=north extended=0
+14 9 31 glass
+16 9 31 glass
+18 9 31 redstone_block
+20 9 31 glass
+22 9 31 glass
+23 9 31 piston sticky=1 facing=south extended=0
+24 9 31 piston_head sticky=1 facing=south short=0
+25 9 31 piston sticky=0 facing=north extended=0
+35 9 31 piston sticky=0 facing=north extended=0
+36 9 31 piston sticky=1 facing=north extended=1
+2 9 32 piston_head sticky=1 facing=up short=0
+4 9 32 piston sticky=0 facing=north extended=1
+6 9 32 glass
+8 9 32 redstone_block
+9 9 32 glass
+11 9 32 piston_head sticky=1 facing=south short=0
+12 9 32 piston sticky=1 facing=north extended=0
+14 9 32 redstone_block
+16 9 32 glass
+18 9 32 glass
+19 9 32 redstone_block
+20 9 32 piston_head sticky=1 facing=west short=0
+21 9 32 piston sticky=1 facing=west extended=1
+22 9 32 piston sticky=1 facing=south extended=1
+24 9 32 piston sticky=0 facing=north extended=0
+36 9 32 piston sticky=1 facing=south extended=1
+2 9 33 piston_head sticky=0 facing=north short=0
+4 9 33 glass
+6 9 33 glass
+7 9 33 redstone_block
+8 9 33 glass
+9 9 33 piston sticky=1 facing=south extended=1
+10 9 33 redstone_block
+11 9 33 piston sticky=0 facing=north extended=0
+12 9 33 glass
+14 9 33 glass
+16 9 33 redstone_block
+18 9 33 glass
+20 9 33 glass
+21 9 33 piston sticky=1 facing=south extended=0
+22 9 33 piston_head sticky=1 facing=south short=0
+23 9 33 piston sticky=0 facing=north extended=0
+36 9 33 piston_head sticky=1 facing=south short=0
+2 9 34 piston sticky=0 facing=north extended=1
+4 9 34 glass
+6 9 34 redstone_block
+7 9 34 glass
+9 9 34 piston_head sticky=1 facing=south short=0
+10 9 34 piston sticky=1 facing=north extended=0
+12 9 34 redstone_block
+14 9 34 glass
+16 9 34 glass
+17 9 34 redstone_block
+18 9 34 piston_head sticky=1 facing=west short=0
+19 9 34 piston sticky=1 facing=west extended=1
+20 9 34 piston sticky=1 facing=south extended=1
+22 9 34 piston sticky=0 facing=north extended=0
+36 9 34 piston sticky=0 facing=north extended=0
+2 9 35 glass
+4 9 35 glass
+5 9 35 redstone_block
+6 9 35 glass
+7 9 35 piston sticky=1 facing=south extended=1
+8 9 35 redstone_block
+9 9 35 piston sticky=0 facing=north extended=0
+10 9 35 glass
+12 9 35 glass
+14 9 35 redstone_block
+16 9 35 glass
+18 9 35 glass
+19 9 35 piston sticky=1 facing=south extended=0
+20 9 35 piston_head sticky=1 facing=south short=0
+21 9 35 piston sticky=0 facing=north extended=0
+2 9 36 glass
+4 9 36 redstone_block
+5 9 36 glass
+7 9 36 piston_head sticky=1 facing=south short=0
+8 9 36 piston sticky=1 facing=north extended=0
+10 9 36 redstone_block
+12 9 36 glass
+14 9 36 glass
+15 9 36 redstone_block
+16 9 36 piston_head sticky=1 facing=west short=0
+17 9 36 piston sticky=1 facing=west extended=1
+18 9 36 piston sticky=1 facing=south extended=1
+20 9 36 piston sticky=0 facing=north extended=0
+2 9 37 glass
+3 9 37 redstone_block
+4 9 37 glass
+5 9 37 piston sticky=1 facing=south extended=1
+6 9 37 redstone_block
+7 9 37 piston sticky=0 facing=north extended=0
+8 9 37 glass
+10 9 37 glass
+12 9 37 redstone_block
+14 9 37 glass
+16 9 37 glass
+17 9 37 piston sticky=1 facing=south extended=0
+18 9 37 piston_head sticky=1 facing=south short=0
+19 9 37 piston sticky=0 facing=north extended=0
+2 9 38 redstone_block
+3 9 38 glass
+5 9 38 piston_head sticky=1 facing=south short=0
+6 9 38 piston sticky=1 facing=north extended=0
+8 9 38 redstone_block
+10 9 38 glass
+12 9 38 glass
+13 9 38 redstone_block
+14 9 38 piston_head sticky=1 facing=west short=0
+15 9 38 piston sticky=1 facing=west extended=1
+16 9 38 piston sticky=1 facing=south extended=1
+18 9 38 piston sticky=0 facing=north extended=0
+1 9 39 redstone_block
+2 9 39 glass
+3 9 39 piston sticky=1 facing=south extended=1
+4 9 39 redstone_block
+5 9 39 piston sticky=0 facing=north extended=0
+6 9 39 glass
+8 9 39 glass
+10 9 39 redstone_block
+12 9 39 glass
+14 9 39 glass
+15 9 39 piston sticky=1 facing=south extended=0
+16 9 39 piston_head sticky=1 facing=south short=0
+17 9 39 piston sticky=0 facing=north extended=0
+1 9 40 glass
+3 9 40 piston_head sticky=1 facing=south short=0
+4 9 40 piston sticky=1 facing=north extended=0
+6 9 40 redstone_block
+8 9 40 glass
+10 9 40 glass
+11 9 40 redstone_block
+12 9 40 piston_head sticky=1 facing=west short=0
+13 9 40 piston sticky=1 facing=west extended=1
+14 9 40 piston sticky=1 facing=south extended=1
+16 9 40 piston sticky=0 facing=north extended=0
+1 9 41 glass
+2 9 41 redstone_block
+3 9 41 piston sticky=0 facing=north extended=0
+4 9 41 glass
+6 9 41 glass
+8 9 41 redstone_block
+10 9 41 glass
+12 9 41 glass
+13 9 41 piston sticky=1 facing=south extended=0
+14 9 41 piston_head sticky=1 facing=south short=0
+15 9 41 piston sticky=0 facing=north extended=0
+0 9 42 redstone_block
+1 9 42 piston sticky=1 facing=south extended=0
+2 9 42 piston sticky=1 facing=north extended=0
+4 9 42 redstone_block
+6 9 42 glass
+8 9 42 glass
+9 9 42 redstone_block
+10 9 42 piston_head sticky=1 facing=west short=0
+11 9 42 piston sticky=1 facing=west extended=1
+12 9 42 piston sticky=1 facing=south extended=1
+14 9 42 piston sticky=0 facing=north extended=0
+0 9 43 glass
+1 9 43 piston_head sticky=0 facing=north short=0
+2 9 43 glass
+4 9 43 glass
+6 9 43 redstone_block
+8 9 43 glass
+10 9 43 glass
+11 9 43 piston sticky=1 facing=south extended=0
+12 9 43 piston_head sticky=1 facing=south short=0
+13 9 43 piston sticky=0 facing=north extended=0
+0 9 44 glass
+1 9 44 piston sticky=0 facing=north extended=1
+2 9 44 redstone_block
+4 9 44 glass
+6 9 44 glass
+7 9 44 redstone_block
+8 9 44 piston_head sticky=1 facing=west short=0
+9 9 44 piston sticky=1 facing=west extended=1
+10 9 44 piston sticky=1 facing=south extended=1
+12 9 44 piston sticky=0 facing=north extended=0
+0 9 45 glass
+2 9 45 glass
+4 9 45 redstone_block
+6 9 45 glass
+8 9 45 glass
+9 9 45 piston sticky=1 facing=south extended=0
+10 9 45 piston_head sticky=1 facing=south short=0
+11 9 45 piston sticky=0 facing=north extended=0
+0 9 46 glass
+2 9 46 glass
+4 9 46 glass
+5 9 46 redstone_block
+6 9 46 piston_head sticky=1 facing=west short=0
+7 9 46 piston sticky=1 facing=west extended=1
+8 9 46 piston sticky=1 facing=south extended=1
+10 9 46 piston sticky=0 facing=north extended=0
+0 9 47 glass
+2 9 47 redstone_block
+4 9 47 glass
+6 9 47 glass
+7 9 47 piston sticky=1 facing=south extended=0
+8 9 47 piston_head sticky=1 facing=south short=0
+9 9 47 piston sticky=0 facing=north extended=0
+0 9 48 piston sticky=1 facing=south extended=0
+2 9 48 glass
+3 9 48 redstone_block
+4 9 48 piston_head sticky=1 facing=west short=0
+5 9 48 piston sticky=1 facing=west extended=1
+6 9 48 piston sticky=1 facing=south extended=1
+8 9 48 piston sticky=0 facing=north extended=0
+0 9 49 piston_head sticky=0 facing=north short=0
+2 9 49 glass
+4 9 49 glass
+5 9 49 piston sticky=1 facing=south extended=0
+6 9 49 piston_head sticky=1 facing=south short=0
+7 9 49 piston sticky=0 facing=north extended=0
+0 9 50 piston sticky=0 facing=north extended=1
+1 9 50 redstone_block
+2 9 50 piston_head sticky=1 facing=west short=0
+3 9 50 piston sticky=1 facing=west extended=1
+4 9 50 piston sticky=1 facing=south extended=1
+6 9 50 piston sticky=0 facing=north extended=0
+2 9 51 glass
+3 9 51 piston sticky=1 facing=south extended=0
+4 9 51 piston_head sticky=1 facing=south short=0
+5 9 51 piston sticky=0 facing=north extended=0
+2 9 52 piston sticky=1 facing=south extended=1
+4 9 52 piston sticky=0 facing=north extended=0
+2 9 53 piston_head sticky=1 facing=south short=0
+3 9 53 piston sticky=0 facing=north extended=0
+2 9 54 piston sticky=0 facing=north extended=0
+31 10 0 redstone_block
+32 10 0 piston sticky=1 facing=south extended=1
+31 10 1 glass
+32 10 1 piston_head sticky=1 facing=south short=0
+33 10 1 redstone_block
+31 10 2 glass
+32 10 2 piston sticky=1 facing=south extended=0
+33 10 2 glass
+31 10 3 redstone_block
+32 10 3 piston sticky=1 facing=south extended=1
+33 10 3 glass
+29 10 4 redstone_block
+30 10 4 piston sticky=1 facing=south extended=1
+31 10 4 glass
+32 10 4 piston_head sticky=1 facing=south short=0
+33 10 4 redstone_block
+29 10 5 glass
+30 10 5 piston_head sticky=1 facing=south short=0
+31 10 5 glass
+32 10 5 piston sticky=1 facing=south extended=0
+33 10 5 glass
+27 10 6 redstone_block
+28 10 6 piston sticky=1 facing=south extended=1
+29 10 6 glass
+30 10 6 piston sticky=1 facing=south extended=1
+31 10 6 redstone_block
+32 10 6 piston sticky=1 facing=south extended=1
+33 10 6 glass
+27 10 7 glass
+28 10 7 piston_head sticky=1 facing=south short=0
+29 10 7 glass
+30 10 7 piston_head sticky=1 facing=south short=0
+31 10 7 glass
+32 10 7 piston_head sticky=1 facing=south short=0
+33 10 7 glass
+25 10 8 redstone_block
+26 10 8 piston sticky=1 facing=south extended=1
+27 10 8 glass
+28 10 8 piston sticky=1 facing=south extended=1
+29 10 8 redstone_block
+30 10 8 piston sticky=1 facing=south extended=0
+32 10 8 piston sticky=1 facing=south extended=0
+33 10 8 glass
+25 10 9 glass
+26 10 9 piston_head sticky=1 facing=south short=0
+27 10 9 glass
+28 10 9 piston_head sticky=1 facing=south short=0
+29 10 9 glass
+30 10 9 piston sticky=1 facing=south extended=1
+31 10 9 redstone_block
+32 10 9 piston sticky=1 facing=south extended=1
+23 10 10 redstone_block
+24 10 10 piston sticky=1 facing=south extended=1
+25 10 10 glass
+26 10 10 piston sticky=1 facing=south extended=1
+27 10 10 redstone_block
+28 10 10 piston sticky=1 facing=south extended=0
+30 10 10 piston_head sticky=1 facing=south short=0
+31 10 10 piston sticky=1 facing=north extended=0
+32 10 10 piston_head sticky=1 facing=south short=0
+33 10 10 piston sticky=0 facing=north extended=0
+23 10 11 glass
+24 10 11 piston_head sticky=1 facing=south short=0
+25 10 11 glass
+26 10 11 piston_head sticky=1 facing=south short=0
+27 10 11 glass
+28 10 11 piston sticky=1 facing=south extended=1
+29 10 11 redstone_block
+30 10 11 piston sticky=1 facing=south extended=0
+31 10 11 glass
+32 10 11 piston sticky=1 facing=south extended=1
+33 10 11 glass
+21 10 12 redstone_block
+22 10 12 piston sticky=1 facing=south extended=1
+23 10 12 glass
+24 10 12 piston sticky=1 facing=south extended=1
+25 10 12 redstone_block
+26 10 12 piston sticky=1 facing=south extended=0
+28 10 12 piston_head sticky=1 facing=south short=0
+29 10 12 piston sticky=1 facing=north extended=0
+30 10 12 piston sticky=1 facing=south extended=0
+31 10 12 glass
+32 10 12 piston_head sticky=1 facing=south short=0
+33 10 12 redstone_block
+21 10 13 glass
+22 10 13 piston_head sticky=1 facing=south short=0
+23 10 13 glass
+24 10 13 piston_head sticky=1 facing=south short=0
+25 10 13 glass
+26 10 13 piston sticky=1 facing=south extended=1
+27 10 13 redstone_block
+28 10 13 piston sticky=1 facing=south extended=0
+29 10 13 glass
+30 10 13 piston sticky=1 facing=south extended=1
+31 10 13 glass
+32 10 13 piston sticky=1 facing=south extended=0
+33 10 13 glass
+19 10 14 redstone_block
+20 10 14 piston sticky=1 facing=south extended=1
+21 10 14 glass
+22 10 14 piston sticky=1 facing=south extended=1
+23 10 14 redstone_block
+24 10 14 piston sticky=1 facing=south extended=0
+26 10 14 piston_head sticky=1 facing=south short=0
+27 10 14 piston sticky=1 facing=north extended=0
+28 10 14 piston sticky=1 facing=south extended=0
+29 10 14 glass
+30 10 14 piston_head sticky=1 facing=south short=0
+31 10 14 glass
+32 10 14 piston sticky=1 facing=south extended=1
+33 10 14 glass
+19 10 15 glass
+20 10 15 piston_head sticky=1 facing=south short=0
+21 10 15 glass
+22 10 15 piston_head sticky=1 facing=south short=0
+23 10 15 glass
+24 10 15 piston sticky=1 facing=south extended=1
+25 10 15 redstone_block
+26 10 15 piston sticky=1 facing=south extended=0
+27 10 15 glass
+28 10 15 piston sticky=1 facing=south extended=1
+29 10 15 glass
+30 10 15 piston sticky=1 facing=south extended=1
+31 10 15 redstone_block
+32 10 15 piston_head sticky=1 facing=south short=0
+33 10 15 glass
+17 10 16 redstone_block
+18 10 16 piston sticky=1 facing=south extended=1
+19 10 16 glass
+20 10 16 piston sticky=1 facing=south extended=1
+21 10 16 redstone_block
+22 10 16 piston sticky=1 facing=south extended=0
+24 10 16 piston_head sticky=1 facing=south short=0
+25 10 16 piston sticky=1 facing=north extended=0
+26 10 16 piston sticky=1 facing=south extended=0
+27 10 16 glass
+28 10 16 piston_head sticky=1 facing=south short=0
+29 10 16 glass
+30 10 16 piston_head sticky=1 facing=south short=0
+31 10 16 glass
+32 10 16 piston sticky=1 facing=south extended=0
+33 10 16 redstone_block
+17 10 17 glass
+18 10 17 piston_head sticky=1 facing=south short=0
+19 10 17 glass
+20 10 17 piston_head sticky=1 facing=south short=0
+21 10 17 glass
+22 10 17 piston sticky=1 facing=south extended=1
+23 10 17 redstone_block
+24 10 17 piston sticky=1 facing=south extended=0
+25 10 17 glass
+26 10 17 piston sticky=1 facing=south extended=1
+27 10 17 glass
+28 10 17 piston sticky=1 facing=south extended=1
+29 10 17 redstone_block
+30 10 17 piston sticky=1 facing=south extended=0
+31 10 17 glass
+32 10 17 piston sticky=1 facing=south extended=0
+33 10 17 glass
+15 10 18 redstone_block
+16 10 18 piston sticky=1 facing=south extended=1
+17 10 18 glass
+18 10 18 piston sticky=1 facing=south extended=1
+19 10 18 redstone_block
+20 10 18 piston sticky=1 facing=south extended=0
+22 10 18 piston_head sticky=1 facing=south short=0
+23 10 18 piston sticky=1 facing=north extended=0
+24 10 18 piston sticky=1 facing=south extended=0
+25 10 18 glass
+26 10 18 piston_head sticky=1 facing=south short=0
+27 10 18 glass
+28 10 18 piston_head sticky=1 facing=south short=0
+29 10 18 glass
+30 10 18 piston sticky=1 facing=south extended=1
+31 10 18 redstone_block
+32 10 18 piston sticky=1 facing=south extended=1
+33 10 18 glass
+15 10 19 glass
+16 10 19 piston_head sticky=1 facing=south short=0
+17 10 19 glass
+18 10 19 piston_head sticky=1 facing=south short=0
+19 10 19 glass
+20 10 19 piston sticky=1 facing=south extended=1
+21 10 19 redstone_block
+22 10 19 piston sticky=1 facing=south extended=0
+23 10 19 glass
+24 10 19 piston sticky=1 facing=south extended=1
+25 10 19 glass
+26 10 19 piston sticky=1 facing=south extended=1
+27 10 19 redstone_block
+28 10 19 piston sticky=1 facing=south extended=0
+29 10 19 glass
+30 10 19 piston_head sticky=1 facing=south short=0
+31 10 19 glass
+32 10 19 piston_head sticky=1 facing=south short=0
+33 10 19 piston_head sticky=0 facing=north short=0
+13 10 20 redstone_block
+14 10 20 piston sticky=1 facing=south extended=1
+15 10 20 glass
+16 10 20 piston sticky=1 facing=south extended=1
+17 10 20 redstone_block
+18 10 20 piston sticky=1 facing=south extended=0
+20 10 20 piston_head sticky=1 facing=south short=0
+21 10 20 piston sticky=1 facing=north extended=0
+22 10 20 piston sticky=1 facing=south extended=0
+23 10 20 glass
+24 10 20 piston_head sticky=1 facing=south short=0
+25 10 20 glass
+26 10 20 piston_head sticky=1 facing=south short=0
+27 10 20 glass
+28 10 20 piston sticky=1 facing=south extended=1
+29 10 20 redstone_block
+30 10 20 piston sticky=1 facing=south extended=0
+31 10 20 piston sticky=1 facing=south extended=1
+32 10 20 piston sticky=1 facing=south extended=0
+33 10 20 piston sticky=0 facing=north extended=1
+34 10 20 redstone_block
+35 10 20 redstone_block
+13 10 21 glass
+14 10 21 piston_head sticky=1 facing=south short=0
+15 10 21 glass
+16 10 21 piston_head sticky=1 facing=south short=0
+17 10 21 glass
+18 10 21 piston sticky=1 facing=south extended=1
+19 10 21 redstone_block
+20 10 21 piston sticky=1 facing=south extended=0
+21 10 21 glass
+22 10 21 piston sticky=1 facing=south extended=1
+23 10 21 glass
+24 10 21 piston sticky=1 facing=south extended=1
+25 10 21 redstone_block
+26 10 21 piston sticky=1 facing=south extended=0
+27 10 21 glass
+28 10 21 piston_head sticky=1 facing=south short=0
+29 10 21 glass
+30 10 21 piston sticky=1 facing=south extended=0
+31 10 21 piston_head sticky=1 facing=south short=0
+32 10 21 redstone_block
+33 10 21 piston sticky=1 facing=south extended=1
+34 10 21 piston sticky=1 facing=north extended=0
+35 10 21 glass
+11 10 22 redstone_block
+12 10 22 piston sticky=1 facing=south extended=1
+13 10 22 glass
+14 10 22 piston sticky=1 facing=south extended=1
+15 10 22 redstone_block
+16 10 22 piston sticky=1 facing=south extended=0
+18 10 22 piston_head sticky=1 facing=south short=0
+19 10 22 piston sticky=1 facing=north extended=0
+20 10 22 piston sticky=1 facing=south extended=0
+21 10 22 glass
+22 10 22 piston_head sticky=1 facing=south short=0
+23 10 22 glass
+24 10 22 piston_head sticky=1 facing=south short=0
+25 10 22 glass
+26 10 22 piston sticky=1 facing=south extended=1
+27 10 22 redstone_block
+28 10 22 piston sticky=1 facing=south extended=0
+29 10 22 piston sticky=1 facing=south extended=0
+30 10 22 piston sticky=1 facing=south extended=1
+31 10 22 piston sticky=0 facing=north extended=0
+33 10 22 piston_head sticky=1 facing=south short=0
+34 10 22 piston sticky=1 facing=south extended=1
+35 10 22 redstone_block
+11 10 23 glass
+12 10 23 piston_head sticky=1 facing=south short=0
+13 10 23 glass
+14 10 23 piston_head sticky=1 facing=south short=0
+15 10 23 glass
+16 10 23 piston sticky=1 facing=south extended=1
+17 10 23 redstone_block
+18 10 23 piston sticky=1 facing=south extended=0
+19 10 23 glass
+20 10 23 piston sticky=1 facing=south extended=1
+21 10 23 glass
+22 10 23 piston sticky=1 facing=south extended=1
+23 10 23 redstone_block
+24 10 23 piston sticky=1 facing=south extended=0
+25 10 23 glass
+26 10 23 piston_head sticky=1 facing=south short=0
+27 10 23 glass
+28 10 23 piston sticky=1 facing=south extended=0
+29 10 23 piston_head sticky=0 facing=north short=0
+30 10 23 piston_head sticky=1 facing=south short=0
+31 10 23 piston sticky=1 facing=south extended=0
+33 10 23 piston sticky=0 facing=north extended=0
+34 10 23 piston_head sticky=1 facing=south short=0
+35 10 23 piston_head sticky=1 facing=north short=0
+9 10 24 redstone_block
+10 10 24 piston sticky=1 facing=south extended=1
+11 10 24 glass
+12 10 24 piston sticky=1 facing=south extended=1
+13 10 24 redstone_block
+14 10 24 piston sticky=1 facing=south extended=0
+16 10 24 piston_head sticky=1 facing=south short=0
+17 10 24 piston sticky=1 facing=north extended=0
+18 10 24 piston sticky=1 facing=south extended=0
+19 10 24 glass
+20 10 24 piston_head sticky=1 facing=south short=0
+21 10 24 glass
+22 10 24 piston_head sticky=1 facing=south short=0
+23 10 24 glass
+24 10 24 piston sticky=1 facing=south extended=1
+25 10 24 redstone_block
+26 10 24 piston sticky=1 facing=south extended=0
+27 10 24 piston sticky=1 facing=south extended=0
+28 10 24 piston sticky=1 facing=south extended=0
+29 10 24 piston sticky=0 facing=north extended=1
+30 10 24 redstone_block
+34 10 24 piston sticky=0 facing=north extended=0
+35 10 24 piston sticky=1 facing=north extended=1
+9 10 25 glass
+10 10 25 piston_head sticky=1 facing=south short=0
+11 10 25 glass
+12 10 25 piston_head sticky=1 facing=south short=0
+13 10 25 glass
+14 10 25 piston sticky=1 facing=south extended=1
+15 10 25 redstone_block
+16 10 25 piston sticky=1 facing=south extended=0
+17 10 25 glass
+18 10 25 piston sticky=1 facing=south extended=1
+19 10 25 glass
+20 10 25 piston sticky=1 facing=south extended=1
+21 10 25 redstone_block
+22 10 25 piston sticky=1 facing=south extended=0
+23 10 25 glass
+24 10 25 piston_head sticky=1 facing=south short=0
+25 10 25 glass
+26 10 25 piston sticky=1 facing=south extended=0
+27 10 25 piston_head sticky=0 facing=north short=0
+29 10 25 piston sticky=1 facing=south extended=0
+31 10 25 piston sticky=0 facing=north extended=0
+35 10 25 piston sticky=1 facing=south extended=1
+7 10 26 redstone_block
+8 10 26 piston sticky=1 facing=south extended=1
+9 10 26 glass
+10 10 26 piston sticky=1 facing=south extended=1
+11 10 26 redstone_block
+12 10 26 piston sticky=1 facing=south extended=0
+14 10 26 piston_head sticky=1 facing=south short=0
+15 10 26 piston sticky=1 facing=north extended=0
+16 10 26 piston sticky=1 facing=south extended=0
+17 10 26 glass
+18 10 26 piston_head sticky=1 facing=south short=0
+19 10 26 glass
+20 10 26 piston_head sticky=1 facing=south short=0
+21 10 26 glass
+22 10 26 piston sticky=1 facing=south extended=1
+23 10 26 redstone_block
+24 10 26 piston sticky=1 facing=south extended=0
+25 10 26 piston sticky=1 facing=south extended=0
+26 10 26 piston sticky=1 facing=south extended=0
+27 10 26 piston sticky=0 facing=north extended=1
+28 10 26 redstone_block
+35 10 26 piston_head sticky=1 facing=south short=0
+7 10 27 glass
+8 10 27 piston_head sticky=1 facing=south short=0
+9 10 27 glass
+10 10 27 piston_head sticky=1 facing=south short=0
+11 10 27 glass
+12 10 27 piston sticky=1 facing=south extended=1
+13 10 27 redstone_block
+14 10 27 piston sticky=1 facing=south extended=0
+15 10 27 glass
+16 10 27 piston sticky=1 facing=south extended=1
+17 10 27 glass
+18 10 27 piston sticky=1 facing=south extended=1
+19 10 27 redstone_block
+20 10 27 piston sticky=1 facing=south extended=0
+21 10 27 glass
+22 10 27 piston_head sticky=1 facing=south short=0
+23 10 27 glass
+24 10 27 piston sticky=1 facing=south extended=0
+25 10 27 piston_head sticky=0 facing=north short=0
+27 10 27 piston sticky=1 facing=south extended=0
+29 10 27 piston sticky=0 facing=north extended=0
+35 10 27 piston sticky=0 facing=north extended=0
+5 10 28 redstone_block
+6 10 28 piston sticky=1 facing=south extended=1
+7 10 28 glass
+8 10 28 piston sticky=1 facing=south extended=1
+9 10 28 redstone_block
+10 10 28 piston sticky=1 facing=south extended=0
+12 10 28 piston_head sticky=1 facing=south short=0
+13 10 28 piston sticky=1 facing=north extended=0
+14 10 28 piston sticky=1 facing=south extended=0
+15 10 28 glass
+16 10 28 piston_head sticky=1 facing=south short=0
+17 10 28 glass
+18 10 28 piston_head sticky=1 facing=south short=0
+19 10 28 glass
+20 10 28 piston sticky=1 facing=south extended=1
+21 10 28 redstone_block
+22 10 28 piston sticky=1 facing=south extended=0
+23 10 28 piston sticky=1 facing=south extended=0
+24 10 28 piston sticky=1 facing=south extended=0
+25 10 28 piston sticky=0 facing=north extended=1
+26 10 28 redstone_block
+5 10 29 glass
+6 10 29 piston_head sticky=1 facing=south short=0
+7 10 29 glass
+8 10 29 piston_head sticky=1 facing=south short=0
+9 10 29 glass
+10 10 29 piston sticky=1 facing=south extended=1
+11 10 29 redstone_block
+12 10 29 piston sticky=1 facing=south extended=0
+13 10 29 glass
+14 10 29 piston sticky=1 facing=south extended=1
+15 10 29 glass
+16 10 29 piston sticky=1 facing=south extended=1
+17 10 29 redstone_block
+18 10 29 piston sticky=1 facing=south extended=0
+19 10 29 glass
+20 10 29 piston_head sticky=1 facing=south short=0
+21 10 29 glass
+22 10 29 piston sticky=1 facing=south extended=0
+23 10 29 piston_head sticky=0 facing=north short=0
+25 10 29 piston sticky=1 facing=south extended=0
+27 10 29 piston sticky=0 facing=north extended=0
+3 10 30 redstone_block
+4 10 30 piston sticky=1 facing=south extended=1
+5 10 30 glass
+6 10 30 piston sticky=1 facing=south extended=1
+7 10 30 redstone_block
+8 10 30 piston sticky=1 facing=south extended=0
+10 10 30 piston_head sticky=1 facing=south short=0
+11 10 30 piston sticky=1 facing=north extended=0
+12 10 30 piston sticky=1 facing=south extended=0
+13 10 30 glass
+14 10 30 piston_head sticky=1 facing=south short=0
+15 10 30 glass
+16 10 30 piston_head sticky=1 facing=south short=0
+17 10 30 glass
+18 10 30 piston sticky=1 facing=south extended=1
+19 10 30 redstone_block
+20 10 30 piston sticky=1 facing=south extended=0
+21 10 30 piston sticky=1 facing=south extended=0
+22 10 30 piston sticky=1 facing=south extended=0
+23 10 30 piston sticky=0 facing=north extended=1
+24 10 30 redstone_block
+3 10 31 glass
+4 10 31 piston_head sticky=1 facing=south short=0
+5 10 31 glass
+6 10 31 piston_head sticky=1 facing=south short=0
+7 10 31 glass
+8 10 31 piston sticky=1 facing=south extended=1
+9 10 31 redstone_block
+10 10 31 piston sticky=1 facing=south extended=0
+11 10 31 glass
+12 10 31 piston sticky=1 facing=south extended=1
+13 10 31 glass
+14 10 31 piston sticky=1 facing=south extended=1
+15 10 31 redstone_block
+16 10 31 piston sticky=1 facing=south extended=0
+17 10 31 glass
+18 10 31 piston_head sticky=1 facing=south short=0
+19 10 31 glass
+20 10 31 piston sticky=1 facing=south extended=0
+21 10 31 piston_head sticky=0 facing=north short=0
+23 10 31 piston sticky=1 facing=south extended=0
+25 10 31 piston sticky=0 facing=north extended=0
+1 10 32 redstone_block
+2 10 32 piston sticky=1 facing=south extended=1
+3 10 32 glass
+4 10 32 piston sticky=1 facing=south extended=1
+5 10 32 redstone_block
+6 10 32 piston sticky=1 facing=south extended=0
+8 10 32 piston_head sticky=1 facing=south short=0
+9 10 32 piston sticky=1 facing=north extended=0
+10 10 32 piston sticky=1 facing=south extended=0
+11 10 32 glass
+12 10 32 piston_head sticky=1 facing=south short=0
+13 10 32 glass
+14 10 32 piston_head sticky=1 facing=south short=0
+15 10 32 glass
+16 10 32 piston sticky=1 facing=south extended=1
+17 10 32 redstone_block
+18 10 32 piston sticky=1 facing=south extended=0
+19 10 32 piston sticky=1 facing=south extended=0
+20 10 32 piston sticky=1 facing=south extended=0
+21 10 32 piston sticky=0 facing=north extended=1
+22 10 32 redstone_block
+1 10 33 glass
+2 10 33 piston_head sticky=1 facing=south short=0
+3 10 33 glass
+4 10 33 piston_head sticky=1 facing=south short=0
+5 10 33 glass
+6 10 33 piston sticky=1 facing=south extended=1
+7 10 33 redstone_block
+8 10 33 piston sticky=1 facing=south extended=0
+9 10 33 glass
+10 10 33 piston sticky=1 facing=south extended=1
+11 10 33 glass
+12 10 33 piston sticky=1 facing=south extended=1
+13 10 33 redstone_block
+14 10 33 piston sticky=1 facing=south extended=0
+15 10 33 glass
+16 10 33 piston_head sticky=1 facing=south short=0
+17 10 33 glass
+18 10 33 piston sticky=1 facing=south extended=0
+19 10 33 piston_head sticky=0 facing=north short=0
+21 10 33 piston sticky=1 facing=south extended=0
+23 10 33 piston sticky=0 facing=north extended=0
+1 10 34 glass
+2 10 34 piston sticky=1 facing=south extended=1
+3 10 34 redstone_block
+4 10 34 piston sticky=1 facing=south extended=0
+6 10 34 piston_head sticky=1 facing=south short=0
+7 10 34 piston sticky=1 facing=north extended=0
+8 10 34 piston sticky=1 facing=south extended=0
+9 10 34 glass
+10 10 34 piston_head sticky=1 facing=south short=0
+11 10 34 glass
+12 10 34 piston_head sticky=1 facing=south short=0
+13 10 34 glass
+14 10 34 piston sticky=1 facing=south extended=1
+15 10 34 redstone_block
+16 10 34 piston sticky=1 facing=south extended=0
+17 10 34 piston sticky=1 facing=south extended=0
+18 10 34 piston sticky=1 facing=south extended=0
+19 10 34 piston sticky=0 facing=north extended=1
+20 10 34 redstone_block
+1 10 35 glass
+2 10 35 piston_head sticky=1 facing=south short=0
+3 10 35 glass
+4 10 35 piston sticky=1 facing=south extended=1
+5 10 35 redstone_block
+6 10 35 piston sticky=1 facing=south extended=0
+7 10 35 glass
+8 10 35 piston sticky=1 facing=south extended=1
+9 10 35 glass
+10 10 35 piston sticky=1 facing=south extended=1
+11 10 35 redstone_block
+12 10 35 piston sticky=1 facing=south extended=0
+13 10 35 glass
+14 10 35 piston_head sticky=1 facing=south short=0
+15 10 35 glass
+16 10 35 piston sticky=1 facing=south extended=0
+17 10 35 piston_head sticky=0 facing=north short=0
+19 10 35 piston sticky=1 facing=south extended=0
+21 10 35 piston sticky=0 facing=north extended=0
+1 10 36 glass
+2 10 36 piston sticky=1 facing=south extended=0
+4 10 36 piston_head sticky=1 facing=south short=0
+5 10 36 piston sticky=1 facing=north extended=0
+6 10 36 piston sticky=1 facing=south extended=0
+7 10 36 glass
+8 10 36 piston_head sticky=1 facing=south short=0
+9 10 36 glass
+10 10 36 piston_head sticky=1 facing=south short=0
+11 10 36 glass
+12 10 36 piston sticky=1 facing=south extended=1
+13 10 36 redstone_block
+14 10 36 piston sticky=1 facing=south extended=0
+15 10 36 piston sticky=1 facing=south extended=0
+16 10 36 piston sticky=1 facing=south extended=0
+17 10 36 piston sticky=0 facing=north extended=1
+18 10 36 redstone_block
+1 10 37 glass
+2 10 37 piston sticky=1 facing=south extended=1
+3 10 37 redstone_block
+4 10 37 piston sticky=1 facing=south extended=0
+5 10 37 glass
+6 10 37 piston sticky=1 facing=south extended=1
+7 10 37 glass
+8 10 37 piston sticky=1 facing=south extended=1
+9 10 37 redstone_block
+10 10 37 piston sticky=1 facing=south extended=0
+11 10 37 glass
+12 10 37 piston_head sticky=1 facing=south short=0
+13 10 37 glass
+14 10 37 piston sticky=1 facing=south extended=0
+15 10 37 piston_head sticky=0 facing=north short=0
+17 10 37 piston sticky=1 facing=south extended=0
+19 10 37 piston sticky=0 facing=north extended=0
+2 10 38 piston_head sticky=1 facing=south short=0
+3 10 38 piston sticky=1 facing=north extended=0
+4 10 38 piston sticky=1 facing=south extended=0
+5 10 38 glass
+6 10 38 piston_head sticky=1 facing=south short=0
+7 10 38 glass
+8 10 38 piston_head sticky=1 facing=south short=0
+9 10 38 glass
+10 10 38 piston sticky=1 facing=south extended=1
+11 10 38 redstone_block
+12 10 38 piston sticky=1 facing=south extended=0
+13 10 38 piston sticky=1 facing=south extended=0
+14 10 38 piston sticky=1 facing=south extended=0
+15 10 38 piston sticky=0 facing=north extended=1
+16 10 38 redstone_block
+1 10 39 redstone_block
+2 10 39 piston sticky=1 facing=south extended=0
+3 10 39 glass
+4 10 39 piston sticky=1 facing=south extended=1
+5 10 39 glass
+6 10 39 piston sticky=1 facing=south extended=1
+7 10 39 redstone_block
+8 10 39 piston sticky=1 facing=south extended=0
+9 10 39 glass
+10 10 39 piston_head sticky=1 facing=south short=0
+11 10 39 glass
+12 10 39 piston sticky=1 facing=south extended=0
+13 10 39 piston_head sticky=0 facing=north short=0
+15 10 39 piston sticky=1 facing=south extended=0
+17 10 39 piston sticky=0 facing=north extended=0
+1 10 40 piston sticky=1 facing=north extended=0
+2 10 40 piston sticky=1 facing=south extended=0
+3 10 40 glass
+4 10 40 piston_head sticky=1 facing=south short=0
+5 10 40 glass
+6 10 40 piston_head sticky=1 facing=south short=0
+7 10 40 glass
+8 10 40 piston sticky=1 facing=south extended=1
+9 10 40 redstone_block
+10 10 40 piston sticky=1 facing=south extended=0
+11 10 40 piston sticky=1 facing=south extended=0
+12 10 40 piston sticky=1 facing=south extended=0
+13 10 40 piston sticky=0 facing=north extended=1
+14 10 40 redstone_block
+1 10 41 glass
+2 10 41 piston sticky=1 facing=south extended=1
+3 10 41 glass
+4 10 41 piston sticky=1 facing=south extended=1
+5 10 41 redstone_block
+6 10 41 piston sticky=1 facing=south extended=0
+7 10 41 glass
+8 10 41 piston_head sticky=1 facing=south short=0
+9 10 41 glass
+10 10 41 piston sticky=1 facing=south extended=0
+11 10 41 piston_head sticky=0 facing=north short=0
+13 10 41 piston sticky=1 facing=south extended=0
+15 10 41 piston sticky=0 facing=north extended=0
+1 10 42 glass
+2 10 42 piston_head sticky=1 facing=south short=0
+3 10 42 glass
+4 10 42 piston_head sticky=1 facing=south short=0
+5 10 42 glass
+6 10 42 piston sticky=1 facing=south extended=1
+7 10 42 redstone_block
+8 10 42 piston sticky=1 facing=south extended=0
+9 10 42 piston sticky=1 facing=south extended=0
+10 10 42 piston sticky=1 facing=south extended=0
+11 10 42 piston sticky=0 facing=north extended=1
+12 10 42 redstone_block
+1 10 43 glass
+2 10 43 piston sticky=1 facing=south extended=1
+3 10 43 redstone_block
+4 10 43 piston sticky=1 facing=south extended=0
+5 10 43 glass
+6 10 43 piston_head sticky=1 facing=south short=0
+7 10 43 glass
+8 10 43 piston sticky=1 facing=south extended=0
+9 10 43 piston_head sticky=0 facing=north short=0
+11 10 43 piston sticky=1 facing=south extended=0
+13 10 43 piston sticky=0 facing=north extended=0
+1 10 44 glass
+2 10 44 piston_head sticky=1 facing=south short=0
+3 10 44 glass
+4 10 44 piston sticky=1 facing=south extended=1
+5 10 44 redstone_block
+6 10 44 piston sticky=1 facing=south extended=0
+7 10 44 piston sticky=1 facing=south extended=0
+8 10 44 piston sticky=1 facing=south extended=0
+9 10 44 piston sticky=0 facing=north extended=1
+10 10 44 redstone_block
+1 10 45 redstone_block
+2 10 45 piston sticky=1 facing=south extended=0
+3 10 45 glass
+4 10 45 piston_head sticky=1 facing=south short=0
+5 10 45 glass
+6 10 45 piston sticky=1 facing=south extended=0
+7 10 45 piston_head sticky=0 facing=north short=0
+9 10 45 piston sticky=1 facing=south extended=0
+11 10 45 piston sticky=0 facing=north extended=0
+1 10 46 glass
+2 10 46 piston sticky=1 facing=south extended=1
+3 10 46 redstone_block
+4 10 46 piston sticky=1 facing=south extended=0
+5 10 46 piston sticky=1 facing=south extended=0
+6 10 46 piston sticky=1 facing=south extended=0
+7 10 46 piston sticky=0 facing=north extended=1
+8 10 46 redstone_block
+1 10 47 glass
+2 10 47 piston_head sticky=1 facing=south short=0
+3 10 47 glass
+4 10 47 piston sticky=1 facing=south extended=0
+5 10 47 piston_head sticky=0 facing=north short=0
+7 10 47 piston sticky=1 facing=south extended=0
+9 10 47 piston sticky=0 facing=north extended=0
+1 10 48 redstone_block
+2 10 48 piston sticky=1 facing=south extended=0
+3 10 48 piston sticky=1 facing=south extended=0
+4 10 48 piston sticky=1 facing=south extended=0
+5 10 48 piston sticky=0 facing=north extended=1
+6 10 48 redstone_block
+1 10 49 glass
+2 10 49 piston sticky=1 facing=south extended=0
+3 10 49 piston_head sticky=0 facing=north short=0
+5 10 49 piston sticky=1 facing=south extended=0
+7 10 49 piston sticky=0 facing=north extended=0
+1 10 50 piston sticky=1 facing=south extended=0
+2 10 50 piston sticky=1 facing=south extended=0
+3 10 50 piston sticky=0 facing=north extended=1
+4 10 50 redstone_block
+1 10 51 piston_head sticky=0 facing=north short=0
+3 10 51 piston sticky=1 facing=south extended=0
+5 10 51 piston sticky=0 facing=north extended=0
+1 10 52 piston sticky=0 facing=north extended=1
+2 10 52 redstone_block
+3 10 53 piston sticky=0 facing=north extended=0
+update 35 10 24
+at 36 update 35 9 27
+at 72 update 36 9 31
+at 108 update 36 8 34
+at 144 update 36 7 38
+at 180 update 36 6 41
+at 216 update 36 5 45

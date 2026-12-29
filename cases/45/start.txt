@@ -1,0 +1,18 @@
+7 2 0 piston sticky=1 facing=east extended=0
+8 2 0 piston sticky=1 facing=east extended=0
+10 2 0 piston sticky=1 facing=east extended=0
+12 2 0 piston sticky=1 facing=east extended=0
+13 2 0 observer facing=down powered=0
+4 3 0 observer facing=east powered=0
+5 3 0 observer facing=west powered=0
+6 3 0 iron_trapdoor facing=north half=bottom open=0 powered=0
+7 3 0 observer facing=west powered=0
+8 3 0 observer facing=down powered=0
+9 3 0 observer facing=west powered=0
+10 3 0 redstone_lamp lit=0
+11 3 0 observer facing=west powered=0
+12 3 0 piston sticky=1 facing=east extended=0
+13 3 0 piston sticky=0 facing=west extended=0
+4 4 0 observer facing=up powered=0
+5 4 0 observer facing=down powered=0
+5 5 0 piston sticky=0 facing=west extended=0

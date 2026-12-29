@@ -1,0 +1,60 @@
+2 0 1 piston sticky=0 facing=east extended=0
+4 0 1 piston sticky=1 facing=west extended=0
+5 0 1 glass
+6 0 1 piston sticky=0 facing=down extended=0
+7 0 1 observer facing=east powered=0
+8 0 1 redstone_lamp lit=0
+9 0 1 observer facing=east powered=0
+10 0 1 observer facing=up powered=0
+2 1 0 piston sticky=0 facing=east extended=0
+4 1 0 piston sticky=1 facing=west extended=0
+5 1 0 piston sticky=1 facing=up extended=0
+6 1 0 observer facing=down powered=0
+7 1 0 observer facing=west powered=0
+8 1 0 observer facing=north powered=0
+9 1 0 observer facing=west powered=0
+10 1 0 sandstone
+2 1 1 piston sticky=0 facing=east extended=0
+4 1 1 piston sticky=1 facing=west extended=0
+5 1 1 glass
+6 1 1 observer facing=down powered=0
+7 1 1 piston sticky=1 facing=up extended=0
+8 1 1 sandstone
+9 1 1 glass
+10 1 1 piston sticky=0 facing=east extended=0
+2 1 2 piston sticky=0 facing=east extended=0
+4 1 2 piston sticky=1 facing=west extended=0
+5 1 2 glass
+6 1 2 glass
+7 1 2 piston sticky=1 facing=up extended=0
+8 1 2 observer facing=east powered=0
+9 1 2 observer facing=east powered=0
+10 1 2 observer facing=up powered=0
+2 2 0 piston sticky=0 facing=east extended=0
+4 2 0 piston sticky=1 facing=west extended=0
+5 2 0 observer facing=north powered=0
+6 2 0 observer facing=east powered=0
+7 2 0 observer facing=down powered=0
+8 2 0 glass
+9 2 0 glass
+10 2 0 piston sticky=0 facing=south extended=0
+0 2 1 piston sticky=0 facing=east extended=0
+1 2 1 piston sticky=1 facing=west extended=0
+2 2 1 sandstone
+3 2 1 observer facing=east powered=0
+4 2 1 sandstone
+5 2 1 observer facing=east powered=0
+6 2 1 iron_trapdoor facing=west half=top open=0 powered=0
+7 2 1 piston sticky=1 facing=west extended=0
+2 2 2 piston sticky=0 facing=east extended=0
+4 2 2 piston sticky=1 facing=west extended=0
+5 2 2 glass
+6 2 2 glass
+7 2 2 observer facing=south powered=0
+8 2 2 glass
+9 2 2 glass
+10 2 2 observer facing=north powered=0
+1 3 1 observer facing=east powered=0
+2 3 1 piston sticky=1 facing=west extended=0
+4 3 1 piston sticky=1 facing=west extended=0
+6 3 1 piston sticky=1 facing=west extended=0

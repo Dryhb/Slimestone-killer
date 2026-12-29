@@ -1,0 +1,14 @@
+2 0 0 piston sticky=1 facing=south extended=0
+0 0 1 piston sticky=0 facing=east extended=0
+2 0 1 slime_block
+0 0 2 glass
+1 0 2 slime_block
+2 0 2 slime_block
+3 0 2 slime_block
+4 0 2 piston sticky=1 facing=west extended=0
+2 0 3 slime_block
+2 0 4 glass
+3 0 4 piston sticky=0 facing=north extended=0
+2 1 1 redstone_block
+3 1 2 redstone_block
+update 2 0 0

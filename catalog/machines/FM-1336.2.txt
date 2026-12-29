@@ -1,0 +1,263 @@
+7 0 0 observer facing=down powered=0
+8 0 0 observer facing=down powered=0
+9 0 0 observer facing=down powered=0
+4 0 4 observer facing=down powered=0
+8 0 4 observer facing=down powered=0
+12 0 4 observer facing=down powered=0
+0 0 7 observer facing=down powered=0
+16 0 7 observer facing=down powered=0
+0 0 8 observer facing=down powered=0
+4 0 8 observer facing=down powered=0
+8 0 8 observer facing=down powered=0
+12 0 8 observer facing=down powered=0
+16 0 8 observer facing=down powered=0
+0 0 9 observer facing=down powered=0
+16 0 9 observer facing=down powered=0
+4 0 12 observer facing=down powered=0
+8 0 12 observer facing=down powered=0
+12 0 12 observer facing=down powered=0
+7 0 16 observer facing=down powered=0
+8 0 16 observer facing=down powered=0
+9 0 16 observer facing=down powered=0
+6 1 0 piston sticky=0 facing=south extended=0
+7 1 0 slime_block
+8 1 0 slime_block
+9 1 0 slime_block
+10 1 0 piston sticky=0 facing=south extended=0
+8 1 1 piston sticky=0 facing=south extended=0
+3 1 2 observer facing=west powered=0
+4 1 2 piston sticky=0 facing=east extended=0
+6 1 2 slime_block
+10 1 2 slime_block
+12 1 2 piston sticky=0 facing=west extended=0
+13 1 2 observer facing=east powered=0
+2 1 3 observer facing=north powered=0
+3 1 3 slime_block
+4 1 3 slime_block
+8 1 3 piston sticky=0 facing=north extended=0
+12 1 3 slime_block
+13 1 3 slime_block
+14 1 3 observer facing=north powered=0
+2 1 4 piston sticky=0 facing=south extended=0
+3 1 4 slime_block
+4 1 4 slime_block
+5 1 4 piston sticky=0 facing=east extended=0
+7 1 4 piston sticky=0 facing=west extended=0
+8 1 4 slime_block
+9 1 4 piston sticky=0 facing=east extended=0
+11 1 4 piston sticky=0 facing=west extended=0
+12 1 4 slime_block
+13 1 4 slime_block
+14 1 4 piston sticky=0 facing=south extended=0
+4 1 5 piston sticky=0 facing=south extended=0
+8 1 5 piston sticky=0 facing=south extended=0
+12 1 5 piston sticky=0 facing=south extended=0
+0 1 6 piston sticky=0 facing=east extended=0
+2 1 6 slime_block
+6 1 6 observer facing=down powered=0
+10 1 6 observer facing=down powered=0
+14 1 6 slime_block
+16 1 6 piston sticky=0 facing=west extended=0
+0 1 7 slime_block
+4 1 7 piston sticky=0 facing=north extended=0
+8 1 7 piston sticky=0 facing=north extended=0
+12 1 7 piston sticky=0 facing=north extended=0
+16 1 7 slime_block
+0 1 8 slime_block
+1 1 8 piston sticky=0 facing=east extended=0
+3 1 8 piston sticky=0 facing=west extended=0
+4 1 8 slime_block
+5 1 8 piston sticky=0 facing=east extended=0
+7 1 8 piston sticky=0 facing=west extended=0
+8 1 8 slime_block
+9 1 8 piston sticky=0 facing=east extended=0
+11 1 8 piston sticky=0 facing=west extended=0
+12 1 8 slime_block
+13 1 8 piston sticky=0 facing=east extended=0
+15 1 8 piston sticky=0 facing=west extended=0
+16 1 8 slime_block
+0 1 9 slime_block
+4 1 9 piston sticky=0 facing=south extended=0
+8 1 9 piston sticky=0 facing=south extended=0
+12 1 9 piston sticky=0 facing=south extended=0
+16 1 9 slime_block
+0 1 10 piston sticky=0 facing=east extended=0
+2 1 10 slime_block
+6 1 10 observer facing=down powered=0
+10 1 10 observer facing=down powered=0
+14 1 10 slime_block
+16 1 10 piston sticky=0 facing=west extended=0
+4 1 11 piston sticky=0 facing=north extended=0
+8 1 11 piston sticky=0 facing=north extended=0
+12 1 11 piston sticky=0 facing=north extended=0
+2 1 12 piston sticky=0 facing=north extended=0
+3 1 12 slime_block
+4 1 12 slime_block
+5 1 12 piston sticky=0 facing=east extended=0
+7 1 12 piston sticky=0 facing=west extended=0
+8 1 12 slime_block
+9 1 12 piston sticky=0 facing=east extended=0
+11 1 12 piston sticky=0 facing=west extended=0
+12 1 12 slime_block
+13 1 12 slime_block
+14 1 12 piston sticky=0 facing=north extended=0
+2 1 13 observer facing=south powered=0
+3 1 13 slime_block
+4 1 13 slime_block
+8 1 13 piston sticky=0 facing=south extended=0
+12 1 13 slime_block
+13 1 13 slime_block
+14 1 13 observer facing=south powered=0
+3 1 14 observer facing=west powered=0
+4 1 14 piston sticky=0 facing=east extended=0
+6 1 14 slime_block
+10 1 14 slime_block
+12 1 14 piston sticky=0 facing=west extended=0
+13 1 14 observer facing=east powered=0
+8 1 15 piston sticky=0 facing=north extended=0
+6 1 16 piston sticky=0 facing=north extended=0
+7 1 16 slime_block
+8 1 16 slime_block
+9 1 16 slime_block
+10 1 16 piston sticky=0 facing=north extended=0
+5 2 0 observer facing=west powered=0
+6 2 0 piston sticky=0 facing=east extended=0
+8 2 0 slime_block
+10 2 0 piston sticky=0 facing=west extended=0
+11 2 0 observer facing=east powered=0
+4 2 1 observer facing=north powered=0
+5 2 1 slime_block
+6 2 1 slime_block
+10 2 1 slime_block
+11 2 1 slime_block
+12 2 1 observer facing=north powered=0
+4 2 2 piston sticky=0 facing=south extended=0
+5 2 2 slime_block
+6 2 2 slime_block
+7 2 2 piston sticky=0 facing=east extended=0
+9 2 2 piston sticky=0 facing=west extended=0
+10 2 2 slime_block
+11 2 2 slime_block
+12 2 2 piston sticky=0 facing=south extended=0
+6 2 3 piston sticky=0 facing=south extended=0
+8 2 3 observer facing=down powered=0
+10 2 3 piston sticky=0 facing=south extended=0
+1 2 4 observer facing=west powered=0
+2 2 4 piston sticky=0 facing=east extended=0
+4 2 4 slime_block
+8 2 4 slime_block
+12 2 4 slime_block
+14 2 4 piston sticky=0 facing=west extended=0
+15 2 4 observer facing=east powered=0
+0 2 5 observer facing=north powered=0
+1 2 5 slime_block
+2 2 5 slime_block
+6 2 5 piston sticky=0 facing=north extended=0
+10 2 5 piston sticky=0 facing=north extended=0
+14 2 5 slime_block
+15 2 5 slime_block
+16 2 5 observer facing=north powered=0
+0 2 6 piston sticky=0 facing=south extended=0
+1 2 6 slime_block
+2 2 6 slime_block
+3 2 6 piston sticky=0 facing=east extended=0
+5 2 6 piston sticky=0 facing=west extended=0
+6 2 6 slime_block
+7 2 6 piston sticky=0 facing=east extended=0
+9 2 6 piston sticky=0 facing=west extended=0
+10 2 6 slime_block
+11 2 6 piston sticky=0 facing=east extended=0
+13 2 6 piston sticky=0 facing=west extended=0
+14 2 6 slime_block
+15 2 6 slime_block
+16 2 6 piston sticky=0 facing=south extended=0
+2 2 7 piston sticky=0 facing=south extended=0
+6 2 7 piston sticky=0 facing=south extended=0
+10 2 7 piston sticky=0 facing=south extended=0
+14 2 7 piston sticky=0 facing=south extended=0
+0 2 8 slime_block
+3 2 8 observer facing=down powered=0
+4 2 8 slime_block
+12 2 8 slime_block
+13 2 8 observer facing=down powered=0
+16 2 8 slime_block
+2 2 9 piston sticky=0 facing=north extended=0
+6 2 9 piston sticky=0 facing=north extended=0
+10 2 9 piston sticky=0 facing=north extended=0
+14 2 9 piston sticky=0 facing=north extended=0
+0 2 10 piston sticky=0 facing=north extended=0
+1 2 10 slime_block
+2 2 10 slime_block
+3 2 10 piston sticky=0 facing=east extended=0
+5 2 10 piston sticky=0 facing=west extended=0
+6 2 10 slime_block
+7 2 10 piston sticky=0 facing=east extended=0
+9 2 10 piston sticky=0 facing=west extended=0
+10 2 10 slime_block
+11 2 10 piston sticky=0 facing=east extended=0
+13 2 10 piston sticky=0 facing=west extended=0
+14 2 10 slime_block
+15 2 10 slime_block
+16 2 10 piston sticky=0 facing=north extended=0
+0 2 11 observer facing=south powered=0
+1 2 11 slime_block
+2 2 11 slime_block
+6 2 11 piston sticky=0 facing=south extended=0
+10 2 11 piston sticky=0 facing=south extended=0
+14 2 11 slime_block
+15 2 11 slime_block
+16 2 11 observer facing=south powered=0
+1 2 12 observer facing=west powered=0
+2 2 12 piston sticky=0 facing=east extended=0
+4 2 12 slime_block
+8 2 12 slime_block
+12 2 12 slime_block
+14 2 12 piston sticky=0 facing=west extended=0
+15 2 12 observer facing=east powered=0
+6 2 13 piston sticky=0 facing=north extended=0
+8 2 13 observer facing=down powered=0
+10 2 13 piston sticky=0 facing=north extended=0
+4 2 14 piston sticky=0 facing=north extended=0
+5 2 14 slime_block
+6 2 14 slime_block
+7 2 14 piston sticky=0 facing=east extended=0
+9 2 14 piston sticky=0 facing=west extended=0
+10 2 14 slime_block
+11 2 14 slime_block
+12 2 14 piston sticky=0 facing=north extended=0
+4 2 15 observer facing=south powered=0
+5 2 15 slime_block
+6 2 15 slime_block
+10 2 15 slime_block
+11 2 15 slime_block
+12 2 15 observer facing=south powered=0
+5 2 16 observer facing=west powered=0
+6 2 16 piston sticky=0 facing=east extended=0
+8 2 16 slime_block
+10 2 16 piston sticky=0 facing=west extended=0
+11 2 16 observer facing=east powered=0
+8 3 0 slime_block
+8 3 1 slime_block
+6 3 2 observer facing=up powered=0
+10 3 2 observer facing=up powered=0
+8 3 3 piston sticky=1 facing=north extended=0
+8 3 4 slime_block
+2 3 6 observer facing=up powered=0
+14 3 6 observer facing=up powered=0
+0 3 8 slime_block
+1 3 8 slime_block
+3 3 8 piston sticky=1 facing=west extended=0
+4 3 8 slime_block
+12 3 8 slime_block
+13 3 8 piston sticky=1 facing=east extended=0
+15 3 8 slime_block
+16 3 8 slime_block
+2 3 10 observer facing=up powered=0
+14 3 10 observer facing=up powered=0
+8 3 12 slime_block
+8 3 13 piston sticky=1 facing=south extended=0
+6 3 14 observer facing=up powered=0
+10 3 14 observer facing=up powered=0
+8 3 15 slime_block
+8 3 16 slime_block
+extend 8 3 13

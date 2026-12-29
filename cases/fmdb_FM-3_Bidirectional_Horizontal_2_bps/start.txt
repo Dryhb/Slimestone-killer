@@ -1,0 +1,6 @@
+0 0 0 piston sticky=1 facing=east extended=0
+2 0 0 slime_block
+0 0 1 slime_block
+2 0 1 piston sticky=1 facing=west extended=0
+2 1 0 observer facing=north powered=0
+0 1 1 observer facing=south powered=0

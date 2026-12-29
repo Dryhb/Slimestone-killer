@@ -1,0 +1,85 @@
+2 0 0 piston sticky=0 facing=east extended=0
+3 0 0 piston_head sticky=1 facing=west short=0
+4 0 0 piston sticky=1 facing=west extended=1
+5 0 0 sandstone
+6 0 0 observer facing=east powered=0
+7 0 0 cobblestone_wall up=1 north=none east=tall south=tall west=tall
+8 0 0 glass
+9 0 0 glass
+10 0 0 redstone_block
+11 0 0 observer facing=north powered=0
+12 0 0 observer facing=west powered=0
+13 0 0 note_block instrument=harp note=0 powered=0
+14 0 0 observer facing=west powered=0
+15 0 0 sandstone
+4 0 1 redstone_block
+5 0 1 piston sticky=1 facing=west extended=0
+7 0 1 piston sticky=1 facing=west extended=0
+8 0 1 piston sticky=1 facing=west extended=0
+9 0 1 piston_head sticky=1 facing=west short=0
+10 0 1 piston sticky=1 facing=west extended=1
+12 0 1 piston sticky=1 facing=west extended=0
+14 0 1 piston sticky=1 facing=west extended=0
+2 0 2 piston sticky=0 facing=east extended=0
+3 0 2 piston_head sticky=1 facing=west short=0
+4 0 2 piston sticky=1 facing=west extended=1
+5 0 2 observer facing=south powered=0
+6 0 2 observer facing=south powered=0
+7 0 2 glass
+8 0 2 sandstone
+9 0 2 observer facing=east powered=0
+10 0 2 redstone_lamp lit=0
+11 0 2 observer facing=east powered=0
+12 0 2 piston sticky=0 facing=east extended=0
+14 0 2 observer facing=north powered=0
+15 0 2 piston sticky=1 facing=west extended=0
+16 0 2 piston sticky=1 facing=south extended=0
+17 0 2 sandstone
+0 0 3 piston sticky=0 facing=east extended=0
+1 0 3 piston_head sticky=1 facing=west short=0
+2 0 3 piston sticky=1 facing=west extended=1
+3 0 3 observer facing=north powered=0
+4 0 3 observer facing=north powered=0
+5 0 3 iron_trapdoor facing=west half=top open=0 powered=0
+6 0 3 sandstone
+7 0 3 observer facing=east powered=0
+8 0 3 iron_trapdoor facing=south half=top open=0 powered=0
+9 0 3 glass
+10 0 3 piston sticky=0 facing=east extended=0
+12 0 3 glass
+13 0 3 redstone_block
+14 0 3 sandstone
+15 0 3 piston sticky=1 facing=north extended=0
+16 0 3 piston sticky=1 facing=west extended=0
+17 0 3 observer facing=south powered=0
+2 0 4 redstone_block
+3 0 4 piston sticky=1 facing=west extended=0
+5 0 4 piston sticky=1 facing=west extended=0
+6 0 4 piston sticky=1 facing=west extended=0
+7 0 4 piston_head sticky=1 facing=west short=0
+8 0 4 piston sticky=1 facing=west extended=1
+10 0 4 piston sticky=1 facing=west extended=0
+11 0 4 piston sticky=1 facing=west extended=0
+12 0 4 piston_head sticky=1 facing=west short=0
+13 0 4 piston sticky=1 facing=west extended=1
+15 0 4 piston sticky=1 facing=west extended=0
+0 0 5 piston sticky=0 facing=east extended=0
+1 0 5 piston_head sticky=1 facing=west short=0
+2 0 5 piston sticky=1 facing=west extended=1
+3 0 5 sandstone
+4 0 5 observer facing=east powered=0
+5 0 5 cobblestone_wall up=1 north=tall east=tall south=none west=tall
+6 0 5 glass
+7 0 5 glass
+8 0 5 redstone_block
+9 0 5 observer facing=south powered=0
+10 0 5 observer facing=west powered=0
+11 0 5 sandstone
+12 0 5 piston sticky=0 facing=east extended=0
+14 0 5 glass
+15 0 5 observer facing=west powered=0
+16 0 5 sandstone
+17 0 5 piston sticky=0 facing=north extended=0
+at 1 update 6 0 0
+at 3 update 4 0 5
+power 5 0 1 2

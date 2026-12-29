@@ -1,0 +1,36 @@
+0 0 0 slime_block
+1 0 0 slime_block
+2 0 0 slime_block
+3 0 0 slime_block
+0 0 4 slime_block
+1 0 4 slime_block
+2 0 4 slime_block
+3 0 4 slime_block
+0 1 0 slime_block
+1 1 0 piston sticky=0 facing=north extended=0
+3 1 0 slime_block
+0 1 2 piston sticky=1 facing=south extended=0
+1 1 2 slime_block
+0 1 4 slime_block
+1 1 4 piston sticky=0 facing=north extended=0
+3 1 4 slime_block
+0 2 0 slime_block
+1 2 0 piston sticky=0 facing=south extended=0
+3 2 0 glass
+2 2 1 observer facing=east powered=0
+0 2 2 piston sticky=1 facing=north extended=0
+1 2 2 slime_block
+2 2 2 slime_block
+2 2 3 observer facing=east powered=0
+0 2 4 slime_block
+1 2 4 piston sticky=0 facing=south extended=0
+3 2 4 glass
+0 3 0 slime_block
+0 3 1 observer facing=up powered=0
+2 3 2 slime_block
+0 3 3 observer facing=up powered=0
+0 3 4 slime_block
+0 4 2 glass
+1 4 2 slime_block
+2 4 2 slime_block
+extend 0 2 2

@@ -1,0 +1,50 @@
+# Notes for AI agents
+
+Flying machine builder for Minecraft Java 26.3. What it is, how to build it and the folders: [README.md](README.md).
+
+## Rules
+
+- **The project is halted** (2026-12-28). Start no searches or long simulations unless the user asks. Building, tests and flying a few machines for a task are fine.
+- **At most 6 CPU cores in total:** `taskset -c 0-5`, `cargo build -j6`, at most 6 jobs over everything that runs.
+- **You may not be alone.** Another AI (Gemini) also works in this folder. Run `git status` before you edit, and do not revert or commit changes that are not yours.
+  Commit only when the user asks.
+- **Folders outside this one are read only** (`../BedrockSimu`, `../Lean-MineCraft-Model`, `../fmdb`).
+- **Only the engine decides.** Never report a speed or push limit that `fly` has not confirmed, and say that it was not tested in the game.
+- **A verified machine above 5 b/s with PL 12 or less is the goal.** If you have one, say so first, in capitals with ⚠️🚨. Above 5 b/s under PL 16: tell the user at once.
+- The user likes short, simple answers.
+
+## Where to read
+
+1. [docs/README.md](docs/README.md): state and next steps. [docs/IDEAS.md](docs/IDEAS.md): every idea and what became of it. Read it before you try one.
+2. [PROGRESS.md](PROGRESS.md): the model's rules ("Rules in short") and the traps ("Tricky things"). The module comment of `tools/src/construct/physics.rs` has the reasons.
+3. [docs/CHAINS.md](docs/CHAINS.md) and [docs/RING.md](docs/RING.md): the two lines of attack on PL 12.
+
+PROGRESS.md and BLOCK_BUILDING_PLAN.md are dated notes: check counts and file names in them before you rely on them.
+
+## Words
+
+| word | meaning |
+|---|---|
+| gt | game tick, 20 per second. A move takes 3 |
+| `N in C` | N blocks in C gt, so 20 N / C blocks per second |
+| PL | push limit: the most blocks that one stroke moves |
+| `.layout` | a machine with its timing (`tools/src/construct/text.rs`) |
+| machine `.txt` | blocks at rest and what starts them (`jsim::Machine`) |
+
+## Checking a machine
+
+- `target/release/graph-construct fly FILE`: layouts and machine files. It imports and flies with a push limit of at least 12, so it does not show by itself that a machine
+  works at a lower one, and it refuses a heavier machine file.
+- `target/release/fly --limit N FILE.txt`: the plain engine at exactly PL N (default 12). Run N and N - 1 to prove a PL.
+- A start block that stays behind (as in `search/pingu`) keeps the engine from seeing the machine repeat: take it away with `at 6 poke X Y Z air`.
+- `Gone(Large)` can simply mean that the machine flew out of the box before it was seen to repeat.
+
+## The website
+
+- `web/data.js` is generated: edit `tools/src/bin/site.rs`, never the data. It reads `flyers/`, `search/{suite,ring,best,pingu}` and `catalog/`.
+- Rebuild `target/release/site` before you run it. An old binary drops what newer code adds.
+- Serve it with the `graphs` entry of `.claude/launch.json` (port 8126).
+
+## Do not edit by hand
+
+`web/data.js`, `catalog/` (`py/update_catalog.py` deletes and writes it anew). `engine/c/engine/` is a copy of another project's engine.

@@ -1,0 +1,10 @@
+0 64 0 piston sticky=0 facing=up extended=0
+0 65 0 piston sticky=1 facing=down extended=0
+0 66 0 observer facing=up powered=0
+0 67 0 piston sticky=0 facing=up extended=0
+0 68 0 observer facing=up powered=0
+0 69 0 observer facing=up powered=0
+0 70 0 observer facing=down powered=0
+0 71 0 piston sticky=0 facing=down extended=0
+0 72 0 observer facing=down powered=0
+0 73 0 piston sticky=0 facing=up extended=0

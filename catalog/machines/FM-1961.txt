@@ -1,0 +1,20 @@
+2 0 0 cobblestone_wall up=0 north=none east=none south=none west=none
+3 0 0 slime_block
+4 0 0 slime_block
+5 0 0 slime_block
+6 0 0 cobblestone_wall up=0 north=none east=none south=none west=none
+0 0 1 slime_block
+3 1 0 detector_rail shape=north_south powered=1
+4 1 0 slime_block
+5 1 0 detector_rail shape=north_south powered=1
+0 1 1 slime_block
+1 1 1 slime_block
+2 1 1 cobblestone_wall up=0 north=none east=none south=none west=none
+0 2 0 slime_block
+2 2 0 piston sticky=0 facing=west extended=0
+3 2 0 piston sticky=1 facing=east extended=0
+4 2 0 slime_block
+5 2 0 piston sticky=0 facing=west extended=0
+0 2 1 slime_block
+1 2 1 detector_rail shape=north_south powered=1
+update 3 2 0

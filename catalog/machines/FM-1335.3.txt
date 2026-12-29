@@ -1,0 +1,50 @@
+3 0 1 slime_block
+1 0 2 piston sticky=0 facing=east extended=0
+3 0 2 slime_block
+5 0 2 piston sticky=0 facing=west extended=0
+0 0 3 observer facing=west powered=0
+1 0 3 slime_block
+5 0 3 slime_block
+6 0 3 observer facing=east powered=0
+1 0 4 piston sticky=0 facing=east extended=0
+3 0 4 slime_block
+5 0 4 piston sticky=0 facing=west extended=0
+3 0 5 slime_block
+3 1 0 observer facing=north powered=0
+3 1 1 slime_block
+3 1 2 piston sticky=1 facing=south extended=0
+0 1 3 observer facing=west powered=0
+1 1 3 slime_block
+2 1 3 piston sticky=1 facing=east extended=0
+3 1 3 slime_block
+4 1 3 piston sticky=1 facing=west extended=0
+5 1 3 slime_block
+6 1 3 observer facing=east powered=0
+3 1 4 piston sticky=1 facing=north extended=0
+3 1 5 slime_block
+3 1 6 observer facing=south powered=0
+3 2 1 slime_block
+3 2 2 piston sticky=1 facing=north extended=0
+1 2 3 slime_block
+2 2 3 piston sticky=1 facing=west extended=0
+3 2 3 slime_block
+4 2 3 piston sticky=1 facing=east extended=0
+5 2 3 slime_block
+3 2 4 piston sticky=1 facing=south extended=0
+3 2 5 slime_block
+1 3 1 piston sticky=0 facing=south extended=0
+2 3 1 slime_block
+3 3 1 slime_block
+4 3 1 slime_block
+5 3 1 piston sticky=0 facing=south extended=0
+1 3 3 slime_block
+3 3 3 observer facing=up powered=0
+5 3 3 slime_block
+1 3 5 piston sticky=0 facing=north extended=0
+2 3 5 slime_block
+3 3 5 slime_block
+4 3 5 slime_block
+5 3 5 piston sticky=0 facing=north extended=0
+1 4 3 redstone_block
+5 4 3 redstone_block
+power 3 2 4 1

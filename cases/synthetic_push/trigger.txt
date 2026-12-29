@@ -1,0 +1,2 @@
+poke 0 0 1 redstone_block
+noauto

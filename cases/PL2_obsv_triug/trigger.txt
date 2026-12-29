@@ -1,0 +1,2 @@
+fire 35 8 1
+noauto

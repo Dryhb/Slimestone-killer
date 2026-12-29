@@ -1,0 +1,16 @@
+0 0 0 slime_block
+1 0 0 slime_block
+2 0 0 slime_block
+3 0 0 slime_block
+4 0 0 slime_block
+5 0 0 slime_block
+0 1 0 slime_block
+1 1 0 piston sticky=0 facing=east extended=0
+2 1 0 piston sticky=0 facing=west extended=0
+3 1 0 piston sticky=0 facing=east extended=0
+5 1 0 slime_block
+0 2 0 observer facing=west powered=0
+1 2 0 piston sticky=0 facing=east extended=0
+2 2 0 observer facing=up powered=0
+3 2 0 piston sticky=0 facing=up extended=0
+5 2 0 redstone_block

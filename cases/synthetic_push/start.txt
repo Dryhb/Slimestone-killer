@@ -1,0 +1,2 @@
+0 0 0 piston sticky=0 facing=east extended=0
+1 0 0 sandstone

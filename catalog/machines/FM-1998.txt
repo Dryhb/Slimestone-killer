@@ -1,0 +1,6 @@
+1 0 0 piston sticky=1 facing=up extended=0
+0 1 0 slime_block
+1 1 0 slime_block
+0 2 0 piston sticky=0 facing=down extended=0
+1 2 0 detector_rail shape=north_south powered=1
+extend 1 0 0

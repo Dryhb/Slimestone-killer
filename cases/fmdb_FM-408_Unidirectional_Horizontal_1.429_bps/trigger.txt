@@ -1,0 +1,2 @@
+fire 1 0 1
+noauto

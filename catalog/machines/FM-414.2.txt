@@ -1,0 +1,11 @@
+0 0 0 piston_head sticky=0 facing=west short=0
+1 0 0 piston sticky=0 facing=west extended=1
+1 0 1 piston sticky=0 facing=east extended=1
+2 0 1 piston_head sticky=0 facing=east short=0
+1 1 0 piston sticky=1 facing=east extended=0
+2 1 0 slime_block
+3 1 0 redstone_block
+1 1 1 redstone_block
+2 1 1 slime_block
+3 1 1 piston sticky=1 facing=west extended=0
+update 3 1 1

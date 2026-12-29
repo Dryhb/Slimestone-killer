@@ -1,0 +1,258 @@
+--- a/tools/src/construct/mod.rs
++++ b/tools/src/construct/mod.rs
+@@ -11,6 +11,7 @@
+ mod loads;
+ pub mod physics;
+ pub mod plan;
++pub mod ring;
+ pub mod schedule;
+ pub mod text;
+ pub mod timing;
+--- a/tools/src/construct/timing.rs
++++ b/tools/src/construct/timing.rs
+@@ -65,7 +65,7 @@
+ 
+ /// As text a line per thing, as `tools/graph_build.mjs` prints it: "word 10100000" for every segment, with a 1 where it starts to move, and
+ /// "arrow VICTIM push|pull SOURCE MOVES". Without its moves an arrow makes as many as it can. Without any arrows all that are possible are there.
+-/// "dot 0 2" is a dot with lines from segments 0 and 2.
++/// "dot 0 2" is a dot with lines from segments 0 and 2. "pin VICTIM push|pull SOURCE TICKS" says at which ticks an arrow makes its moves.
+ #[derive(Clone, PartialEq, Eq, Hash)]
+ pub struct Timing {
+     pub c: i32,
+@@ -74,6 +74,8 @@
+     pub dots: Vec<Bits>,
+     /// How many moves each arrow makes. None: any number. For one victim either all have a number or none.
+     pub arrows: BTreeMap<Arrow, Option<usize>>,
++    /// The very ticks at which some of the arrows make their moves, all of them: these may not choose. See `ring`.
++    pub pins: BTreeMap<Arrow, Bits>,
+     /// So much heavier does a segment count than it is. With this for all but some, those may become heavy to relieve the others.
+     pub extra: BTreeMap<usize, usize>,
+     pub without: Without,
+@@ -82,7 +84,7 @@
+ impl Timing {
+     /// Any segment may make the moves of any other, as far as `pairs` says so for the source and the victim.
+     pub fn free(words: Vec<Track>, without: Without, pairs: impl Fn(usize, usize) -> bool) -> Self {
+-        let mut out = Timing { c: words.first().map_or(0, |w| w.c), words, dots: vec![], arrows: BTreeMap::new(), extra: BTreeMap::new(), without };
++        let mut out = Timing { c: words.first().map_or(0, |w| w.c), words, dots: vec![], arrows: BTreeMap::new(), pins: BTreeMap::new(), extra: BTreeMap::new(), without };
+         out.open(pairs);
+         out
+     }
+@@ -95,7 +97,7 @@
+     }
+ 
+     pub fn read(text: &str) -> Result<Self, String> {
+-        let mut out = Timing { c: 0, words: vec![], dots: vec![], arrows: BTreeMap::new(), extra: BTreeMap::new(), without: Without::default() };
++        let mut out = Timing { c: 0, words: vec![], dots: vec![], arrows: BTreeMap::new(), pins: BTreeMap::new(), extra: BTreeMap::new(), without: Without::default() };
+         for line in text.lines() {
+             let (part, bad) = (line.split_ascii_whitespace().collect::<Vec<_>>(), || format!("bad line: {line}"));
+             let number = |i: usize| part.get(i).and_then(|p| p.parse::<usize>().ok()).ok_or_else(bad);
+@@ -108,6 +110,7 @@
+                 ["dot", ..] => out.dots.push(dot(&part[1..]).ok_or_else(bad)?),
+                 ["arrow", _, kind @ ("push" | "pull"), _] => { out.arrows.insert((number(1)?, number(3)?, kind == "pull"), None); }
+                 ["arrow", _, kind @ ("push" | "pull"), _, _] => { out.arrows.insert((number(1)?, number(3)?, kind == "pull"), Some(number(4)?)); }
++                ["pin", _, kind @ ("push" | "pull"), _, ..] => { out.pins.insert((number(1)?, number(3)?, kind == "pull"), dot(&part[4..]).ok_or_else(bad)?); }
+                 ["extra", _, _] => { out.extra.insert(number(1)?, number(2)?); }
+                 ["without", ..] => out.without = Without::read(part[1..].iter().copied())?,
+                 _ => return Err(bad()),
+@@ -119,6 +122,9 @@
+         if out.arrows.iter().any(|(a, count)| out.arrows.iter().any(|(b, other)| a.0 == b.0 && count.is_some() != other.is_some())) {
+             return Err("of the arrows to one segment some say how many moves they make and others do not".into());
+         }
++        if out.pins.iter().any(|(arrow, ticks)| out.arrows.get(arrow) != Some(&Some(ticks.count())) || !ticks.within(&out.words[arrow.0].moves)) {
++            return Err("a pin has to name all moves of an arrow".into());
++        }
+         if out.arrows.is_empty() {
+             out.open(|_, _| true);
+         }
+@@ -136,6 +142,9 @@
+         for ((victim, source, pull), count) in &self.arrows {
+             out += &format!("arrow {victim} {} {source}{}\n", if *pull { "pull" } else { "push" }, count.map_or(String::new(), |count| format!(" {count}")));
+         }
++        for ((victim, source, pull), ticks) in &self.pins {
++            out += &format!("pin {victim} {} {source} {}\n", if *pull { "pull" } else { "push" }, ticks.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(" "));
++        }
+         for (segment, blocks) in &self.extra {
+             out += &format!("extra {segment} {blocks}\n");
+         }
+@@ -162,7 +171,7 @@
+             }
+         }
+         let words = names.iter().map(|n| self.words[n[0]].clone()).collect();
+-        (names, Timing { c: self.c, words, dots: vec![], arrows: [((0, 1, pull), self.arrows[&arrow])].into(), extra: BTreeMap::new(), without: self.without })
++        (names, Timing { c: self.c, words, dots: vec![], arrows: [((0, 1, pull), self.arrows[&arrow])].into(), pins: BTreeMap::new(), extra: BTreeMap::new(), without: self.without })
+     }
+ 
+     /// The timing that a real flyer has.
+@@ -195,7 +204,7 @@
+                 if let Some(count) = count { *count += 1; }
+             }
+         }
+-        Ok(Timing { c: world.c, words: world.segments.clone(), dots, arrows, extra: BTreeMap::new(), without: Without::default() })
++        Ok(Timing { c: world.c, words: world.segments.clone(), dots, arrows, pins: BTreeMap::new(), extra: BTreeMap::new(), without: Without::default() })
+     }
+ }
+ 
+--- a/tools/src/construct/estimate.rs
++++ b/tools/src/construct/estimate.rs
+@@ -653,7 +653,7 @@
+             *arrows.entry((e.dst, e.src, e.pull)).or_default().get_or_insert(0) += self.rounds as usize * e.moves as usize;
+         }
+         let words = self.words.iter().map(|w| Track::new(self.period(), (0..self.period()).filter(|&t| w.goes(t)).map(|t| t as usize).collect())).collect();
+-        Timing { c: self.period(), words, dots: graph.dots.clone(), arrows, extra: BTreeMap::new(), without: Without::default() }
++        Timing { c: self.period(), words, dots: graph.dots.clone(), arrows, pins: BTreeMap::new(), extra: BTreeMap::new(), without: Without::default() }
+     }
+     /// The cycle of a piston.
+     fn period(&self) -> i32 {
+--- a/tools/src/construct/plan.rs
++++ b/tools/src/construct/plan.rs
+@@ -174,6 +174,8 @@
+     /// Per segment: so much heavier does it count than it is.
+     pub extra: Vec<usize>,
+     pub without: Without,
++    /// Does the timing say at which ticks an arrow makes its moves? See `Timing::pins`.
++    pub pinned: bool,
+     /// What the builders share, when there are any.
+     pub(super) tables: OnceLock<super::build::Tables>,
+ }
+@@ -288,7 +290,8 @@
+                     roles: p.roles.iter().map(|r| Role { carry: r.carry.iter().map(|c| c.renamed(|s| Some(names[s][0]))).collect(), ..r.clone() }).collect(),
+                     ..*p
+                 }));
+-                for share in &part.groups[0].shares {
++                let pin = timing.pins.get(&arrow);
++                for share in part.groups[0].shares.iter().filter(|share| pin.is_none_or(|pin| share.moves.within(pin))) {
+                     to.shares.push(Share { arrow: to.counts.len() - 1, moves: share.moves.clone(), shoves: share.shoves.clone(), by: share.by.map(|s| names[s][0]), pistons: share.pistons, spots: share.spots.iter().map(|s| s + from).collect() });
+                 }
+             }
+@@ -336,7 +339,7 @@
+     fn empty(timing: &Timing) -> Self {
+         let world = World::new(timing.c, timing.words.clone());
+         let extra = (0..timing.words.len()).map(|s| timing.extra.get(&s).copied().unwrap_or(0)).collect();
+-        Plan { world, spots: vec![], groups: vec![], knots: vec![], extra, without: timing.without, tables: OnceLock::new() }
++        Plan { world, spots: vec![], groups: vec![], knots: vec![], extra, without: timing.without, pinned: !timing.pins.is_empty(), tables: OnceLock::new() }
+     }
+ 
+     /// Does this spot work? `same`: per segment a number, those with the same number have the same material.
+--- a/tools/src/construct/build.rs
++++ b/tools/src/construct/build.rs
+@@ -44,7 +44,7 @@
+ pub use price::{score, too_many, weight};
+ pub use search::{build, build_in, usual_steps, Outcome, Search, Watch};
+ use search::{build_with, Found, BUILDERS, GROWTH};
+-use squeeze::{SQUEEZERS, SELDOM};
++use squeeze::{SQUEEZERS, SELDOM, RUNG, RUNGS, MATES};
+ use symmetry::Symmetry;
+ pub(super) use tables::{code, Blocks, Clashing, Quick, Tables};
+ use tables::{BLOCKS, RIDES, RIDE_BESIDE, RIDE_GLUE, RIDE_OTHER};
+@@ -224,7 +224,12 @@
+ 
+ impl<'a> Builder<'a> {
+     fn new(plan: &'a Plan, tables: &'a Tables, mix: &[usize], seed: u64) -> Self {
+-        Builder { plan, tables, price: Price::new(GROWTH.0), heaviest: vec![0.0; plan.world.segments.len()], n: plan.world.segments.len(), free: vec![], bad: vec![], boards: Default::default(), at_hand: vec![cell::Cell::new(0); (1 + 2 * tables.words) << AT_HAND], clashes: HashMap::new(), costs: plan.world.segments.iter().map(|_| Costs::new()).collect(), mixer: Mixer(seed << 32), steps: 0, mix: mix.to_vec(), used: 0, symmetric: seed % 8 < 4, alike: seed % 2 == 1, rich: false, points: false, loose: false, settled: false, why: Miss::Place, misses: [0; MISSES.len()], watch: None }
++        let mut mix = mix.to_vec();
++        if plan.pinned {
++            // Only then: all other plans are built as if there was no such squeezer.
++            if let Some(turns) = mix.get_mut(RUNG) { *turns += RUNGS; }
++        }
++        Builder { plan, tables, price: Price::new(GROWTH.0), heaviest: vec![0.0; plan.world.segments.len()], n: plan.world.segments.len(), free: vec![], bad: vec![], boards: Default::default(), at_hand: vec![cell::Cell::new(0); (1 + 2 * tables.words) << AT_HAND], clashes: HashMap::new(), costs: plan.world.segments.iter().map(|_| Costs::new()).collect(), mixer: Mixer(seed << 32), steps: 0, mix, used: 0, symmetric: seed % 8 < 4, alike: seed % 2 == 1, rich: false, points: false, loose: false, settled: false, why: Miss::Place, misses: [0; MISSES.len()], watch: None }
+     }
+ 
+     fn atoms(&self, state: &State) -> Vec<(Atom, At)> {
+@@ -294,7 +299,7 @@
+     fn finish(&mut self, state: State, mut todo: Vec<Job>, tries: usize, steps: usize) -> Option<State> {
+         let (plan, end) = (self.plan, self.steps.saturating_add(steps));
+         let mut now = self.weigh(state);
+-        let mut failed = 0;
++        let (mut failed, mut last) = (0, None::<Job>);
+         while !todo.is_empty() {
+             if self.steps >= end {
+                 return None;
+@@ -304,10 +309,13 @@
+             let there = |s: usize| !state.glue[s].is_empty();
+             let sources = |job: &Job| plan.groups[job.0].shares[job.1].spots.iter().map(|&s| plan.spots[s].source);
+             let near = |job: &Job| usize::from(there(plan.groups[job.0].victim)) + usize::from(sources(job).any(there));
+-            let i = (0..todo.len()).max_by_key(|&i| near(&todo[i]))?;
++            // The other half of a rung comes right after the first one, while there is still room beside that.
++            let mate = last.take().and_then(|one| todo.iter().position(|&other| plan.rung(one, other)));
++            let i = mate.or_else(|| (0..todo.len()).max_by_key(|&i| near(&todo[i])))?;
+             let job = todo.swap_remove(i);
+-            if let Some(next) = self.insert(&now, job, tries, f64::INFINITY) {
++            if let Some(next) = self.insert(&now, job, if mate.is_some() { tries.max(MATES) } else { tries }, f64::INFINITY) {
+                 now = next;
++                last = plan.pinned.then_some(job);
+                 continue;
+             }
+             // No room: take out some pistons that are in the way, and do those later.
+@@ -384,6 +392,15 @@
+ }
+ 
+ impl Plan {
++    /// Do these two pistons make a rung: a push and a pull the other way, between the same segments and at the same tick? See `ring`.
++    fn rung(&self, one: Job, other: Job) -> bool {
++        let of = |job: Job| {
++            let (group, share) = (&self.groups[job.0], &self.groups[job.0].shares[job.1]);
++            share.spots.first().map(|&s| (self.spots[s].source, group.victim, self.world.pistons[s].sticky, share.moves.first()))
++        };
++        of(one).zip(of(other)).is_some_and(|(a, b)| (a.0, a.1, a.2, a.3) == (b.1, b.0, !b.2, b.3))
++    }
++
+     /// What the builders of this plan tried that came to nothing: why, and how often.
+     pub fn misses(&self) -> Vec<(&'static str, usize)> {
+         MISSES.into_iter().zip(self.tables.get().map_or([0; MISSES.len()], |tables| *tables.misses.lock().unwrap())).collect()
+--- a/tools/src/construct/build/squeeze.rs
++++ b/tools/src/construct/build/squeeze.rs
+@@ -4,12 +4,20 @@
+ /// Changes a flyer near a place to make it lighter. Nothing if that does not work out, or if the energy would get above the last number.
+ type Squeezer = fn(&mut Builder, &State, At, f64) -> Option<Weighed>;
+ /// All squeezers: the name, how many of the turns it gets, and what it does.
+-pub(super) const SQUEEZERS: [(&str, usize, Squeezer); 4] = [
++pub(super) const SQUEEZERS: [(&str, usize, Squeezer); 5] = [
+     ("replace", 43, |b, state, at, most| b.replace(state, at, most)),
+     ("share", 7, |b, state, at, most| b.reshare(state, at, most)),
+     ("glue", 8, |b, state, at, most| b.reglue(state, at, most)),
+     ("repower", 6, |b, state, at, most| b.repower(state, at, most)),
++    ("rung", 0, |b, state, at, most| b.rung(state, at, most)),
+ ];
++/// The number of "rung", and how many turns it gets if the timing has pins (`Plan::pinned`). Without them it never has one.
++pub(super) const RUNG: usize = 4;
++pub(super) const RUNGS: usize = 14;
++/// So many places are compared for the second piston of a rung: only a few of them are beside the first one.
++pub(super) const MATES: usize = 16;
++/// So much more energy than allowed a flyer may have while a piston waits for the one that updates it: what `Builder::energy` adds for that.
++const WAITS: f64 = 1.35;
+ 
+ /// One in so many turns goes with what is seldom better and takes long to look through, see `Builder::rich`.
+ pub(super) const SELDOM: usize = 4;
+@@ -198,4 +206,32 @@
+         self.remove(&mut next, |p| gone.iter().any(|g| g.0 == p.orbit));
+         self.insert_all(next, gone.into_iter().map(|g| g.1).collect(), most)
+     }
++
++    /// Takes out a push and the pull that goes the other way between the same segments at the same tick, and puts both back, one right after the other.
++    /// They update each other (see `ring`), so one of them alone is no good anywhere, and moving them one by one never gets past that. Now and then it takes all
++    /// pistons between these two segments, as their rungs want to be in one row.
++    fn rung(&mut self, state: &State, at: At, most: f64) -> Option<Weighed> {
++        let plan = self.plan;
++        let ends = |p: &Placed| (plan.spots[p.spot].source, plan.world.pistons[p.spot].victim);
++        let fire = |p: &Placed| plan.world.pistons[p.spot].roles[0].fire();
++        let one = self.close(state, at);
++        let ((a, b), tick, row) = (ends(one), fire(one), self.mixer.below(3) == 0);
++        let of = |p: &&Placed| (ends(p) == (a, b) || ends(p) == (b, a)) && (row || fire(p) == tick);
++        let mut all: Vec<(i32, bool, &Placed)> = state.pistons.iter().filter(of).map(|p| (fire(p), plan.world.pistons[p.spot].sticky, p)).collect();
++        // The push first, as the redstone block on its victim can power both.
++        all.sort_by_key(|p| (p.0, p.1));
++        let gone = Self::some(all.iter().map(|p| p.2), usize::MAX);
++        if gone.len() < 2 {
++            return self.replace(state, at, most);
++        }
++        let kinds: Vec<(i32, bool)> = gone.iter().map(|g| all.iter().find(|p| p.2.job == g.1).map_or((0, false), |p| (p.0, p.1))).collect();
++        let mut next = state.clone();
++        self.remove(&mut next, |p| gone.iter().any(|g| g.0 == p.orbit));
++        let mut now = self.weigh(next);
++        for (k, &(_, job)) in gone.iter().enumerate() {
++            let waits = kinds.get(k + 1).is_some_and(|mate| *mate == (kinds[k].0, true)) && !kinds[k].1;
++            now = self.insert(&now, job, if kinds[k].1 { MATES } else { 4 }, if waits { most * WAITS } else { most })?;
++        }
++        Some(now)
++    }
+ }

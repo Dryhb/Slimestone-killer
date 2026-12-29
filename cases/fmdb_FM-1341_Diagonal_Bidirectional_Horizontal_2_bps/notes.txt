@@ -1,0 +1,1 @@
+imported from fmdb FM-1341 (https://youtu.be/GkfZWoMCHiA). fmdb 26.3 C engine: v=(-1,0,-1) T=20; v=(1,0,1) T=20.

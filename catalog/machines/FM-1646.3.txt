@@ -1,0 +1,25 @@
+0 0 0 piston sticky=0 facing=south extended=0
+0 0 1 slime_block
+0 0 2 piston sticky=1 facing=north extended=0
+0 0 3 slime_block
+0 0 4 glass
+0 0 5 observer facing=north powered=0
+0 0 6 slime_block
+0 0 7 piston sticky=0 facing=south extended=0
+0 0 9 piston sticky=0 facing=north extended=0
+0 0 10 slime_block
+0 0 11 observer facing=south powered=0
+0 0 12 glass
+0 0 13 slime_block
+0 0 14 piston sticky=1 facing=south extended=0
+0 0 15 slime_block
+0 0 16 piston sticky=0 facing=north extended=0
+0 1 1 redstone_block
+0 1 3 observer facing=south powered=0
+0 1 4 observer facing=north powered=0
+0 1 6 glass
+0 1 10 glass
+0 1 12 observer facing=south powered=0
+0 1 13 observer facing=north powered=0
+0 1 15 redstone_block
+update 0 0 0

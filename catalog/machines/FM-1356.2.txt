@@ -1,0 +1,15 @@
+1 0 1 slime_block
+2 0 1 slime_block
+2 0 2 slime_block
+3 0 2 observer facing=east powered=0
+2 0 3 piston sticky=1 facing=up extended=0
+1 1 0 observer facing=north powered=0
+1 1 1 slime_block
+1 1 2 piston sticky=1 facing=north extended=0
+1 2 1 piston sticky=1 facing=south extended=0
+2 2 1 piston sticky=1 facing=down extended=0
+0 2 2 observer facing=west powered=0
+1 2 2 slime_block
+2 2 2 slime_block
+2 3 2 observer facing=south powered=0
+extend 1 2 1

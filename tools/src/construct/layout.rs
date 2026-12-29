@@ -1,0 +1,508 @@
+//! A flyer as segments and pistons, all placed as they are at tick 0 of the cycle.
+use super::bits::Bits;
+use super::loads::Riders;
+use super::physics::{middle, Atom, Carry, Joint, Link, On, Piston, Role, Shot, Track, World};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// (y, z): blocks never leave their lane.
+pub type Lane = (i32, i32);
+pub const SIDES: [Lane; 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
+/// Block directions as the simulator numbers them, as (x, y, z).
+pub const DIRECTIONS: [(i32, i32, i32); 6] = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Kind {
+    Glue,
+    Redstone,
+    /// Its output is on this side, and it looks to the other one.
+    Observer(u8),
+    /// Sandstone: does nothing itself, but passes on the power of an observer, as slime does.
+    Stone,
+    /// Redstone lamp: solid and conductive like stone, imported from real flyers.
+    Lamp,
+    /// Does nothing.
+    Glass,
+    /// Glazed terracotta: passes power on too, and glue does not stick to it, so only what is behind it takes it along.
+    Terracotta,
+    /// A piston that never fires, with its facing and whether it is sticky: the engine for the way back of a real flyer. Nothing but cargo.
+    Idle(u8, bool),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct Cell {
+    pub segment: usize,
+    pub kind: Kind,
+    pub lane: Lane,
+    pub x: i32,
+}
+
+pub fn step(lane: Lane, x: i32, direction: u8) -> (Lane, i32) {
+    let (dx, dy, dz) = DIRECTIONS[direction as usize];
+    ((lane.0 + dy, lane.1 + dz), x + dx)
+}
+/// The lane below: what powers a piston beside that place by quasi connectivity is one lane higher.
+pub fn below(lane: Lane) -> Lane {
+    (lane.0 - 1, lane.1)
+}
+
+/// Something that waits for itself, if each of these waits for the other one of its pair.
+pub fn circle<T: Copy + PartialEq>(waits: &[[T; 2]]) -> Option<T> {
+    let mut left: Vec<&[T; 2]> = waits.iter().collect();
+    loop {
+        let count = left.len();
+        // What waits for something that waits for nothing is done too.
+        let waiting: Vec<T> = left.iter().map(|w| w[0]).collect();
+        left.retain(|w| waiting.contains(&w[1]));
+        if left.len() == count { return left.first().map(|w| w[0]); }
+    }
+}
+
+/// A piston that moves nothing and is no arrow of the graph: it does what a piston beside it does, at the same ticks, and updates that. So one that pushes
+/// its own power away comes in at once and not 3 gt later. It may face any way.
+#[derive(Clone, Debug)]
+pub struct Updater {
+    /// The number of the piston that it helps (or its nearest piston when it has its own `role`).
+    pub of: usize,
+    /// One of `DIRECTIONS`.
+    pub face: u8,
+    pub sticky: bool,
+    pub lane: Lane,
+    pub x: i32,
+    /// When it moves or fires at ticks that differ from every piston arrow.
+    pub role: Option<Role>,
+}
+
+#[derive(Clone)]
+pub struct Layout {
+    pub world: World,
+    pub cells: Vec<Cell>,
+    /// Lane and x of every piston of the world.
+    pub pistons: Vec<(Lane, i32)>,
+    pub updaters: Vec<Updater>,
+    /// What `loads` gives, if that had to be counted while it flew: for real flyers with pistons that go along by chance.
+    pub counted: Option<Vec<usize>>,
+}
+
+impl Layout {
+    /// Everything the blocks do to their surroundings.
+    pub fn atoms(&self) -> Vec<(Atom, Lane, i32)> {
+        // What passes on the power of an observer. Honey does not.
+        let wires: BTreeSet<_> = self.cells.iter().filter(|c| match c.kind {
+            Kind::Glue => self.world.slime[c.segment],
+            kind => matches!(kind, Kind::Stone | Kind::Lamp | Kind::Terracotta),
+        }).map(|c| (c.segment, c.lane, c.x)).collect();
+        let mut out = Vec::new();
+        for cell in &self.cells {
+            let (s, lane, x) = (cell.segment, cell.lane, cell.x);
+            match cell.kind {
+                Kind::Glue => out.push((Atom::Glue(s), lane, x)),
+                Kind::Stone | Kind::Lamp => out.extend([(Atom::Solid(s), lane, x), (Atom::Wire(s), lane, x)]),
+                Kind::Glass | Kind::Idle(..) => out.push((Atom::Solid(s), lane, x)),
+                Kind::Terracotta => out.extend([(Atom::Slick(s), lane, x), (Atom::Wire(s), lane, x)]),
+                Kind::Redstone => out.extend([(Atom::Solid(s), lane, x), (Atom::Power(s, On::Still), lane, x), (Atom::Quasi(s, On::Still), below(lane), x)]),
+                Kind::Observer(direction) => {
+                    let ((eye, e), (lane, x), on) = (step(lane, x, direction ^ 1), step(lane, x, direction), On::Pulse);
+                    out.extend([(Atom::Solid(s), cell.lane, cell.x), (Atom::Eye(s), eye, e), (Atom::Under(s), below(lane), x)]);
+                    let through = |(r, link): (usize, &Link)| {
+                        let there = (link.from, link.on) == (s, on) && wires.contains(&(link.to, lane, x - link.ahead));
+                        there.then_some((Atom::Through(r), lane, x - link.ahead))
+                    };
+                    let before = out.len();
+                    if wires.contains(&(s, lane, x)) {
+                        out.extend([(Atom::Power(s, on), lane, x), (Atom::Quasi(s, on), below(lane), x)]);
+                    } else {
+                        out.extend(self.world.relays.iter().enumerate().filter_map(through));
+                    }
+                    // Its own honey is always there, and does nothing.
+                    let own = || self.cells.iter().any(|c| (c.segment, c.lane, c.x) == (s, lane, x));
+                    if out.len() == before && !own() { out.push((Atom::Point(s, on), lane, x)); }
+                }
+            }
+        }
+        out.extend(self.pistons.iter().enumerate().map(|(q, &(lane, x))| (Atom::Piston(q), lane, x)));
+        out.sort();
+        out.dedup();
+        out
+    }
+
+    /// Everything that is wrong, in words. Empty: the flyer flies, whatever the order of updates.
+    pub fn problems(&self) -> Vec<String> {
+        let (atoms, mut out) = (self.atoms(), Vec::new());
+        let mut places: Vec<_> = self.cells.iter().map(|c| (c.lane, c.x)).collect();
+        places.sort_unstable();
+        out.extend(places.windows(2).filter(|w| w[0] == w[1]).map(|w| format!("two blocks at {:?}", w[0])));
+        let (reach, words) = (self.world.reach(), self.world.words());
+        let mut known: BTreeMap<(Atom, Atom, bool), Vec<u64>> = BTreeMap::new();
+        let mut lanes: BTreeMap<Lane, Vec<(Atom, i32)>> = BTreeMap::new();
+        for &(a, at, x) in &atoms { lanes.entry(at).or_default().push((a, x)); }
+        for &(a, at, x) in &atoms {
+            for side in [(0, 0), (1, 0), (0, 1)] {
+                let (to, apart) = ((at.0 + side.0, at.1 + side.1), side != (0, 0));
+                for &(b, y) in lanes.get(&to).into_iter().flatten() {
+                    let d = y - x;
+                    if d.abs() > reach || (!apart && (b, y) <= (a, x)) {
+                        continue;
+                    }
+                    let bad = known.entry((a, b, apart)).or_insert_with(|| {
+                        let mut bad = vec![0; words];
+                        self.world.clash(a, b, apart, &mut bad);
+                        bad
+                    });
+                    let bit = (d + middle(words)) as usize;
+                    if bad[bit / 64] >> (bit % 64) & 1 == 1 {
+                        out.push(format!("{a:?} at {at:?} x {x} and {b:?} at {to:?} x {y}"));
+                    }
+                }
+            }
+        }
+        for (q, piston) in self.world.pistons.iter().enumerate() {
+            let (lane, x) = self.pistons[q];
+            let near: Vec<_> = atoms.iter().filter(|(_, at, _)| (at.0 - lane.0).abs() + (at.1 - lane.1).abs() <= 1).collect();
+            for role in &piston.roles {
+                let contact = x + self.world.contact(piston, role);
+                // Only glue takes the rest of its segment along. Another block does if glue is right in front of it.
+                let mine = |x: i32| self.cells.iter().find(|c| c.segment == piston.victim && (c.lane, c.x) == (lane, x)).map(|c| c.kind);
+                // Ends: the segment has only so many cells, and mine() is None past them.
+                #[allow(clippy::maybe_infinite_iter)]
+                let ahead = (contact..).map(mine).find(|k| *k == Some(Kind::Glue) || k.is_none());
+                if mine(contact).is_none() || ahead == Some(None) || (piston.sticky && mine(contact) != Some(Kind::Glue)) {
+                    out.push(format!("piston {q} at {lane:?} x {x} fires at {} and misses segment {}", role.fire(), piston.victim));
+                }
+                let mut carried = near.iter().fold(Bits::default(), |set, &&(a, at, ax)| set.or(&self.world.carried(a, role, at != lane, ax - x)));
+                for (p, &(_, y)) in self.pistons.iter().enumerate().filter(|&(p, at)| p != q && at.0 == lane) {
+                    carried = self.world.pistons[p].roles.iter().fold(carried, |set, behind| set.or(&role.shoved(behind, y - x)));
+                }
+                if carried != role.track.moves {
+                    out.push(format!("piston {q} at {lane:?} x {x}, fires at {}: nobody carries it at ticks {:?}", role.fire(), role.track.moves.clone().minus(&carried)));
+                }
+                if let Some(t) = (0..self.world.c).find(|&t| role.track.goes(t) && !role.loose(t)) {
+                    out.push(format!("piston {q} at {lane:?} x {x}, fires at {}: it cannot go along at tick {t}", role.fire()));
+                }
+                for &shot in &role.shots {
+                    if !near.iter().any(|&&(a, at, ax)| self.world.fires_for(shot, a, piston, role, at != lane, ax - x)) {
+                        out.push(format!("piston {q} at {lane:?} x {x} has no power at {}", shot.fire));
+                    }
+                }
+            }
+        }
+        for u in &self.updaters {
+            let role = self.updater_role(u);
+            let (taken, c) = (self.taken(u), self.world.c);
+            if let Some(t) = role.track.moves.iter().find(|&t| taken[t].is_empty()) {
+                out.push(format!("nobody carries the updater at {:?} x {} at tick {t}", u.lane, u.x));
+            }
+            // Its own place, and that of its head when it fires.
+            let hit = (0..c).find(|&t| {
+                let at = (u.lane, u.x + role.track.made(t));
+                let head = role.shots.iter().any(|shot| shot.fire == t).then(|| step(at.0, at.1, u.face));
+                self.cells.iter().map(|cell| (cell.lane, cell.x + self.world.segments[cell.segment].made(t)))
+                    .chain(self.world.pistons.iter().zip(&self.pistons).map(|(q, &(lane, x))| (lane, x + q.roles[0].at(t))))
+                    .any(|there| there == at || Some(there) == head)
+            });
+            if let Some(t) = hit {
+                out.push(format!("something is in the way of the updater at {:?} x {} at tick {t}", u.lane, u.x));
+            }
+        }
+        // Who has to go before whom within a tick: a piston only retracts when what powers it has gone.
+        let mut waits: Vec<[(usize, i32); 2]> = vec![];
+        for (piston, &(lane, x)) in self.world.pistons.iter().zip(&self.pistons).filter(|(piston, _)| piston.sticky) {
+            for (role, shot) in piston.roles.iter().flat_map(|role| role.shots.iter().map(move |shot| (role, shot.hits(true).rem_euclid(self.world.c)))) {
+                for &(a, at, ax) in &atoms {
+                    let (Atom::Power(z, _) | Atom::Point(z, _) | Atom::Under(z) | Atom::Quasi(z, _), true) = (a, (at.0 - lane.0).abs() + (at.1 - lane.1).abs() <= 1) else { continue };
+                    let gap = ax + self.world.segments[z].made(shot) - x - role.at(shot);
+                    if self.world.segments[z].goes(shot) && self.world.wakes(a, piston.face, at != lane, gap, shot) {
+                        waits.push([(piston.victim, shot), (z, shot)]);
+                    }
+                }
+            }
+        }
+        // What is taken along goes when that goes which takes it.
+        waits.extend(self.world.together.iter().filter(|j| j.blocks.is_none()).map(|j| [(j.with, j.tick as i32), (j.of, j.tick as i32)]));
+        if let Some((s, t)) = circle(&waits) {
+            out.push(format!("segment {s} waits for itself at tick {t}"));
+        }
+        for s in 0..self.world.segments.len() {
+            let (made, moves) = (self.world.shots(s), self.world.segments[s].moves.count());
+            let along = self.world.together.iter().filter(|j| j.with == s && j.blocks.is_none()).count();
+            if made > moves || made + along < moves {
+                out.push(format!("segment {s} is hit {made} times for {moves} moves"));
+            }
+            if self.pieces(s) != 1 {
+                out.push(format!("segment {s} is in {} pieces", self.pieces(s)));
+            }
+        }
+        out
+    }
+
+    /// Where a piston may look at its load too early, in words. One that gets its power because something lands looks at once, and another piston that
+    /// should go along may land in the same tick after that: then it cannot be moved yet, and nobody updates the first one again. In the game it hangs on
+    /// which of them started first, so only the engine can tell.
+    pub fn early(&self) -> Vec<String> {
+        let (atoms, world, mut out) = (self.atoms(), &self.world, vec![]);
+        for (q, (piston, &(lane, x))) in world.pistons.iter().zip(&self.pistons).enumerate().filter(|(_, (piston, _))| !piston.sticky) {
+            for (role, &shot) in piston.roles.iter().flat_map(|role| role.shots.iter().map(move |shot| (role, shot))) {
+                let calm = atoms.iter().any(|&(a, at, ax)| (at.0 - lane.0).abs() + (at.1 - lane.1).abs() <= 1 && world.sudden(a, shot.fire) && world.fires_for(shot, a, piston, role, at != lane, ax - x));
+                if calm { continue; }
+                for (p, other) in world.pistons.iter().enumerate() {
+                    if other.roles.iter().any(|r| r.lands(shot.fire) && r.track.goes(shot.fire) && r.carry[shot.fire as usize].has(piston.victim)) {
+                        out.push(format!("piston {q} may look before piston {p} is there, at tick {}", shot.fire));
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    /// The same flyer for other words: segment s becomes segment `new[s]`, and its blocks and pistons go along. The others go, and
+    /// segments that nothing became have no blocks yet.
+    #[must_use]
+    pub fn onto(&self, words: &[Track], new: &[Option<usize>]) -> Layout {
+        let mut world = World::new(self.world.c, words.to_vec());
+        (0..new.len()).for_each(|s| if let Some(to) = new[s] { world.slime[to] = self.world.slime[s] });
+        let cells = self.cells.iter().filter_map(|c| Some(Cell { segment: new[c.segment]?, ..*c })).collect();
+        let roles = |p: &Piston| p.roles.iter().map(|r| Role { carry: r.carry.iter().map(|c| c.renamed(|s| new[s])).collect(), ..r.clone() }).collect();
+        // The number that a piston gets, as those of segments that go are left out.
+        let kept = |q: usize| new[self.world.pistons[q].victim].map(|_| self.world.pistons[..q].iter().filter(|p| new[p.victim].is_some()).count());
+        let updaters = self.updaters.iter().filter_map(|u| {
+            let role = u.role.as_ref().map(|r| Role { carry: r.carry.iter().map(|c| c.renamed(|s| new[s])).collect(), ..r.clone() });
+            Some(Updater { of: kept(u.of)?, role, ..*u })
+        }).collect();
+        let (pistons, places) = self.world.pistons.iter().zip(&self.pistons)
+            .filter_map(|(p, &at)| Some((Piston { victim: new[p.victim]?, roles: roles(p), ..*p }, at))).unzip();
+        world.pistons = pistons;
+        world.together = self.world.together.iter().filter_map(|j| Some(Joint { of: new[j.of]?, with: new[j.with]?, ..*j })).collect();
+        world.relays = self.world.relays.iter().filter_map(|l| Some(Link { from: new[l.from]?, to: new[l.to]?, ..*l })).collect();
+        // What was counted holds as long as all of it is still there and moves the same.
+        let old = |to: usize| new.iter().position(|&s| s == Some(to)).filter(|&s| words[to] == self.world.segments[s]);
+        let counted = self.counted.as_ref().filter(|_| words.len() == new.len()).and_then(|loads| (0..words.len()).map(|to| Some(loads[old(to)?])).collect());
+        Layout { world, cells, pistons: places, updaters, counted }
+    }
+
+    /// The same flyer on a clock that starts t ticks later.
+    #[must_use]
+    pub fn later(&self, t: i32) -> Layout {
+        let (mut out, c) = (self.clone(), self.world.c);
+        let track = |old: &Track| Track::with_back(c, Track::later(c, &old.moves, t), Track::later(c, &old.back, t));
+        out.world.segments = self.world.segments.iter().map(track).collect();
+        out.cells.iter_mut().for_each(|cell| cell.x += self.world.segments[cell.segment].made(t));
+        for u in &mut out.updaters {
+            if let Some(r) = &mut u.role {
+                u.x += r.track.made(t);
+                r.track = track(&r.track);
+                r.shots = Shot::all_later(c, &r.shots, t);
+                r.wait = Track::later(c, &r.wait, t);
+                r.shoves = Track::later(c, &r.shoves, t);
+                if !r.carry.is_empty() { r.carry.rotate_left(t as usize); }
+            } else {
+                u.x += self.world.pistons[u.of].roles[0].track.made(t);
+            }
+        }
+        for (piston, at) in out.world.pistons.iter_mut().zip(&mut out.pistons) {
+            piston.roles.iter_mut().for_each(|r| r.x += r.track.made(t));
+            let first = piston.roles[0].x;
+            at.1 += first;
+            for r in &mut piston.roles {
+                (r.x, r.track, r.shots, r.wait) = (r.x - first, track(&r.track), Shot::all_later(c, &r.shots, t), Track::later(c, &r.wait, t));
+                r.shoves = Track::later(c, &r.shoves, t);
+                r.carry.rotate_left(t as usize);
+            }
+        }
+        out.world.together.iter_mut().for_each(|j| j.tick = (j.tick as i32 - t).rem_euclid(c) as usize);
+        out.world.relays.iter_mut().for_each(|r| r.ahead += self.world.segments[r.from].made(t) - self.world.segments[r.to].made(t));
+        out
+    }
+
+    /// Pieces of glue of a segment, plus its other blocks that none of it takes along.
+    fn pieces(&self, s: usize) -> usize {
+        let mut glue: BTreeSet<_> = self.cells.iter().filter(|c| c.segment == s && c.kind == Kind::Glue).map(|c| (c.lane, c.x)).collect();
+        let near = |at: (Lane, i32)| (0..6).map(move |d| step(at.0, at.1, d));
+        // Glue holds what touches it, and every block pushes the one in front of it.
+        let mut held = glue.clone();
+        let mut loose: Vec<&Cell> = self.cells.iter().filter(|c| c.segment == s && c.kind != Kind::Glue).collect();
+        loose.sort_by_key(|c| c.x);
+        loose.retain(|c| {
+            let holds = held.contains(&(c.lane, c.x - 1)) || c.kind != Kind::Terracotta && near((c.lane, c.x)).any(|at| glue.contains(&at));
+            if holds {
+                held.insert((c.lane, c.x));
+            }
+            !holds
+        });
+        let mut pieces = 0;
+        while let Some(first) = glue.pop_first() {
+            pieces += 1;
+            let mut front = vec![first];
+            while let Some(at) = front.pop() {
+                front.extend(near(at).filter(|to| glue.remove(to)));
+            }
+        }
+        pieces + loose.len()
+    }
+
+    /// The push limit that it needs.
+    pub fn limit(&self) -> usize {
+        self.loads().into_iter().max().unwrap_or(0)
+    }
+
+    /// The most blocks that each segment moves at once: itself and the pistons it carries.
+    pub fn loads(&self) -> Vec<usize> {
+        if let Some(loads) = &self.counted {
+            return loads.clone();
+        }
+        let mut own = vec![0; self.world.segments.len()];
+        for cell in &self.cells {
+            own[cell.segment] += 1;
+        }
+        let (c, mut riders) = (self.world.c as usize, self.riders());
+        for (t, by) in self.updaters.iter().flat_map(|u| self.taken(u).into_iter().enumerate()) {
+            let with = |s: usize| self.world.together.iter().filter(move |o| (o.with, o.tick, o.blocks) == (s, t, None)).map(|o| o.of);
+            let all: BTreeSet<usize> = by.iter().flat_map(|s| with(s).chain([s])).collect();
+            all.into_iter().for_each(|s| riders[s * c + t] += 1);
+        }
+        (0..own.len()).map(|s| (0..c).map(|t| {
+            let more = self.world.together.iter().filter(|j| (j.of, j.tick) == (s, t)).map(|j| j.blocks.unwrap_or(own[j.with]));
+            own[s] + more.sum::<usize>() + riders[s * c + t] as usize
+        }).max().unwrap_or(own[s])).collect()
+    }
+
+    /// The role of an updater: its own if it differs from every piston arrow, otherwise that of the piston it helps.
+    pub fn updater_role<'a>(&'a self, u: &'a Updater) -> &'a Role {
+        u.role.as_ref().unwrap_or(&self.world.pistons[u.of].roles[0])
+    }
+
+    /// Per tick: the segments that take this updater along.
+    pub fn taken(&self, u: &Updater) -> Vec<Bits> {
+        let track = &self.updater_role(u).track;
+        (0..self.world.c).map(|t| if !track.goes(t) { Bits::default() } else {
+            let at = (u.lane, u.x + track.made(t));
+            self.cells.iter().filter(|cell| {
+                let (moves, there) = (&self.world.segments[cell.segment], (cell.lane, cell.x + self.world.segments[cell.segment].made(t)));
+                moves.goes(t) && ((0..6).any(|d| step(there.0, there.1, d) == at) && cell.kind == Kind::Glue || step(there.0, there.1, 0) == at)
+            }).map(|cell| cell.segment).collect()
+        }).collect()
+    }
+
+    /// Per segment and tick: the most pistons that it carries then, with those of segments that the same stroke moves.
+    pub fn riders(&self) -> Vec<u16> {
+        let (n, c) = (self.world.segments.len(), self.world.c as usize);
+        let mut riders = Riders::new(n, c);
+        let mut columns: BTreeMap<usize, Vec<&Piston>> = BTreeMap::new();
+        self.world.pistons.iter().for_each(|q| columns.entry(q.column).or_default().push(q));
+        for column in columns.values() {
+            riders.column(column.iter().map(|q| q.firings().count()).max().unwrap_or(0), column.len(), 0);
+            for (k, q) in column.iter().enumerate() {
+                for (j, role) in q.firings().enumerate().flat_map(|(j, roles)| roles.iter().map(move |role| (j, role))) {
+                    for t in role.track.moves.iter() {
+                        for s in role.carry[t].iter() {
+                            let with = self.world.together.iter().filter(|o| (o.with, o.tick, o.blocks) == (s, t, None)).map(|o| o.of);
+                            with.chain([s]).for_each(|s| riders.add(k, j, s, t / 64, 1 << (t % 64)));
+                        }
+                    }
+                }
+            }
+            riders.done();
+        }
+        riders.most()
+    }
+}
+
+impl Layout {
+    /// Finds the blocks that pass on the power of another segment.
+    pub fn relays(&mut self) {
+        let (atoms, segments) = (self.atoms(), &self.world.segments);
+        let mut relays = vec![];
+        for &(from, lane, x) in &atoms {
+            let Atom::Point(z, on) = from else { continue };
+            for &(to, _, y) in atoms.iter().filter(|a| a.1 == lane) {
+                let (Atom::Glue(s) | Atom::Wire(s)) = to else { continue };
+                let relay = Link { from: z, on, to: s, ahead: x - y };
+                if z != s && (0..self.world.c).any(|t| self.world.powers(z, on, t) && x + segments[z].made(t) == y + segments[s].made(t)) && !relays.contains(&relay) {
+                    relays.push(relay);
+                }
+            }
+        }
+        self.world.relays = relays;
+    }
+
+    /// Finds when pistons shove their victim: another segment takes them along, and one stroke moves both.
+    pub fn shoves(&mut self) {
+        for q in 0..self.world.pistons.len() {
+            for r in 0..self.world.pistons[q].roles.len() {
+                let (world, piston) = (&self.world, &self.world.pistons[q]);
+                let role = &piston.roles[r];
+                let taken = |t: usize| world.together.iter().any(|j| (j.with, j.tick, j.blocks) == (piston.victim, t, None));
+                let shoves = role.track.moves.iter().filter(|&t| !piston.sticky && role.shots.iter().all(|shot| t as i32 != shot.fire) && taken(t) && world.touches(piston, role, t as i32)
+                    && role.carry[t].iter().any(|s| s != piston.victim)).collect();
+                self.world.pistons[q].roles[r].shoves = shoves;
+            }
+        }
+    }
+
+    /// Work out again who carries which piston, after blocks were placed or moved.
+    pub fn settle(&mut self) {
+        self.carriers();
+        self.columns();
+    }
+
+    /// Who carries each piston when: every segment that touches it and moves when it does.
+    pub fn carriers(&mut self) {
+        let (atoms, c) = (self.atoms(), self.world.c);
+        for q in 0..self.pistons.len() {
+            let (lane, x) = self.pistons[q];
+            for r in 0..self.world.pistons[q].roles.len() {
+                let role = &self.world.pistons[q].roles[r];
+                let mut carry = vec![Carry::default(); c as usize];
+                for &(a, at, ax) in &atoms {
+                    let (Atom::Glue(s) | Atom::Solid(s) | Atom::Slick(s)) = a else { continue };
+                    if (at.0 - lane.0).abs() + (at.1 - lane.1).abs() <= 1 {
+                        let ticks = self.world.carried(a, role, at != lane, ax - x);
+                        ticks.iter().for_each(|t| carry[t].add(s));
+                    }
+                }
+                self.world.pistons[q].roles[r].carry = carry;
+            }
+        }
+        // A piston that only another one behind it pushes along goes with what carries that.
+        for _ in 0..self.pistons.len() {
+            let mut more = vec![];
+            for (q, &(lane, x)) in self.pistons.iter().enumerate() {
+                for (p, &(_, y)) in self.pistons.iter().enumerate().filter(|&(p, at)| p != q && at.0 == lane) {
+                    for (r, role) in self.world.pistons[q].roles.iter().enumerate() {
+                        for behind in &self.world.pistons[p].roles {
+                            let ticks = role.shoved(behind, y - x);
+                            more.extend(ticks.iter().flat_map(|t| behind.carry[t].iter().map(move |s| (q, r, t, s))));
+                        }
+                    }
+                }
+            }
+            more.retain(|&(q, r, t, s)| !self.world.pistons[q].roles[r].carry[t].has(s));
+            if more.is_empty() {
+                break;
+            }
+            for (q, r, t, s) in more { self.world.pistons[q].roles[r].carry[t].add(s); }
+        }
+    }
+
+    /// Pistons that push the same segment and have the same choice of firing ticks are a column. The others of
+    /// a column may have power when one of them fires, as long as they ride away with their victim.
+    fn columns(&mut self) {
+        let keys: Vec<_> = self.world.pistons.iter().enumerate().map(|(q, p)| {
+            let mut fires: Vec<_> = p.roles.iter().flat_map(|r| &r.shots).map(|shot| shot.fire).collect();
+            fires.sort_unstable();
+            (p.victim, p.sticky, if p.roles.len() > 1 { fires } else { vec![-1 - q as i32] })
+        }).collect();
+        for q in 0..keys.len() {
+            let column = keys.iter().position(|k| *k == keys[q]).unwrap();
+            self.world.pistons[q].column = column;
+            self.world.pistons[q].roles.sort_by_key(Role::fire);
+            let piston = &self.world.pistons[q];
+            let waits: Vec<Bits> = piston.roles.iter().map(|role| {
+                let waiting = |t: i32| t >= 0 && role.shots.iter().all(|shot| t != shot.fire) && !piston.sticky && self.world.touches(piston, role, t)
+                    && role.track.goes(t) && role.carry[t as usize].alone() == Some(piston.victim);
+                keys[q].2.iter().filter(|&&t| waiting(t)).map(|&t| t as usize).collect()
+            }).collect();
+            for (role, wait) in self.world.pistons[q].roles.iter_mut().zip(waits) {
+                role.wait = wait;
+            }
+        }
+    }
+}

@@ -1,0 +1,414 @@
+//! What the pistons of a share need around them. There may be more than a hundred sets of glue that can carry a piston, but they are made of the
+//! same few dozen blocks. So every block gets its price once per place, and then a set only costs some additions.
+use super::{Near, Atom, ANY, GLUE, Plan, BLOCK, HashMap, Arc, At, Mixer, Costs, Builder, State, Weights, Job, Area, Window, moved, SIDE, number, MIDDLE, loads, OBSERVER, FAR, places, beyond};
+
+/// A block near a piston, and what it has to be. `blocks`: if it is power, where the blocks can be that give it: from the lane and the x of the piston.
+#[derive(Clone, PartialEq)]
+pub(super) struct Want {
+    pub near: Near,
+    pub what: usize,
+    pub blocks: Vec<At>,
+    /// Is it power? Then the block may be one that is there already, whatever it is.
+    pub feed: Option<Atom>,
+    /// Power through this glue comes from another segment: which one, and how much further the place is that it faces.
+    pub from: Option<(usize, i32)>,
+}
+
+/// The numbers in here are those of `Around::wants`; the one after the last of them stands for nothing.
+#[derive(Clone, PartialEq, Eq, Hash)]
+pub(super) struct Needs {
+    /// Redstone blocks before that glue: so many, from so far on.
+    pub plate: i32,
+    pub front: i32,
+    /// The glue that it pushes or pulls.
+    pub contact: usize,
+    /// A forward pusher with a 0-tick hold may push an `early` observer of its victim directly without glue behind it.
+    pub zero_pusher: bool,
+    /// So many numbers per set of glue.
+    pub long: usize,
+    pub sets: Vec<u16>,
+    /// The same for sets with one redstone block that also powers the piston, and which sets those come from.
+    pub alone: Vec<u16>,
+    pub from: Vec<usize>,
+    pub feeds: Vec<u16>,
+    /// All of them, each once.
+    pub all: Vec<u16>,
+    /// How far along x the blocks that it needs can be.
+    pub far: i32,
+}
+
+/// What the spots of a share need. Many need the same, as they only differ in what the other pistons of their column do.
+pub(super) struct Around {
+    pub wants: Vec<Want>,
+    pub needs: Vec<Needs>,
+    /// Which of these each spot has.
+    pub of: Vec<usize>,
+    /// Spots with the same number here need the same and are carried at the same ticks by the same blocks, so they cost the same as riders. How
+    /// many numbers there are.
+    pub alike: Vec<usize>,
+    pub kinds: usize,
+}
+
+/// What a block has to be to carry a piston.
+fn what(n: &Near) -> usize {
+    if n.behind() { ANY } else { GLUE }
+}
+
+impl Around {
+    /// What any of these needs, each once.
+    pub fn used(&self, needs: impl Iterator<Item = usize>) -> Vec<usize> {
+        let mut used = vec![false; self.wants.len()];
+        needs.flat_map(|n| &self.needs[n].all).for_each(|&i| used[i as usize] = true);
+        (0..used.len()).filter(|&i| used[i]).collect()
+    }
+
+    pub fn new(plan: &Plan, spots: &[usize], rich: bool, rides: &[Vec<Arc<Vec<u64>>>]) -> Self {
+        let mut wants: Vec<Want> = vec![];
+        let mut needs: Vec<Needs> = spots.iter().map(|&spot| {
+            let (spot, piston) = (&plan.spots[spot], &plan.world.pistons[spot]);
+            let mut all = vec![];
+            let mut want = |near: Near, what: usize, blocks: Vec<At>, feed: Option<Atom>| {
+                let link = if let Some(Atom::Through(r)) = feed { Some(plan.world.relays[r]) } else { None };
+                let want = Want { near, what, blocks, feed, from: link.map(|l| (l.from, l.ahead)) };
+                let i = wants.iter().position(|w| *w == want).unwrap_or_else(|| {
+                    wants.push(want);
+                    wants.len() - 1
+                }) as u16;
+                if !all.contains(&i) {
+                    all.push(i);
+                }
+                i
+            };
+            let contact = want(Near { segment: piston.victim, side: false, dx: spot.contact + spot.plate }, GLUE, vec![], None) as usize;
+            let long = spot.covers.iter().map(Vec::len).max().unwrap_or(0).max(1);
+            let (mut sets, mut alone, mut from) = (vec![], vec![], vec![]);
+            for (k, set) in spot.covers.iter().enumerate() {
+                let first = sets.len();
+                sets.extend(set.iter().map(|n| want(*n, what(n), vec![], None)));
+                sets.resize(first + long, u16::MAX);
+                if let Some(i) = set.iter().position(|n| spot.both(n)) {
+                    alone.extend_from_slice(&sets[first..]);
+                    alone[from.len() * long + i] = want(set[i], BLOCK, vec![], None);
+                    from.push(k);
+                }
+            }
+            let feeds = spot.powers(rich).map(|f| {
+                let blocks = if f.glue { vec![] } else { f.blocks(piston.face).into_iter().map(|(_, to, dx)| (number(to), dx)).collect() };
+                want(f.near, f.kind(), blocks, Some(f.atom()))
+            }).collect();
+            let zero_pusher = !piston.sticky && piston.roles[0].shots.iter().any(|s| s.zero());
+            Needs { plate: spot.plate, front: spot.contact, contact, zero_pusher, long, sets, alone, from, feeds, all, far: spot.far() }
+        }).collect();
+        let none = wants.len() as u16;
+        needs.iter_mut().flat_map(|n| n.sets.iter_mut().chain(&mut n.alone)).filter(|i| **i == u16::MAX).for_each(|i| *i = none);
+        let mut known = HashMap::new();
+        let mut around = Around { wants, needs: vec![], of: vec![], alike: vec![], kinds: 0 };
+        for one in needs {
+            let i = *known.entry(one).or_insert_with_key(|one| {
+                around.needs.push(one.clone());
+                around.needs.len() - 1
+            });
+            around.of.push(i);
+        }
+        let mut known = HashMap::new();
+        for (&spot, &needs) in spots.iter().zip(&around.of) {
+            // The same ticks are nearly always the same list.
+            let next = known.len();
+            around.alike.push(*known.entry((needs, rides[spot].iter().map(Arc::as_ptr).collect::<Vec<_>>())).or_insert(next));
+        }
+        around.kinds = known.len();
+        around
+    }
+}
+
+/// The least that any of these sets costs: `extra` and the prices of its blocks.
+#[inline(always)]
+fn least(sets: &[u16], long: usize, extra: impl Iterator<Item = f64>, prices: &[f64]) -> f64 {
+    sets.chunks_exact(long).zip(extra).map(|(set, extra)| extra + set.iter().map(|&i| prices[i as usize]).sum::<f64>()).fold(f64::INFINITY, f64::min)
+}
+
+/// A small random number for a piston in some place: it makes that look a bit more expensive.
+fn noise(seed: u64, spot: usize, at: At) -> f64 {
+    let place = (at.0 as u64) << 16 ^ at.1 as u64;
+    Mixer(seed ^ place.wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ (spot as u64).wrapping_mul(0xd6e8_feb8_6659_fd93)).below(64) as f64 / 256.0
+}
+
+/// What the places for a piston are chosen by.
+pub(super) struct Market<'a> {
+    pub around: &'a Around,
+    /// Those of its wants that the options have.
+    pub wants: &'a [usize],
+    /// The spots that the piston can have with the numbers of their needs and of those that are alike, and what each of those costs as a rider with
+    /// each set of glue.
+    pub options: &'a [(usize, usize, usize)],
+    pub riding: &'a [Vec<f64>],
+    pub costs: &'a [Costs],
+    pub loads: &'a [usize],
+    /// It may cost this much, and so many places are enough.
+    pub room: f64,
+    pub tries: usize,
+}
+
+/// Options that cost the same in every place, but for the noise.
+struct Alike<'a> {
+    ride: &'a [f64],
+    /// What they cost at least as riders.
+    lightest: f64,
+    options: Vec<usize>,
+}
+
+/// Where a piston could go, and what it costs there at least. `masks`: where those of its lane begin.
+struct Place {
+    least: f64,
+    lane: usize,
+    x: i32,
+    at: At,
+    masks: usize,
+}
+
+impl Builder<'_> {
+    /// The places that cost least: the price, the number of the option and the place. Also whether there are none only because all cost too much,
+    /// if `settled` does not say so already.
+    pub(super) fn cheapest(&mut self, state: &State, job: Job, atoms: &[(Atom, At)], area: &Area, w: &Window, market: &Market) -> (Vec<(f64, usize, At)>, bool) {
+        let &Market { around, wants, options, riding, costs, loads, room, tries } = market;
+        let (plan, seed) = (self.plan, self.mixer.next());
+        let (words, sides, count) = (w.words, w.sides(), around.wants.len() + 1);
+        // What more blocks cost, at hand for the first ones.
+        let table: Vec<[f64; 16]> = (0..self.n).map(|s| std::array::from_fn(|c| self.price.extra(loads, s, c as u16))).collect();
+        let extra = |s: usize, c: u16| table[s].get(c as usize).copied().unwrap_or_else(|| self.price.extra(loads, s, c));
+        // Where the power is that they want.
+        let mut sources: Vec<(Atom, Vec<u64>)> = vec![];
+        let power: Vec<usize> = around.wants.iter().map(|want| want.feed.map_or(0, |feed| sources.iter().position(|s| s.0 == feed).unwrap_or_else(|| {
+            let mut board = w.board();
+            atoms.iter().filter(|a| a.0 == feed).for_each(|a| w.set(&mut board, a.1));
+            sources.push((feed, board));
+            sources.len() - 1
+        }))).collect();
+        // Where a want can be had, or has been met if it is power, for a piston at any x of a lane.
+        let mask = |i: usize, lane: usize, k: usize| {
+            let want = &around.wants[i];
+            let board = match want.feed {
+                Some(_) => &sources[power[i]].1,
+                None if want.what == GLUE => &costs[want.near.segment].glue,
+                None if want.what == ANY => &costs[want.near.segment].any,
+                None => return u64::MAX,
+            };
+            moved(|k| if want.near.side { sides.iter().fold(0, |set, &d| set | board[(lane + k).wrapping_add(d)]) } else { board[lane + k] }, k, words, -want.near.dx)
+        };
+        let price = |i: usize, lane: usize, x: i32, at: At| {
+            let want = &around.wants[i];
+            if let Some((from, ahead)) = want.from {
+                return places(at, &want.near).map(|glue| {
+                    let block = (0..6).map(|d| costs[from].at(OBSERVER, beyond((glue.0, glue.1 + ahead), d))).min().unwrap();
+                    extra(want.near.segment, costs[want.near.segment].at(GLUE, glue)) + extra(from, block)
+                }).fold(f64::INFINITY, f64::min);
+            }
+            let costs = &costs[want.near.segment];
+            let c = if want.blocks.is_empty() { costs.least(want.what, lane, x + want.near.dx, want.near.side) } else {
+                want.blocks.iter().map(|&(to, dx)| costs.at(want.what, (at.0.wrapping_add(to), at.1 + dx))).min().unwrap()
+            };
+            extra(want.near.segment, c)
+        };
+        // The options that cost the same everywhere, by what they need.
+        let mut groups: Vec<(usize, Vec<Alike>)> = vec![];
+        let (mut known, mut seen) = (HashMap::new(), vec![None::<(usize, usize)>; around.kinds]);
+        for (o, &(_, needs, kind)) in options.iter().enumerate() {
+            if let Some((place, group)) = seen[kind] {
+                groups[place].1[group].options.push(o);
+                continue;
+            }
+            let ride = &riding[kind];
+            let place = *known.entry((needs, None)).or_insert_with(|| {
+                groups.push((needs, vec![]));
+                groups.len() - 1
+            });
+            let alike = &mut groups[place].1;
+            let group = *known.entry((needs, Some(ride.iter().map(|r| r.to_bits()).collect::<Vec<_>>()))).or_insert_with(|| {
+                alike.push(Alike { ride, lightest: ride.iter().copied().fold(f64::INFINITY, f64::min), options: vec![] });
+                alike.len() - 1
+            });
+            alike[group].options.push(o);
+            seen[kind] = Some((place, group));
+        }
+        let lightest: Vec<f64> = groups.iter().map(|g| g.1.iter().map(|alike| alike.lightest).fold(f64::INFINITY, f64::min)).collect();
+        let victim = plan.groups[job.0].victim;
+        let mut early_contact = w.board();
+        for o in state.sources.iter().flatten() {
+            if o.early && o.segment == victim {
+                w.set(&mut early_contact, o.at);
+            }
+        }
+        let early_here = |lane: usize, x: i32| {
+            let k = (x / 64) as usize;
+            let bit = (x % 64) as usize;
+            early_contact.get(lane + k).is_some_and(|word| word >> bit & 1 == 1)
+        };
+        let mut contacts: Vec<usize> = groups.iter().map(|g| around.needs[g.0].contact).collect();
+        contacts.sort_unstable();
+        contacts.dedup();
+        // Places are only checked when they would be among the best.
+        let (mut best, mut heavy): (Vec<(f64, usize, At)>, Vec<(&[usize], At)>) = (vec![], vec![]);
+        let mut near: (usize, Vec<(Atom, At)>) = (usize::MAX, vec![]);
+        let mut free = |spot: usize, at: At| {
+            if near.0 != at.0 {
+                let beside = |i: usize| i == at.0 || SIDE.iter().any(|&d| at.0.wrapping_add(d) == i);
+                near = (at.0, atoms.iter().copied().filter(|a| beside(a.1.0)).collect());
+            }
+            // What is in the way of one is often in the way of the next one.
+            let hit = near.1.iter().position(|&atom| !self.allowed(state, &[atom], Atom::Piston(spot), at));
+            if let Some(k) = hit { near.1.swap(0, k); }
+            hit.is_none()
+        };
+        // What it pushes or pulls costs, blocks in between included.
+        let front = |needs: &Needs, lane: usize, x: i32| {
+            let dx = around.wants[needs.contact].near.dx;
+            let first = if needs.zero_pusher && early_here(lane, x + dx) {
+                0.0
+            } else {
+                extra(victim, costs[victim].least(GLUE, lane, x + dx, false))
+            };
+            (0..needs.plate).fold(first, |sum, j| {
+                let block = [BLOCK, OBSERVER].map(|kind| costs[victim].least(kind, lane, x + needs.front + j, false)).into_iter().min().unwrap_or(FAR);
+                // In a longer row the first ones hang on the last.
+                sum + if block == 0 { 0.0 } else if block == FAR && needs.plate == 1 { f64::INFINITY } else { extra(victim, 1) }
+            })
+        };
+        // First what every place costs at least, so that the cheap ones come first and most of the others need no prices.
+        let (mut masks, mut spare, mut places) = (vec![], vec![u64::MAX; count + groups.len()], vec![]);
+        area.lanes(w, |lane, i| for k in 0..words {
+            for &c in &contacts { spare[c] = mask(c, lane, k); }
+            let mut inside = area.bits(w, k);
+            if atoms.is_empty() {
+                inside &= w.find((number((MIDDLE, MIDDLE)), MIDDLE)).filter(|f| f.0 == lane + k).map_or(0, |f| 1 << f.1);
+            }
+            let any_early = groups.iter().any(|&(n, _)| {
+                let needs = &around.needs[n];
+                needs.zero_pusher && moved(|k| early_contact[lane + k], k, words, -around.wants[needs.contact].near.dx) & inside != 0
+            });
+            if !any_early && contacts.iter().all(|&c| spare[c] & inside == 0) {
+                continue;
+            }
+            for &i in wants { spare[i] = mask(i, lane, k); }
+            let mut any = 0;
+            for (g, &(needs, _)) in groups.iter().enumerate() {
+                let needs = &around.needs[needs];
+                let mut contact_mask = spare[needs.contact];
+                if needs.zero_pusher {
+                    contact_mask |= moved(|k| early_contact[lane + k], k, words, -around.wants[needs.contact].near.dx);
+                }
+                let mut all = contact_mask & inside;
+                if all != 0 {
+                    all &= needs.sets.chunks_exact(needs.long).fold(0, |any, set| any | set.iter().fold(u64::MAX, |all, &i| all & spare[i as usize]));
+                }
+                spare[count + g] = all;
+                any |= all;
+            }
+            loads::each(any, |bit| {
+                let x = (64 * k + bit) as i32;
+                let here = groups.iter().zip(&lightest).zip(&spare[count..]).filter(|g| g.1 >> bit & 1 == 1);
+                let least = here.map(|((group, lightest), _)| front(&around.needs[group.0], lane, x) + lightest).fold(f64::INFINITY, f64::min);
+                if least < f64::INFINITY {
+                    places.push(Place { least, lane, x, at: (i, w.x(x)), masks: masks.len() });
+                }
+            });
+            if any != 0 { masks.extend_from_slice(&spare); }
+        });
+        places.sort_unstable_by(|a, b| a.least.total_cmp(&b.least));
+        let mut prices = vec![0.0; count];
+        for &Place { least: lower, lane, x, at, masks: from } in &places {
+            if best.get(tries - 1).is_some_and(|last| lower > last.0) || lower > room && (self.settled || !best.is_empty()) {
+                break;
+            }
+            let has = |i: usize| masks[from + i] >> (x % 64) & 1 == 1;
+            for &i in if lower > room { &[] } else { wants } {
+                let shut = around.wants[i].feed.is_none() && !has(i);
+                prices[i] = if shut { f64::INFINITY } else { price(i, lane, x, at) };
+            }
+            for (g, (needs, alikes)) in groups.iter().enumerate().filter(|g| has(count + g.0)) {
+                let needs = &around.needs[*needs];
+                let front = front(needs, lane, x);
+                if front == f64::INFINITY {
+                    continue;
+                }
+                if front + lightest[g] > room {
+                    if best.is_empty() { heavy.extend(alikes.iter().map(|alike| (&alike.options[..], at))); }
+                    continue;
+                }
+                let met = needs.feeds.iter().any(|&f| has(f as usize));
+                let power = if met { 0.0 } else { needs.feeds.iter().map(|&f| prices[f as usize]).fold(f64::INFINITY, f64::min) };
+                for alike in alikes {
+                    let full = best.len() == tries;
+                    if full && front + alike.lightest > best[tries - 1].0 {
+                        continue;
+                    }
+                    let alone = least(&needs.alone, needs.long, needs.from.iter().map(|&k| alike.ride[k]), &prices);
+                    let sets = least(&needs.sets, needs.long, alike.ride.iter().copied(), &prices);
+                    let cost = front + alone.min(sets + power);
+                    if cost > room {
+                        if best.is_empty() {
+                            heavy.push((&alike.options, at));
+                        }
+                        continue;
+                    }
+                    if cost == f64::INFINITY || full && cost > best[tries - 1].0 {
+                        continue;
+                    }
+                    for &o in &alike.options {
+                        let new = (cost * (1.0 + noise(seed, options[o].0, at)), o, at);
+                        let less = |a: &(f64, usize, At), b: &(f64, usize, At)| a.0.total_cmp(&b.0).then((a.1, a.2).cmp(&(b.1, b.2))).is_lt();
+                        let last = best.last().filter(|_| best.len() == tries);
+                        if last.is_none_or(|last| less(&new, last)) && free(options[o].0, at) && self.repeats(state, job, options[o].0, at) {
+                            best.insert(best.partition_point(|b| less(b, &new)), new);
+                            best.truncate(tries);
+                        }
+                    }
+                }
+            }
+        }
+        let filled = best.is_empty() && !self.settled && heavy.into_iter().any(|(all, at)| all.iter().any(|&o| free(options[o].0, at)));
+        (best, filled)
+    }
+
+    /// What a piston costs as a rider, with each set of glue that can carry it.
+    pub(super) fn riding(&self, spot: usize, around: &Around, needs: &Needs, (own, ride, _): &Weights, loads: &[usize]) -> Vec<f64> {
+        let (c, clock) = (self.plan.world.c as usize, self.tables.clock);
+        let rides = &self.tables.rides[spot];
+        // Per block and role: the ticks at which it carries the piston.
+        let size = rides.len() * clock;
+        let mut ticks = vec![0u64; (around.wants.len() + 1) * size];
+        for &i in &needs.all {
+            for (to, role) in ticks[i as usize * size..].chunks_exact_mut(clock).zip(rides) {
+                self.taken(role, &around.wants[i as usize].near).into_iter().for_each(|ticks| to.copy_from_slice(ticks));
+            }
+        }
+        let none = around.wants.len();
+        let segment = |i: usize| if i == none { usize::MAX } else { around.wants[i].near.segment };
+        let mut count = vec![0u16; c];
+        // What it costs that a segment carries the piston at these ticks: the segment, the ticks and the price. There are only a few different ones.
+        let mut known: Vec<(usize, Vec<u64>, f64)> = vec![];
+        let mut key = vec![];
+        needs.sets.chunks_exact(needs.long).map(|set| {
+            let all = || [needs.contact].into_iter().chain(set.iter().map(|&i| i as usize)).filter(|&i| i != none);
+            // In the order of the segments.
+            let mut sum = 0.0;
+            let mut last = None;
+            while let Some(s) = all().map(segment).filter(|&s| last.is_none_or(|last| s > last)).min() {
+                last = Some(s);
+                key.clear();
+                key.resize(size, 0);
+                for i in all().filter(|&i| segment(i) == s) {
+                    key.iter_mut().zip(&ticks[i * size..]).for_each(|(to, ticks)| *to |= ticks);
+                }
+                let there = known.iter().find(|k| k.0 == s && k.1 == key).map(|k| k.2);
+                sum += if let Some(price) = there { price } else {
+                    count.copy_from_slice(&ride[s * c..(s + 1) * c]);
+                    key.iter().enumerate().for_each(|(w, &ticks)| loads::each(ticks, |t| count[64 * (w % clock) + t] += 1));
+                    let price = self.price.of(own[s] + *count.iter().max().unwrap() as usize + self.press(s)) - self.price.of(loads[s]);
+                    known.push((s, key.clone(), price));
+                    price
+                };
+            }
+            sum
+        }).collect()
+    }
+}

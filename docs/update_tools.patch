@@ -1,0 +1,739 @@
+diff -ruN a/engine/c/engine/umengine.h b/engine/c/engine/umengine.h
+--- a/engine/c/engine/umengine.h	2026-12-28 19:14:09.580220831 +0100
++++ b/engine/c/engine/umengine.h	2026-12-28 19:14:09.583220757 +0100
+@@ -654,6 +654,11 @@
+   }
+ }
+ /* @ref Lean: Engine.lean:46 blockEvent | Java: [ServerLevel:1266-1268] */
++static _Thread_local int32_t whyLog[6 * 4096]; static _Thread_local int whyN;
++static _Thread_local struct { int kind; Pos root, from; int blk; } why;   /* kind: 1 piston out, 2 piston in, 3 landing, 4 observer */
++static void whyPut(Pos p, int what) { if (whyN + 6 <= 6 * 4096) { int32_t *o = whyLog + whyN; o[0] = p; o[1] = what; o[2] = why.kind; o[3] = why.root; o[4] = why.from; o[5] = why.blk; whyN += 6; } }
++#define ROOT(k, q) int k0 = why.kind; Pos r0 = why.root; why.kind = (k); why.root = (q)
++#define UNROOT why.kind = k0; why.root = r0
+ static void blockEvent(St *s, Pos p, int type, int b0, int b1) {
+   int acc = 1;
+   for (int i = 0; i < s->nev; i++)
+@@ -1056,7 +1061,7 @@
+     if (btype(old) != T_TNT && hasNeighborSignal(s, p)) { tntPrime(s, n, p); setBlock(s, n, p, AIR, 3, 512); }
+   /* @java [PistonBaseBlock:79-86] BlockState.onPlace dispatch. Piston (Lean Engine.lean:194, 2 lines) */
+   } else if (TY(st) == T_PISTON) {
+-    if (btype(old) != btype(st) && getBE(s, p) < 0) checkIfExtend(s, n, p, st);
++    if (btype(old) != btype(st) && getBE(s, p) < 0) why.from = p, why.blk = 99, checkIfExtend(s, n, p, st);
+   /* @java [ObserverBlock:113-122] observer (Lean Engine.lean:194, 5 lines) */
+   } else if (TY(st) == T_OBS && B1(st)) {
+     if (btype(old) != T_OBS && !hasTick(s, p, T_OBS)) {
+@@ -1192,7 +1197,7 @@
+   n--;
+   switch (UK(*u)) {
+   /* @java [CollectingNeighborUpdater:205-208] SimpleNeighborUpdate.runNext (Lean Engine.lean:311) */
+-  case U_SIMPLE: neighborChanged(s, n, get(s, u->p), u->p, UA(*u), 0); return 0;
++  case U_SIMPLE: why.from = u->p; why.blk = UA(*u); neighborChanged(s, n, get(s, u->p), u->p, UA(*u), 0); return 0;
+   /* @java [CollectingNeighborUpdater:114-121] FullNeighborUpdate.runNext (direct) */
+   case U_FULL: neighborChanged(s, n, u->st, u->p, UA(*u), USKIP(*u)); return 0;
+   /* @java [CollectingNeighborUpdater:147-169] MultiNeighborUpdate.runNext (Lean Engine.lean:311, 9 lines) */
+@@ -1203,7 +1208,7 @@
+     next++;
+     if (next < 6 && UPDATE_ORDER[next] == sk) next++;
+     u->w = (u->w & ~(7u << 10)) | next << 10;
+-    neighborChanged(s, n, get(s, np), np, UA(*u), 0);
++    why.from = u->p; why.blk = UA(*u); neighborChanged(s, n, get(s, np), np, UA(*u), 0);
+     return next < 6; }
+   /* @java [CollectingNeighborUpdater:192-194] ShapeUpdate.runNext (Lean Engine.lean:311, 6 lines) */
+   default: {
+@@ -1233,6 +1238,7 @@
+     RSt r;
+     int v = resolve(s, p, dir, 1, &r);
+     if (v == R_NONE) OOS(s);
++    whyPut(p, v == R_TRUE ? 0 : 2);
+     if (v == R_TRUE) blockEvent(s, p, btype(st), 0, dir);
+   } else if (!ext && extended) {
+     Pos pp = rel(p, dir, 2);
+@@ -1245,11 +1251,12 @@
+         if (be->extending && (be->progressO < 1 || s->gameTime == be->lastTicked || s->handling)) ev = 2;
+       }
+     }
++    whyPut(p, 1);
+     blockEvent(s, p, btype(st), ev, dir);
+   }
+ }
+ /* @ref Lean: Engine.lean:374 triggerEvent | Java: per statement below */
+-static int triggerEvent(St *s, int n, BS st, Pos p, int b0, int b1) {
++static int triggerEventIn(St *s, int n, BS st, Pos p, int b0, int b1) {
+   if (n == 0) OOS(s);
+   n--;
+   /* @java [PistonBaseBlock:139-211] BlockState.triggerEvent dispatch: piston (Lean Engine.lean:371, 41 lines) */
+@@ -1305,6 +1312,7 @@
+   /* @java [BlockBehaviour:214] others false (Lean Engine.lean:373) */
+   return 0;
+ }
++static int triggerEvent(St *s, int n, BS st, Pos p, int b0, int b1) { ROOT(b0 ? 2 : 1, p); int v = triggerEventIn(s, n, st, p, b0, b1); UNROOT; return v; }
+ /* @ref Lean: Engine.lean:428 moveBlocks | Java: [PistonBaseBlock:257-357] */
+ static int moveBlocks(St *s, int n, Pos pistonPos, int dir, int sticky, int extending) {
+   if (n == 0) OOS(s);
+@@ -1369,7 +1377,7 @@
+   return 1;
+ }
+ /* @ref Lean: Engine.lean:488 beFinalTick | Java: [PistonMovingBlockEntity:259-280] */
+-static void beFinalTick(St *s, int n, int id) {
++static void beFinalTickIn(St *s, int n, int id) {
+   if (n == 0) OOS(s);
+   n--;
+   BE be = s->bes[id];
+@@ -1384,8 +1392,9 @@
+     }
+   }
+ }
++static void beFinalTick(St *s, int n, int id) { ROOT(3, s->bes[id].pos); beFinalTickIn(s, n, id); UNROOT; }
+ /* @ref Lean: Engine.lean:505 beTick | Java: [PistonMovingBlockEntity:291-324] */
+-static void beTick(St *s, int n, int id) {
++static void beTickIn(St *s, int n, int id) {
+   if (n == 0) OOS(s);
+   n--;
+   s->bes[id].lastTicked = s->gameTime;
+@@ -1410,8 +1419,9 @@
+     int v = s->bes[id].progress + 1; s->bes[id].progress = v > 2 ? 2 : v;
+   }
+ }
++static void beTick(St *s, int n, int id) { ROOT(3, s->bes[id].pos); beTickIn(s, n, id); UNROOT; }
+ /* @ref Lean: Engine.lean:529 blockTick | Java: [ServerLevel:829-834] */
+-static void blockTick(St *s, int n, Pos p, int t) {
++static void blockTickIn(St *s, int n, Pos p, int t) {
+   if (n == 0) OOS(s);
+   n--;
+   BS st = get(s, p);
+@@ -1436,6 +1446,7 @@
+     setBlock(s, n, p, leavesUpdateDistance(s, st, p), 3, 512);
+   }
+ }
++static void blockTick(St *s, int n, Pos p, int t) { ROOT(4, p); blockTickIn(s, n, p, t); UNROOT; }
+ 
+ /* ------------------------------------------------------------------ Rails (BaseRailBlock, RailState, PoweredRailBlock,
+    DetectorRailBlock). Detector rails are pressed by minecarts (ument.h detectorMinecartIn). Items of popped rails: E2. */
+diff -ruN a/engine/c/jsim.c b/engine/c/jsim.c
+--- a/engine/c/jsim.c	2026-12-28 19:14:09.581220806 +0100
++++ b/engine/c/jsim.c	2026-12-28 19:14:09.584220732 +0100
+@@ -132,10 +132,17 @@
+ int js_tick(JSim *j) {
+   St *s = &j->s; int code = setjmp(s->jb); if (code) return code;
+   code = tidy(j); if (code) return code;
+-  s->nmv = 0;
++  s->nmv = 0; whyN = 0;
+   serverTick(s, FUEL);
+   return 0;
+ }
++int js_why(JSim *j, int32_t *out, int cap) {   /* what, root kind, block, piston, root, from */
++  St *s = &j->s; int n = whyN / 6; if (n > cap) return -1;
++  for (int i = 0; i < n; i++) { int32_t *a = whyLog + 6 * i, *o = out + 12 * i; const int at[3] = {0, 3, 4};
++    o[0] = a[1]; o[1] = a[2]; o[2] = a[5];
++    for (int q = 0; q < 3; q++) { P3 c = toP3(s, a[at[q]]); o[3 + 3 * q] = c.x; o[4 + 3 * q] = c.y; o[5 + 3 * q] = c.z; } }
++  return n;
++}
+ /* Live entities in creation order, 18 int32s each: type, bs, time, onGround, fuse, flags, p[0..3] - (lx,ly,lz) bits, v[0..3] bits. */
+ int js_entities(JSim *j, int lx, int ly, int lz, int32_t *out, int cap) {
+   St *s = &j->s; int n = 0;
+diff -ruN a/jsim/src/lib.rs b/jsim/src/lib.rs
+--- a/jsim/src/lib.rs	2026-12-28 19:14:09.586220683 +0100
++++ b/jsim/src/lib.rs	2026-12-28 19:14:09.587220658 +0100
+@@ -311,6 +311,7 @@
+     fn js_cells(j: *mut Raw, out: *mut i32, cap: i32) -> i32;
+     fn js_ticks(j: *mut Raw, out: *mut i32, cap: i32) -> i32;
+     fn js_moves(j: *mut Raw, out: *mut i32, cap: i32) -> i32;
++    fn js_why(j: *mut Raw, out: *mut i32, cap: i32) -> i32;
+     fn js_events(j: *mut Raw, out: *mut i32, cap: i32) -> i32;
+     fn js_entities(j: *mut Raw, lx: i32, ly: i32, lz: i32, out: *mut i32, cap: i32) -> i32;
+     fn js_put_moving(j: *mut Raw, x: i32, y: i32, z: i32, bs: u32, moved: u32, how: i32) -> i32;
+@@ -518,6 +519,7 @@
+     pub fn update(&mut self, [x, y, z]: Pos) -> Result<(), Stop> {
+         done(unsafe { js_update(self.raw, x, y, z) })
+     }
++    pub fn why(&mut self) -> Vec<[i32; 12]> { self.fill(js_why, 12).chunks_exact(12).map(|c| c.try_into().unwrap()).collect() }
+     /// What pistons moved in the last tick, in order. Also strokes that moved nothing.
+     pub fn strokes(&mut self) -> Vec<Stroke> {
+         let (list, mut out, mut i) = (self.fill(js_moves, 1), vec![], 0);
+diff -ruN a/tools/src/bin/chainfind.rs b/tools/src/bin/chainfind.rs
+--- a/tools/src/bin/chainfind.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/chainfind.rs	2026-12-28 19:14:09.594220486 +0100
+@@ -0,0 +1,248 @@
++//! Looks for chains: equal layers, each one slot (3 gt) later than the one before, M moves and one rest per cycle, all pistons with 0-tick pulses.
++//! chainfind M SHIFT DY DZ LIMIT SECONDS SEED OUTFILE [--from FILE]: the next (later) layer sits SHIFT further along x at rest, and DY, DZ aside.
++//! Every block is a place and a rest slot, and by the symmetry the rest slot can be 0 for all of a layer. So one slot says it all: what rests fires, all else moves once.
++use jsim::{Block, Event, Machine, Pos, Sim};
++use std::collections::{HashMap, HashSet};
++use std::sync::{Mutex, atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed}};
++use std::time::Instant;
++#[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, PartialOrd, Ord)]
++enum K { Slime, Honey, Red, Terra, Glass, Push, Pull }
++use K::*;
++type El = (Pos, K);
++fn piston(k: K) -> bool { matches!(k, Push | Pull) }
++fn sticky(k: K) -> bool { matches!(k, Slime | Honey) }
++fn stick(a: K, b: K) -> bool { (sticky(a) || sticky(b)) && !(a == Slime && b == Honey || a == Honey && b == Slime) }
++const NY: i32 = 64; const NX: i32 = 96;
++struct Grid { cell: Vec<u32>, used: Vec<usize> }
++/// Per object: element, copy, and flags.
++#[derive(Clone, Copy)]
++struct Ob { at: Pos, k: K, copy: i32, moved: i8, stuck: bool, land: i32 }
++fn ix(p: Pos) -> Option<usize> { let (x, y, z) = (p[0] + NX / 2, p[1] + NY / 2, p[2] + NY / 2); (x >= 0 && x < NX && y >= 0 && y < NY && z >= 0 && z < NY).then(|| ((y * NY + z) * NX + x) as usize) }
++struct Rule { m: i32, s: i32, d: [i32; 2], limit: usize }
++impl Rule {
++    /// How far something that rests in slot 0 is n slots later.
++    fn made(&self, n: i32) -> i32 { let c = self.m + 1; self.m * n.div_euclid(c) + (n.rem_euclid(c) - 1).max(0) }
++    fn copy(&self, e: Pos, k: i32) -> Pos { [e[0] + k * self.s + self.made(-k), e[1] + k * self.d[0], e[2] + k * self.d[1]] }
++}
++struct Work { g: Grid, ob: Vec<Ob>, push: Vec<usize>, early: i32, count: i32, order: Vec<(usize, i32)>, talk: bool, gate: i32, quick: bool }
++const HEAD: u32 = u32::MAX;
++impl Work {
++    fn new() -> Self { Work { g: Grid { cell: vec![0; (NX * NY * NY) as usize], used: vec![] }, ob: vec![], push: vec![], early: std::env::var("EARLY").map_or(1, |x| x.parse().unwrap()), count: 0, order: vec![], talk: std::env::var("TALK").is_ok(), gate: std::env::var("GATE").map_or(3, |x| x.parse().unwrap()), quick: false } }
++    fn at(&self, p: Pos) -> u32 { ix(p).map_or(0, |i| self.g.cell[i]) }
++    fn set(&mut self, p: Pos, v: u32) { if let Some(i) = ix(p) { if self.g.cell[i] == 0 && v != 0 { self.g.used.push(i); } self.g.cell[i] = v; } }
++    /// Has power: a redstone block that stands still, beside it or beside the place above it, not in front.
++    fn power(&self, at: Pos, k: K) -> bool { let face = if k == Push { 1 } else { -1 }; (0..2).any(|up| [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].iter().any(|d| { if up == 0 && d[0] == face { return false; } let u = self.at([at[0] + d[0], at[1] + d[1] + up, at[2] + d[2]]); u != 0 && u != HEAD && { let b = self.ob[u as usize - 1]; b.k == Red && !b.stuck } })) }
++    fn free(&self, v: u32) -> bool { v != HEAD && !self.ob[v as usize - 1].stuck }
++    fn line(&mut self, o: Pos, ahead: bool, me: Pos, limit: usize) -> bool {
++        let v = self.at(o); if v == 0 || !self.free(v) || o == me { return true; }
++        let k0 = self.ob[v as usize - 1].k; if k0 == Terra && !ahead { return true; }
++        if self.push.contains(&(v as usize)) { return true; }
++        // What hangs behind it.
++        let mut back = vec![v as usize]; let (mut k, mut p) = (k0, o);
++        if 1 + self.push.len() > limit { return false; }
++        while sticky(k) { p = [p[0] - 1, p[1], p[2]]; let w = self.at(p); if w == 0 || p == me || !self.free(w) { break; } let kw = self.ob[w as usize - 1].k; if !stick(kw, k) || kw == Terra { break; } back.push(w as usize); if back.len() + self.push.len() > limit { return false; } k = kw; }
++        let mut n = back.len(); while let Some(b) = back.pop() { if !self.push.contains(&b) { self.push.push(b); } else { n -= 1; } } let _ = n;
++        let mut p = o;
++        loop { p = [p[0] + 1, p[1], p[2]]; let w = self.at(p); if w == 0 { return true; } if w != HEAD && self.push.contains(&(w as usize)) { 
++                // The game looks at the sides of those before it again; the outer loop does that here for all.
++                return true; }
++            if !self.free(w) || p == me { return false; } if self.push.len() >= limit { return false; } self.push.push(w as usize); }
++    }
++    /// Everything that goes if this block is moved along x. False if it cannot.
++    fn resolve(&mut self, start: Pos, ahead: bool, me: Pos, limit: usize) -> bool {
++        self.push.clear(); let v = self.at(start); if v == 0 { return true; } if !self.free(v) { return false; } if !ahead && self.ob[v as usize - 1].k == Terra { return false; }
++        if !self.line(start, true, me, limit) { return false; }
++        let mut i = 0; while i < self.push.len() { let b = self.push[i]; let o = self.ob[b - 1]; if sticky(o.k) { for d in [[0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]] { let q = [o.at[0], o.at[1] + d[1], o.at[2] + d[2]]; let w = self.at(q); if w == 0 || w == HEAD { continue; } if stick(self.ob[w as usize - 1].k, o.k) && !self.line(q, false, me, limit) { return false; } } } i += 1; }
++        true
++    }
++    fn go(&mut self) { let p = std::mem::take(&mut self.push); for &b in p.iter().rev() { self.count += 1; self.ob[b - 1].land = self.count; } for &b in &p { let a = self.ob[b - 1].at; self.set(a, 0); } for &b in &p { let a = self.ob[b - 1].at; let q = [a[0] + 1, a[1], a[2]]; self.ob[b - 1].at = q; self.ob[b - 1].moved += 1; self.ob[b - 1].stuck = true; self.set(q, b as u32); } self.push = p; }
++}
++/// How wrong a layer is. 0: every stroke of a slot works.
++fn wrong(w: &mut Work, r: &Rule, m: &[El], front: bool) -> i32 {
++    // The order in which pistons fire follows from the order in which things landed: look, then judge it in that order.
++    let first = slot(w, r, m, front, &[]); if first.0 > w.gate { return first.0 + 5; }
++    if w.talk { println!("first {} deaf {} next {:?}", first.0, first.3, first.1); } let next = first.1; let second = slot(w, r, m, front, &next); if w.talk { println!("second {} same {} deaf {} next {:?}", second.0, second.2, second.3, second.1); } if second.2 { w.order = next; return second.0 + second.3; }
++    let next = second.1; let third = slot(w, r, m, front, &next); w.order = next; (third.0 + third.3).max(second.0 + second.3)
++}
++/// Pistons that are out, beside one of these places and without power come in, after all that already waits.
++fn tell(w: &Work, fire: &[(usize, i32)], state: &mut [u8], line: &mut std::collections::VecDeque<(usize, i32, bool)>, left: &[Pos]) {
++    for &(u, ju) in fire { if state[u - 1] != 1 { continue; } let p = w.ob[u - 1]; if left.iter().any(|q| (q[0] - p.at[0]).abs() + (q[1] - p.at[1]).abs() + (q[2] - p.at[2]).abs() == 1) && !w.power(p.at, p.k) { state[u - 1] = 2; line.push_back((u, ju, false)); } }
++}
++/// One slot with the pistons fired in this order (element, group). Gives: how wrong, the order for the next slot, whether that is the same order, pistons that nothing tells.
++fn slot(w: &mut Work, r: &Rule, m: &[El], front: bool, order: &[(usize, i32)]) -> (i32, Vec<(usize, i32)>, bool, i32) {
++    for i in w.g.used.drain(..) { w.g.cell[i] = 0; } w.ob.clear(); w.count = 0;
++    let c = r.m + 1; let far = if w.quick { c } else { 2 * c + 1 }; let mut bad = 0; let mut el: Vec<usize> = vec![];
++    for k in -far..=far { for (ei, e) in m.iter().enumerate() { let at = r.copy(e.0, k); if ix(at).is_none() { continue; } if w.at(at) != 0 { if k.abs() <= c { bad += 3; } continue; } w.ob.push(Ob { at, k: e.1, copy: k, moved: 0, stuck: false, land: 0 }); el.push(ei); let v = w.ob.len() as u32; w.set(at, v); } }
++    let mut fire: Vec<(usize, i32)> = vec![];
++    for j in if w.quick { [0, 99, 99] } else if front { [c, 0, -c] } else { [-c, 0, c] } { for e in m.iter().filter(|e| piston(e.1)) { let at = r.copy(e.0, j); let v = w.at(at); if v != 0 && v != HEAD && w.ob[v as usize - 1].copy == j { fire.push((v as usize, j)); } } }
++    if !order.is_empty() { let place = |v: usize, j: i32| order.iter().position(|o| *o == (el[v - 1], j)).unwrap_or(999); fire.sort_by_key(|&(v, j)| place(v, j)); }
++    let mut others: Vec<(usize, usize)> = vec![];
++    if !order.is_empty() { for (i, o) in w.ob.iter().enumerate() { if piston(o.k) && o.copy.rem_euclid(c) != 0 { if let Some(p) = order.iter().position(|q| *q == (el[i], o.copy)) { others.push((p, i + 1)); } } } others.sort(); }
++    let used: Vec<usize> = fire.iter().filter(|f| f.1 == 0).map(|f| el[f.0 - 1]).collect();
++    // Whoever has power now without resting would fire in the wrong slot.
++    let (lo, hi) = (-(c / 2), c - 1 - c / 2);
++    for i in 0..w.ob.len() { let o = w.ob[i]; if piston(o.k) && o.copy >= lo && o.copy <= hi && o.copy.rem_euclid(c) != 0 && w.power(o.at, o.k) { bad += w.early; } }
++    let mut miss = 0;
++    // The strokes in order: first all go out, whoever is told that its power is gone comes in, after those already waiting.
++    let mut line: std::collections::VecDeque<(usize, i32, bool)> = { let place = |v: usize, j: i32| order.iter().position(|o| *o == (el[v - 1], j)).unwrap_or(999); let mut all: Vec<(usize, usize, i32, bool)> = fire.iter().map(|&(v, j)| (place(v, j), v, j, true)).chain(others.iter().map(|&(p, v)| (p, v, 1000 + w.ob[v - 1].copy, true))).collect(); all.sort_by_key(|x| x.0); all.into_iter().map(|x| (x.1, x.2, x.3)).collect() }; let mut state = vec![0u8; w.ob.len()]; let mut late = false;
++    loop {
++        let Some((v, j, go_out)) = line.pop_front() else {
++            if late { break; } late = true;
++            // Out and never told, or still powered. Goes in all the same, so that the rest can be judged.
++            for &(v, j) in &fire { if state[v - 1] == 1 { if j == 0 { bad += 2; if w.talk { println!("  stays out: element {}", el[v - 1]); } } state[v - 1] = 2; line.push_back((v, j, false)); } } continue; };
++        // Told in the wrong slot: nothing happens if it was moved or its power is gone by now.
++        if j > 500 { let o = w.ob[v - 1]; if !o.stuck && w.power(o.at, o.k) { let ahead = w.at([o.at[0] + if o.k == Push { 1 } else { -1 }, o.at[1], o.at[2]]); let free = if o.k == Push { w.resolve([o.at[0] + 1, o.at[1], o.at[2]], true, o.at, r.limit) } else { ahead == 0 }; if free && o.copy >= lo && o.copy <= hi { bad += 3; if w.talk { println!("  wrong slot: element {} copy {}", el[v - 1], o.copy); } } } continue; }
++        let o = w.ob[v - 1]; let near = j == 0; let face = if o.k == Push { 1 } else { -1 }; let f = [o.at[0] + face, o.at[1], o.at[2]]; let mut left: Vec<Pos> = vec![];
++        if go_out {
++            if o.stuck { if near { bad += 3; } continue; }
++            if near && !w.power(o.at, o.k) { bad += 2; if w.talk { println!("  no power any more: element {}", el[v - 1]); } }
++            if o.k == Push { if w.at(f) == 0 { if near { miss += 2; } } if w.resolve(f, true, o.at, r.limit) { w.go(); left.extend(w.push.iter().map(|&b| { let p = w.ob[b - 1].at; [p[0] - 1, p[1], p[2]] })); if w.at(f) == 0 { w.set(f, HEAD); } } else { if near { bad += 4; } w.ob[v - 1].stuck = true; state[v - 1] = 3; continue; } }
++            else if w.at(f) != 0 { if near { bad += 4; } w.ob[v - 1].stuck = true; state[v - 1] = 3; continue; } else { w.set(f, HEAD); }
++            w.ob[v - 1].stuck = true; left.push(f); left.push(o.at);
++        } else {
++            if w.at(f) == HEAD { w.set(f, 0); } left.push(f); left.push(o.at); state[v - 1] = 3; if o.moved == 0 { w.count += 1; w.ob[v - 1].land = w.count; }
++            // Its surroundings are told before it pulls; after that only what it empties tells.
++            tell(w, &fire, &mut state, &mut line, &left); left.clear();
++            if o.k == Pull && o.moved == 0 { let t = [o.at[0] - 2, o.at[1], o.at[2]]; if w.at(t) == 0 { if near { miss += 2; } } else if w.resolve(t, false, o.at, r.limit) { w.go(); left.extend(w.push.iter().map(|&b| { let p = w.ob[b - 1].at; [p[0] - 1, p[1], p[2]] })); } else if near { bad += 4; } }
++        }
++        tell(w, &fire, &mut state, &mut line, &left);
++        if go_out { state[v - 1] = 1; }
++    }
++    if w.quick {
++        // By symmetry one group says it all: over all copies that rest at the same time, each block is moved once, or never if it rests.
++        let mut n = [[0i32; 8]; 40]; for (o, &i) in w.ob.iter().zip(&el) { n[i][o.copy.rem_euclid(c) as usize] += i32::from(o.moved); }
++        for i in 0..m.len() { for k in 0..c as usize { bad += (n[i][k] - i32::from(k != 0)).abs(); } }
++        return (bad + miss, vec![], false, 0);
++    }
++    for o in &w.ob { if o.copy < lo || o.copy > hi { continue; } let want = i32::from(o.copy.rem_euclid(c) != 0); bad += (i32::from(o.moved) - want).abs(); }
++    // Everything lands, in the order in which it was moved. A piston is told by its own landing and by what lands beside it. It asks at once: power there, and nothing in the way still moving?
++    let mut next: Vec<(i32, usize, i32)> = vec![]; let mut deaf = 0; let mut held = i32::MIN;
++    for i in 0..w.ob.len() { let o = w.ob[i]; if !piston(o.k) { continue; } let j = o.copy - 1; let rests = j.rem_euclid(c) == 0; if j.abs() > c { continue; }
++        let face = if o.k == Push { 1 } else { -1 }; let mut told = i32::MAX; let mut calls = [i32::MAX; 7]; calls[0] = o.land; let mut nc = 1;
++        for d in [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] { let u = w.at([o.at[0] + d[0], o.at[1] + d[1], o.at[2] + d[2]]); if u != 0 && u != HEAD { let l = w.ob[u as usize - 1].land; if l > o.land { calls[nc] = l; nc += 1; } } }
++        calls[..nc].sort_unstable();
++        for &now in &calls[..nc] {
++            if now != held { for b in &mut w.ob { b.stuck = b.land > now; } held = now; }
++            if !w.power(o.at, o.k) { continue; }
++            let f = [o.at[0] + face, o.at[1], o.at[2]]; let can = if o.k == Push { w.resolve(f, true, o.at, r.limit) } else { w.at(f) == 0 };
++            if can { told = now; break; } }
++        if told == i32::MAX { if !rests { continue; } if j == 0 { deaf += 2; } told = 100_000 + i as i32; } next.push((told, el[i], j)); }
++    next.sort(); let next: Vec<(usize, i32)> = next.into_iter().map(|n| (n.1, n.2)).collect(); let same = if order.is_empty() { false } else { next == order || { let _ = &used; false } };
++    (bad + miss, next, same, deaf)
++}
++/// How many copies to each side fit in the engine's box.
++fn room(r: &Rule, half: i32) -> i32 { let wide = r.d[0].abs().max(r.d[1].abs()).max(1); half.min((std::env::var("BOX").map_or(44, |x| x.parse::<i32>().unwrap()) - 14) / (2 * wide)).max(r.m + 1) }
++fn block(k: K) -> Block { match k { Slime => Block::Slime, Honey => Block::Honey, Red => Block::Redstone, Terra => Block::Terracotta(4), Glass => Block::Glass, Push => Block::Piston { sticky: false, face: 5, extended: false }, Pull => Block::Piston { sticky: true, face: 4, extended: false } } }
++/// Runs copies of it in the engine. How many slots the layers in the middle do right, and the most blocks in a stroke.
++fn real(sim: &mut Sim, r: &Rule, m: &[El], front: bool, order: &[(usize, i32)], codes: (u8, u8), half: i32, slots: i32) -> (i32, usize) { let g = fine(sim, r, m, front, order, codes, half, slots); (g.0.floor() as i32, g.1) }
++/// The same, with the part of the blocks that are right in the first slot that goes wrong.
++fn fine(sim: &mut Sim, r: &Rule, m: &[El], front: bool, order: &[(usize, i32)], codes: (u8, u8), half: i32, slots: i32) -> (f64, usize) { let half = room(r, half);
++    let c = r.m + 1; let mut seen = HashSet::new(); let mut b = vec![]; let mut ids: HashMap<Pos, i32> = HashMap::new();
++    for k in -half..=half { for e in m { let p = r.copy(e.0, k); if !seen.insert(p) { return (-1.0, 0); } b.push((p, block(e.1))); if sticky(e.1) || !piston(e.1) { ids.insert(p, k); } } }
++    let low = b.iter().map(|x| x.0[1]).min().unwrap(); let up = |p: Pos| [p[0], p[1] - low + 8, p[2]];
++    if sim.start(&Machine { blocks: b.iter().map(|x| (up(x.0), x.1)).collect(), ..Machine::default() }, r.limit).is_err() { return (-1.0, 0); }
++    let ids: HashMap<Pos, i32> = ids.into_iter().map(|(p, k)| (up(p), k)).collect(); let mut who = ids; let mut made: HashMap<i32, (i32, i32)> = HashMap::new();
++    { let mut line: Vec<(usize, i32)> = order.to_vec(); let mut groups: Vec<i32> = (-half..=half).filter(|k| k.rem_euclid(c) == 0).collect(); if front { groups.reverse(); }
++      for j in groups { for (i, e) in m.iter().enumerate() { if piston(e.1) && !line.contains(&(i, j)) { line.push((i, j)); } } }
++      for (i, j) in line { if j.abs() > half || j.rem_euclid(c) != 0 { continue; } let e = m[i]; let (code, face) = if e.1 == Push { (codes.0, 5) } else { (codes.1, 4) }; let _ = sim.push_event(Event { at: up(r.copy(e.0, j)), block: code, data: [0, face] }); } }
++    let count: HashMap<i32, i32> = { let mut n = HashMap::new(); for k in who.values() { *n.entry(*k).or_insert(0) += 1; } n };
++    let mut good = 0.0f64; let mut peak = 0;
++    for t in 0..3 * slots { if sim.tick().is_err() { break; }
++        for s in sim.strokes() { if s.blocks.is_empty() { continue; } let way = if s.extends { s.face } else { s.face ^ 1 }; if way != 5 { return (good, peak); } peak = peak.max(s.blocks.len()); let mv: Vec<(Pos, i32)> = s.blocks.iter().filter_map(|p| who.remove(p).map(|k| ([p[0] + 1, p[1], p[2]], k))).collect(); for (p, k) in mv { who.insert(p, k); made.entry(k).or_insert((0, 0)).0 += 1; } }
++        if t % 3 == 1 { let slot = t / 3; let (mut ok, mut all) = (0, 0);
++            for k in -(c / 2)..=(c - 1 - c / 2) { let each: i32 = (0..=slot).filter(|s| (s - k).rem_euclid(c) != 0).count() as i32; let n = count.get(&k).copied().unwrap_or(0); all += n; let got = made.get(&k).map_or(0, |x| x.0); if n > 0 { ok += (n - (got - each * n).abs()).max(0); } }
++            if ok < all { return (good + 0.9 * f64::from(ok) / f64::from(all), peak); } good += 1.0; } }
++    (good, peak)
++}
++
++/// Slot by slot: which pistons of the middle layers fire as they should, and if not, why.
++fn k_near(who: &str, c: i32) -> bool { who.rsplit(' ').next().and_then(|k| k.parse::<i32>().ok()).is_none_or(|k| k.abs() <= c) }
++fn explain(sim: &mut Sim, r: &Rule, m: &[El], front: bool, order: &[(usize, i32)], codes: (u8, u8), half: i32, slots: i32) -> Vec<String> { let half = room(r, half);
++    let c = r.m + 1; let mut b = vec![]; let mut out = vec![]; for k in -half..=half { for e in m { b.push((r.copy(e.0, k), block(e.1))); } }
++    let low = b.iter().map(|x| x.0[1]).min().unwrap(); let up = |p: Pos| [p[0], p[1] - low + 8, p[2]];
++    if sim.start(&Machine { blocks: b.iter().map(|x| (up(x.0), x.1)).collect(), ..Machine::default() }, r.limit).is_err() { return vec!["does not load".into()]; }
++    { let mut line: Vec<(usize, i32)> = order.to_vec(); let mut groups: Vec<i32> = (-half..=half).filter(|k| k.rem_euclid(c) == 0).collect(); if front { groups.reverse(); }
++      for j in groups { for (i, e) in m.iter().enumerate() { if piston(e.1) && !line.contains(&(i, j)) { line.push((i, j)); } } }
++      for (i, j) in line { if j.abs() > half || j.rem_euclid(c) != 0 { continue; } let e = m[i]; let (code, face) = if e.1 == Push { (codes.0, 5) } else { (codes.1, 4) }; let _ = sim.push_event(Event { at: up(r.copy(e.0, j)), block: code, data: [0, face] }); } }
++    let (mut asked, mut refused, mut got) = (vec![], vec![], vec![]);
++    for t in 0..3 * slots { if sim.tick().is_err() { out.push(format!("tick {t}: stopped")); return out; } for w in sim.why() { let at = [w[3], w[4], w[5]]; if std::env::var("DEBUG").is_ok() && t < 5 { let n = (t + 1) / 3; let mut who = String::new(); for k in -half..=half { for (i, e) in m.iter().enumerate() { let mut p = up(r.copy(e.0, k)); p[0] += r.made(n - k) - r.made(-k); if p == at { who = format!("element {i} {:?} layer {k}", e.1); } } } if k_near(&who, c) { println!("  tick {t} code {} {who} {:?}", w[0], &w[6..12]); } } if w[0] == 0 { asked.push((t, at)); } if w[0] == 2 { refused.push((t, at)); } } for s in sim.strokes() { got.push((t, s.piston, s.extends, s.blocks.len())); }
++        if t % 3 != 1 { continue; } let n = t / 3; let mut bad = false;
++        for k in -(c / 2)..=(c - 1 - c / 2) { if (n - k).rem_euclid(c) != 0 { continue; } for (i, e) in m.iter().enumerate().filter(|(_, e)| piston(e.1)) { let mut at = up(r.copy(e.0, k)); at[0] += r.made(n - k) - r.made(-k);
++            let o = got.iter().find(|g| g.0 / 3 == n && g.1 == at && g.2); let i2 = got.iter().find(|g| g.0 / 3 == n && g.1 == at && !g.2); let who = format!("slot {n}: piston {i} ({:?})", e.1);
++            let early = got.iter().any(|g| g.0 / 3 < n && (n - 1..n).contains(&(g.0 / 3)) && g.1 == at);
++            if o.is_none() { bad = true; out.push(format!("{who} does not go out: {}", if asked.iter().any(|a| a.0 / 3 == n && a.1 == at) { "had asked, then blocked or power gone" } else if refused.iter().any(|a| a.0 / 3 == n && a.1 == at) { "blocked or too heavy when told" } else if early { "went before" } else { "NEVER TOLD or no power" })); } else if i2.is_none() { bad = true; out.push(format!("{who} stays out")); } else if o.unwrap().3 + i2.unwrap().3 == 0 { bad = true; out.push(format!("{who} moves nothing")); } } }
++        if bad { return out; } }
++    out.push("fine".into()); out
++}
++
++/// 60 and more: not right on paper. Below: how soon it stops in the engine; 0 if it runs on.
++fn score(w: &mut Work, sim: &mut Sim, r: &Rule, m: &[El], front: bool, codes: (u8, u8), runs: &AtomicU64) -> i32 {
++    if w.gate < 0 { w.quick = true; let v = slot(w, r, m, front, &[]).0; w.quick = false; if v > 0 { return 65 + 10 * v; } return 60 + 10 * slot(w, r, m, front, &[]).0.min(3); }
++    let v = wrong(w, r, m, front); if v > 0 { return 60 + 10 * v; } let order = w.order.clone();
++    runs.fetch_add(1, Relaxed); let g = fine(sim, r, m, front, &order, codes, 9, 7); (60.0 * (1.0 - g.0.max(0.0) / 7.0)).round() as i32
++}
++fn show(m: &[El]) -> String { m.iter().map(|e| format!("{},{},{}:{}", e.0[0], e.0[1], e.0[2], match e.1 { Slime => 'S', Honey => 'H', Red => 'R', Terra => 'T', Glass => 'G', Push => 'P', Pull => 'Q' })).collect::<Vec<_>>().join(" ") }
++fn read(t: &str) -> Vec<El> { t.split_whitespace().filter_map(|w| { let (p, k) = w.split_once(':')?; let v: Vec<i32> = p.split(',').map(|x| x.parse().unwrap()).collect(); Some(([v[0], v[1], v[2]], match k { "S" => Slime, "H" => Honey, "R" => Red, "T" => Terra, "G" => Glass, "P" => Push, _ => Pull })) }).collect() }
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect(); let n = |i: usize| a[i].parse::<i32>().unwrap();
++    let r = Rule { m: n(0), s: n(1), d: [n(2), n(3)], limit: n(4) as usize }; let secs: f64 = a[5].parse().unwrap(); let seed = n(6) as u64; let out = &a[7];
++    let code = |sticky: bool| { let mut s = Sim::new(); let one = Machine { blocks: vec![([0, 0, 0], Block::Piston { sticky, face: 5, extended: false }), ([-1, 0, 0], Block::Redstone)], ..Machine::default() }; s.start(&one, 12).unwrap(); s.update([0, 0, 0]).unwrap(); s.events()[0].block }; let codes = (code(false), code(true));
++    if let Ok(f) = std::env::var("EXPLAIN") { let mut sim = Sim::new(); let mut w = Work::new(); let mut sum = std::collections::BTreeMap::<String, usize>::new(); let (mut n, mut all, mut good) = (0, 0, 0);
++        for m in std::fs::read_to_string(f).unwrap().lines().map(read) { if m.is_empty() { continue; } all += 1; let f = false; if wrong(&mut w, &r, &m, f) != 0 { continue; } n += 1; let order = w.order.clone(); let g = fine(&mut sim, &r, &m, f, &order, codes, 14, 15); if std::env::var("DEBUG").is_ok() { println!("{}\norder {order:?}", show(&m)); } let e = explain(&mut sim, &r, &m, f, &order, codes, 14, 15); if g.0 >= 15.0 { good += 1; } if n <= 6 { println!("{:.2} slots: {}", g.0, e.join(" | ")); } for x in e { let key = x.split("): ").last().unwrap().split(") ").last().unwrap().to_string(); *sum.entry(format!("{} {key}", x.split(':').next().unwrap())).or_default() += 1; } }
++        println!("{n} layers of {all} still right on paper, {good} run all 15 slots: {sum:#?}"); return; }
++    if let Ok(t) = std::env::var("TEST") { let m = read(&t); let mut w = Work::new(); let mut sim = Sim::new(); for f in [false, true] { let v = wrong(&mut w, &r, &m, f); let order = w.order.clone(); println!("front {f}: wrong {v}, engine {:?} order {order:?}", real(&mut sim, &r, &m, f, &order, codes, 15, 30)); } return; }
++    if let Ok(file) = std::env::var("CLIMB") {
++        // From layers that work on paper: walks on among such layers, to the ones that go on longest in the engine.
++        let seeds: Vec<Vec<El>> = std::fs::read_to_string(&file).unwrap().lines().map(read).filter(|m| !m.is_empty()).collect(); let start = Instant::now(); let maxn = r.limit; let top = Mutex::new((0.0f64, 99usize)); let (runs, walks) = (AtomicU64::new(0), AtomicU64::new(0)); let next = AtomicUsize::new(0);
++        std::thread::scope(|sc| { for job in 0..6u64 { let (r, seeds, top, runs, walks, next) = (&r, &seeds, &top, &runs, &walks, &next); sc.spawn(move || {
++            let mut x = (seed * 1000 + job + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15); let mut rnd = move |n: usize| { x ^= x << 13; x ^= x >> 7; x ^= x << 17; ((x >> 11) % n as u64) as usize };
++            let mut w = Work::new(); let mut sim = Sim::new(); let kinds = [Slime, Slime, Red, Red, Terra, Honey, Glass];
++            while start.elapsed().as_secs_f64() < secs { walks.fetch_add(1, Relaxed);
++                let mut m = seeds[next.fetch_add(1, Relaxed) % seeds.len()].clone(); let mut front = false; let mut e = -9.0; for _ in 0..48 { let i = rnd(m.len()); let j = rnd(m.len()); let mut q = m.clone(); if piston(q[i].1) && piston(q[j].1) { q.swap(i, j); } let f = rnd(2) == 0; if slot(&mut w, r, &q, f, &[]).0 == 0 { let g = fine(&mut sim, r, &q, f, &[], codes, 10, 9).0; if g > e { e = g; m = q; front = f; } } }
++                let mut since = 0; while since < 12000 && start.elapsed().as_secs_f64() < secs { since += 1; let mut c = m.clone(); let mut f = front;
++                    for _ in 0..1 + rnd(3) { let i = rnd(c.len()); match rnd(10) {
++                        0..=2 => { let d = rnd(6); c[i].0[d / 2] += if d % 2 == 0 { 1 } else { -1 }; }
++                        3 | 4 => { let mut q = c[rnd(c.len())].0; let d = rnd(6); q[d / 2] += if d % 2 == 0 { 1 } else { -1 }; if rnd(2) == 0 { let z = r.copy([0; 3], rnd(9) as i32 - 4); q = [q[0] + z[0], q[1] + z[1], q[2] + z[2]]; } c[i].0 = q; }
++                        5 | 6 => { if c.len() < maxn { let mut q = c[i].0; let d = rnd(6); q[d / 2] += if d % 2 == 0 { 1 } else { -1 }; if rnd(2) == 0 { let z = r.copy([0; 3], rnd(9) as i32 - 4); q = [q[0] + z[0], q[1] + z[1], q[2] + z[2]]; } c.push((q, kinds[rnd(kinds.len())])); } }
++                        7 => { if !piston(c[i].1) { c.remove(i); } }
++                        8 => { if !piston(c[i].1) { c[i].1 = kinds[rnd(kinds.len())]; } else { let j = rnd(c.len()); if piston(c[j].1) { c.swap(i, j); } } }
++                        _ => { if rnd(4) == 0 { f = !f; } } } }
++                    if c.len() < r.m as usize + 2 || slot(&mut w, r, &c, f, &[]).0 != 0 { continue; }
++                    runs.fetch_add(1, Relaxed); let g = fine(&mut sim, r, &c, f, &[], codes, 10, 9); let v = g.0 - 0.01 * c.len() as f64; let was = e - 0.01 * m.len() as f64;
++                    if v >= was || (rnd(10000) as f64) < 10000.0 * ((v - was) / 0.15).exp() { if g.0 > e + 0.01 { since = 0; } m = c; front = f; e = g.0;
++                        let mut t = top.lock().unwrap(); if e > t.0 + 1e-9 || e >= t.0 && m.len() < t.1 { *t = (e, m.len()); println!("{:5.1}s engine {:.2} slots, {} blocks, peak {}, front {}: {}", start.elapsed().as_secs_f64(), e, m.len(), g.1, front, show(&m)); }
++                        if e >= 6.0 { use std::io::Write; writeln!(std::fs::OpenOptions::new().create(true).append(true).open(out).unwrap(), "{e:.2} {} {} {front} {}", m.len(), g.1, show(&m)).unwrap(); } } }
++            } }); } });
++        println!("climbed from {} layers: {} walks, {} engine runs, best {:?}", seeds.len(), walks.load(Relaxed), runs.load(Relaxed), top.lock().unwrap()); return;
++    }
++    let start = Instant::now(); let (tried, zero) = (AtomicU64::new(0), AtomicUsize::new(0)); let env = |n: &str, d: f64| std::env::var(n).map_or(d, |x| x.parse().unwrap()); let (hot, cold) = (env("HOT", 25.0), env("COLD", 2.5)); let runs = AtomicU64::new(0); let least = std::sync::atomic::AtomicI32::new(999); let known = Mutex::new(HashMap::<Vec<El>, i32>::new()); let top = Mutex::new((-1i32, i32::MAX)); let long: usize = std::env::var("LONG").map_or(1, |x| x.parse().unwrap()); let maxn = std::env::var("MAX").map_or(r.limit, |x| x.parse().unwrap());
++    std::thread::scope(|sc| { for job in 0..6u64 { let (r, tried, zero, known, top, least, runs) = (&r, &tried, &zero, &known, &top, &least, &runs); sc.spawn(move || {
++        let mut x = (seed * 1000 + job + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15); let mut rnd = move |n: usize| { x ^= x << 13; x ^= x >> 7; x ^= x << 17; ((x >> 11) % n as u64) as usize };
++        let mut w = Work::new(); let mut sim = Sim::new(); let kinds = [Slime, Slime, Slime, Red, Red, Terra, Honey, Glass];
++        while start.elapsed().as_secs_f64() < secs {
++            let mut m: Vec<El> = vec![]; for i in 0..4 { m.push(([i, 0, 0], Slime)); } let pulls = rnd(r.m as usize + 1); for i in 0..r.m as usize { m.push(([rnd(5) as i32 - 2, rnd(5) as i32 - 2, rnd(5) as i32 - 2], if i < pulls { Pull } else { Push })); } m.push(([0, 1, 0], Red)); let mut front = rnd(2) == 0;
++            let mut e = score(&mut w, &mut sim, r, &m, front, codes, runs); let steps = (120_000 + rnd(200_000)) * long; let (h0, h1) = (hot, cold);
++            for step in 0..steps { let heat = h0 * (h1 / h0).powf(step as f64 / steps as f64);
++                let mut c = m.clone(); let mut f = front;
++                for _ in 0..1 + rnd(2) { let i = rnd(c.len()); match rnd(12) {
++                    0..=3 => { let d = rnd(6); c[i].0[d / 2] += if d % 2 == 0 { 1 } else { -1 }; }
++                    4..=6 => { let j = rnd(c.len()); if i == j { continue; } let mut q = c[j].0; let d = rnd(6); q[d / 2] += if d % 2 == 0 { 1 } else { -1 }; if rnd(3) == 0 { let k = rnd(9) as i32 - 4; let z = r.copy([0; 3], k); q = [q[0] + z[0], q[1] + z[1], q[2] + z[2]]; } c[i].0 = q; }
++                    7 => { if c.len() < maxn { let mut q = c[i].0; let d = rnd(6); q[d / 2] += if d % 2 == 0 { 1 } else { -1 }; if rnd(3) == 0 { let z = r.copy([0; 3], rnd(9) as i32 - 4); q = [q[0] + z[0], q[1] + z[1], q[2] + z[2]]; } c.push((q, kinds[rnd(kinds.len())])); } }
++                    8 => { if !piston(c[i].1) && c.len() > r.m as usize + 3 { c.remove(i); } }
++                    9 => { c[i].1 = if piston(c[i].1) { if c[i].1 == Push { Pull } else { Push } } else { kinds[rnd(kinds.len())] }; }
++                    10 => { let j = rnd(c.len()); c.swap(i, j); if rnd(2) == 0 { let t = c[i].0; c[i].0 = c[j].0; c[j].0 = t; } }
++                    _ => { f = !f; } } }
++                if c.iter().any(|e| e.0[1].abs() > 7 || e.0[2].abs() > 7 || e.0[0].abs() > 12) { continue; }
++                let v = score(&mut w, &mut sim, r, &c, f, codes, runs); if step % 256 == 0 { tried.fetch_add(256, Relaxed); if start.elapsed().as_secs_f64() > secs { break; } }
++                if v <= e || (rnd(1 << 20) as f64) < (f64::from(e - v) / heat).exp() * (1u64 << 20) as f64 { let better = v < e; m = c; front = f; e = v; least.fetch_min(v, Relaxed);
++                    if better && e < 60 { zero.fetch_add(1, Relaxed); let mut t = top.lock().unwrap(); let done = 7 - e * 7 / 60; if e == 0 || done > t.0 { drop(t); let order = { wrong(&mut w, r, &m, front); w.order.clone() }; let g = real(&mut sim, r, &m, front, &order, codes, 18, 16); t = top.lock().unwrap(); let n = m.len() as i32;
++                        if g.0 > t.0 || g.0 == t.0 && n < t.1 { *t = (g.0, n); println!("{:5.1}s engine {} slots, {n} blocks, peak {}, front {front}: {}", start.elapsed().as_secs_f64(), g.0, g.1, show(&m)); }
++                        if e == 0 && known.lock().unwrap().insert({ let mut k = m.clone(); k.sort(); k }, 0).is_none() { use std::io::Write; writeln!(std::fs::OpenOptions::new().create(true).append(true).open(out).unwrap(), "{} {n} {} {front} {}", g.0, g.1, show(&m)).unwrap(); } } }
++                }
++                if w.gate < 0 && e == 60 { if known.lock().unwrap().insert({ let mut k = m.clone(); k.sort(); k }, 0).is_none() { zero.fetch_add(1, Relaxed); use std::io::Write; writeln!(std::fs::OpenOptions::new().create(true).append(true).open(format!("{out}.paper")).unwrap(), "{}", show(&m)).unwrap(); } if rnd(30) == 0 { break; } }
++                if e == 0 && rnd(3000) == 0 { break; }
++            }
++        }
++    }); } });
++    println!("moves {} shift {} lanes {:?} limit {}: {:.1} million tried, {} steps in the engine, least wrong {}, best in the engine {:?} (slots, blocks), {} engine runs", r.m, r.s, r.d, r.limit, tried.load(Relaxed) as f64 / 1e6, zero.load(Relaxed), least.load(Relaxed), top.lock().unwrap(), runs.load(Relaxed));
++}
+diff -ruN a/tools/src/bin/chain.rs b/tools/src/bin/chain.rs
+--- a/tools/src/bin/chain.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/chain.rs	2026-12-28 19:14:09.593220511 +0100
+@@ -0,0 +1,23 @@
++//! chain FILE LIMIT TICKS [y,z,x,tick ..]: kicks these pistons (or each one alone), prints how far every piece of slime goes and when.
++use jsim::{Block, Machine, Pos, Sim};
++use std::collections::{BTreeMap, HashMap};
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect(); let m = Machine::read(&std::fs::read_to_string(&a[0]).unwrap(), "").unwrap(); let limit: usize = a[1].parse().unwrap(); let ticks: i32 = a[2].parse().unwrap();
++    let mut seg: HashMap<Pos, usize> = HashMap::new(); let mut n = 0; let mut first: Vec<Pos> = vec![];
++    let mut glue: Vec<Pos> = m.blocks.iter().filter(|b| matches!(b.1, Block::Slime | Block::Honey)).map(|b| b.0).collect(); glue.sort_by_key(|p| (-p[0], p[1]));
++    for &g in &glue { if seg.contains_key(&g) { continue; } let mut todo = vec![g]; seg.insert(g, n); while let Some(p) = todo.pop() { for d in 0..6u8 { let q = jsim::step(p, d); if glue.contains(&q) && !seg.contains_key(&q) { seg.insert(q, n); todo.push(q); } } } first.push(g); n += 1; }
++    let kicks: Vec<Vec<(Pos, i32)>> = if a.len() > 3 { vec![a[3..].iter().map(|k| { let v: Vec<i32> = k.split(',').map(|x| x.parse().unwrap()).collect(); ([v[0], v[1], v[2]], v[3]) }).collect()] } else { m.blocks.iter().filter(|b| matches!(b.1, Block::Piston { .. })).map(|b| vec![(b.0, 0)]).collect() };
++    let mut sim = Sim::new(); let mut out = vec![];
++    // The engine's numbers for the two kinds of piston, as its own events have them.
++    let code = |sticky: bool| { let mut s = Sim::new(); let one = Machine { blocks: vec![([0, 0, 0], Block::Piston { sticky, face: 5, extended: false }), ([-1, 0, 0], Block::Redstone)], ..Machine::default() }; s.start(&one, 12).unwrap(); s.update([0, 0, 0]).unwrap(); s.events()[0].block };
++    let codes = (code(false), code(true));
++    for k in &kicks {
++        sim.start(&m, limit).unwrap(); let mut who = seg.clone(); let mut when = vec![vec![]; n]; let mut sizes: BTreeMap<usize, usize> = BTreeMap::new(); let mut log = String::new();
++        for t in 0..ticks { for x in k { if x.1 == t { if std::env::var_os("QUEUE").is_some() { let c = m.blocks.iter().find(|b| b.0 == x.0).unwrap().1; if let Block::Piston { face, sticky, .. } = c { sim.push_event(jsim::Event { at: x.0, block: if sticky { codes.1 } else { codes.0 }, data: [0, face] }).unwrap(); } } else { sim.update(x.0).unwrap(); } } } if sim.tick().is_err() { break; }
++            for s in sim.strokes() { log += &format!("t{t} {}{:?} {}\n", if s.extends { '+' } else { '-' }, s.piston, s.blocks.len()); if s.blocks.is_empty() { continue; } *sizes.entry(s.blocks.len()).or_default() += 1; let way = if s.extends { s.face } else { s.face ^ 1 };
++                let moved: Vec<(Pos, usize)> = s.blocks.iter().filter_map(|p| who.remove(p).map(|i| (jsim::step(*p, way), i))).collect(); let mut hit = vec![]; for (p, i) in moved { who.insert(p, i); if !hit.contains(&i) { hit.push(i); } } for i in hit { when[i].push(if way == 5 { t } else { -t }); } } }
++        let total: usize = when.iter().map(|w| w.len()).sum(); out.push((total, k.clone(), when, sizes, log));
++    }
++    out.sort_by_key(|o| std::cmp::Reverse(o.0));
++    for o in out.iter().take(if a.len() > 3 { 1 } else { 4 }) { println!("kick {:?}: {} moves, sizes {:?}", o.1, o.0, o.3); for (i, w) in o.2.iter().enumerate() { println!("  layer {i} (x {}): {w:?}", first[i][0]); } if std::env::var_os("SEE").is_some() { println!("{}", o.4); } }
++}
+diff -ruN a/tools/src/bin/closeit.rs b/tools/src/bin/closeit.rs
+--- a/tools/src/bin/closeit.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/closeit.rs	2026-12-28 19:14:09.596220437 +0100
+@@ -0,0 +1,133 @@
++//! Closes a piece of a chain into an engine: closeit LAYERS LIMIT SECONDS SEED OUTFILE. Middle layers stay, both ends are free.
++//! Every block has a rest slot (its layer), all pistons have 0-tick pulses. On paper all 5 slots have to work; what does goes to the engine.
++use jsim::{Block, Event, Machine, Pos, Sim};
++use std::collections::{HashMap, HashSet};
++use std::sync::{Mutex, atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed}};
++use std::time::Instant;
++#[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, PartialOrd, Ord)]
++enum K { Slime, Honey, Red, Terra, Glass, Push, Pull }
++use K::*;
++type El = (Pos, K);
++fn piston(k: K) -> bool { matches!(k, Push | Pull) }
++fn sticky(k: K) -> bool { matches!(k, Slime | Honey) }
++fn stick(a: K, b: K) -> bool { (sticky(a) || sticky(b)) && !(a == Slime && b == Honey || a == Honey && b == Slime) }
++const NY: i32 = 32; const NX: i32 = 96;
++struct Grid { cell: Vec<u32>, used: Vec<usize> }
++/// Per object: element, copy, and flags.
++#[derive(Clone, Copy)]
++struct Ob { at: Pos, k: K, copy: i32, moved: i8, stuck: bool }
++fn ix(p: Pos) -> Option<usize> { let (x, y, z) = (p[0] + NX / 2, p[1] + NY / 2, p[2] + NY / 2); (x >= 0 && x < NX && y >= 0 && y < NY && z >= 0 && z < NY).then(|| ((y * NY + z) * NX + x) as usize) }
++struct Rule { m: i32, s: i32, d: [i32; 2], limit: usize }
++impl Rule {
++    /// How far something that rests in slot 0 is n slots later.
++    fn made(&self, n: i32) -> i32 { let c = self.m + 1; self.m * n.div_euclid(c) + (n.rem_euclid(c) - 1).max(0) }
++    fn copy(&self, e: Pos, k: i32) -> Pos { [e[0] + k * self.s + self.made(-k), e[1] + k * self.d[0], e[2] + k * self.d[1]] }
++}
++struct Work { g: Grid, ob: Vec<Ob>, push: Vec<usize>, log: Option<Vec<(i32, usize, Vec<usize>)>> }
++const HEAD: u32 = u32::MAX;
++impl Work {
++    fn new() -> Self { Work { g: Grid { cell: vec![0; (NX * NY * NY) as usize], used: vec![] }, ob: vec![], push: vec![], log: None } }
++    fn at(&self, p: Pos) -> u32 { ix(p).map_or(0, |i| self.g.cell[i]) }
++    fn set(&mut self, p: Pos, v: u32) { if let Some(i) = ix(p) { if self.g.cell[i] == 0 && v != 0 { self.g.used.push(i); } self.g.cell[i] = v; } }
++    fn free(&self, v: u32) -> bool { v != HEAD && !self.ob[v as usize - 1].stuck }
++    fn line(&mut self, o: Pos, ahead: bool, me: Pos, limit: usize) -> bool {
++        let v = self.at(o); if v == 0 || !self.free(v) || o == me { return true; }
++        let k0 = self.ob[v as usize - 1].k; if k0 == Terra && !ahead { return true; }
++        if self.push.contains(&(v as usize)) { return true; }
++        // What hangs behind it.
++        let mut back = vec![v as usize]; let (mut k, mut p) = (k0, o);
++        if 1 + self.push.len() > limit { return false; }
++        while sticky(k) { p = [p[0] - 1, p[1], p[2]]; let w = self.at(p); if w == 0 || p == me || !self.free(w) { break; } let kw = self.ob[w as usize - 1].k; if !stick(kw, k) || kw == Terra { break; } back.push(w as usize); if back.len() + self.push.len() > limit { return false; } k = kw; }
++        let mut n = back.len(); while let Some(b) = back.pop() { if !self.push.contains(&b) { self.push.push(b); } else { n -= 1; } } let _ = n;
++        let mut p = o;
++        loop { p = [p[0] + 1, p[1], p[2]]; let w = self.at(p); if w == 0 { return true; } if w != HEAD && self.push.contains(&(w as usize)) { 
++                // The game looks at the sides of those before it again; the outer loop does that here for all.
++                return true; }
++            if !self.free(w) || p == me { return false; } if self.push.len() >= limit { return false; } self.push.push(w as usize); }
++    }
++    /// Everything that goes if this block is moved along x. False if it cannot.
++    fn resolve(&mut self, start: Pos, ahead: bool, me: Pos, limit: usize) -> bool {
++        self.push.clear(); let v = self.at(start); if v == 0 { return true; } if !self.free(v) { return false; } if !ahead && self.ob[v as usize - 1].k == Terra { return false; }
++        if !self.line(start, true, me, limit) { return false; }
++        let mut i = 0; while i < self.push.len() { let b = self.push[i]; let o = self.ob[b - 1]; if sticky(o.k) { for d in [[0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] { let q = [o.at[0], o.at[1] + d[1], o.at[2] + d[2]]; let w = self.at(q); if w == 0 || w == HEAD { continue; } if stick(self.ob[w as usize - 1].k, o.k) && !self.line(q, false, me, limit) { return false; } } } i += 1; }
++        true
++    }
++    fn go(&mut self) { let p = std::mem::take(&mut self.push); for &b in &p { let a = self.ob[b - 1].at; self.set(a, 0); } for &b in &p { let a = self.ob[b - 1].at; let q = [a[0] + 1, a[1], a[2]]; self.ob[b - 1].at = q; self.ob[b - 1].moved += 1; self.ob[b - 1].stuck = true; self.set(q, b as u32); } self.push = p; }
++}
++
++#[derive(Clone, Copy, PartialEq, Debug)]
++struct E { p: Pos, k: K, r: i32, lock: bool, on: bool }
++const C: i32 = 5;
++fn made(n: i32) -> i32 { 4 * n.div_euclid(C) + (n.rem_euclid(C) - 1).max(0) }
++/// All strokes of a cycle. Also the heaviest stroke.
++fn wrong(w: &mut Work, m: &[E], limit: usize) -> (i32, usize) {
++    let (mut bad, mut peak) = (0, 0);
++    for t in 0..C {
++        for i in w.g.used.drain(..) { w.g.cell[i] = 0; } w.ob.clear();
++        for e in m { let at = [e.p[0] + made(t - e.r) - t, e.p[1], e.p[2]]; if ix(at).is_none() { return (9999, 0); } if w.at(at) != 0 { bad += 3 * i32::from(e.on); w.ob.push(Ob { at, k: e.k, copy: e.r, moved: 1, stuck: true }); continue; } w.ob.push(Ob { at, k: e.k, copy: e.r, moved: 0, stuck: false }); let v = w.ob.len() as u32; w.set(at, v); }
++        let fire: Vec<usize> = (0..m.len()).filter(|&i| piston(m[i].k) && (m[i].r - t).rem_euclid(C) == 0).map(|i| i + 1).collect();
++        for &v in &fire { let o = w.ob[v - 1]; let on = i32::from(m[v - 1].on); let face = if o.k == Push { 1 } else { -1 }; let (mut live, mut stays) = (false, false);
++            for up in 0..2 { for d in [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] { if up == 0 && d[0] == face { continue; } let u = w.at([o.at[0] + d[0], o.at[1] + d[1] + up, o.at[2] + d[2]]); if u != 0 && u != HEAD { let b = w.ob[u as usize - 1]; if b.k == Red { live = true; stays |= (b.copy - t).rem_euclid(C) == 0; } } } }
++            bad += on * (i32::from(!live) * 2 + i32::from(stays) * 2); }
++        for &v in &fire { let o = w.ob[v - 1]; let on = i32::from(m[v - 1].on); if o.stuck { bad += 3 * on; continue; }
++            if o.k == Push { let f = [o.at[0] + 1, o.at[1], o.at[2]]; if w.at(f) == 0 { bad += 2 * on; } if w.resolve(f, true, o.at, limit) { if on > 0 { peak = peak.max(w.push.len()); } if w.log.is_some() { let p = w.push.clone(); w.log.as_mut().unwrap().push((t, v - 1, p.iter().map(|i| i - 1).collect())); } w.go(); if w.at(f) == 0 { w.set(f, HEAD); } } else { bad += 4 * on; } }
++            else { let f = [o.at[0] - 1, o.at[1], o.at[2]]; if w.at(f) != 0 { bad += 4 * on; } else { w.set(f, HEAD); } }
++            w.ob[v - 1].stuck = true; }
++        for &v in &fire { let o = w.ob[v - 1]; let on = i32::from(m[v - 1].on); if o.moved > 0 { continue; } let d = if o.k == Push { 1 } else { -1 }; let f = [o.at[0] + d, o.at[1], o.at[2]]; if w.at(f) == HEAD { w.set(f, 0); }
++            if o.k == Pull { let q = [o.at[0] - 2, o.at[1], o.at[2]]; if w.at(q) == 0 { bad += 2 * on; continue; } if w.resolve(q, false, o.at, limit) { if on > 0 { peak = peak.max(w.push.len()); } if w.log.is_some() { let p = w.push.clone(); w.log.as_mut().unwrap().push((t, v - 1, p.iter().map(|i| i - 1).collect())); } w.go(); } else { bad += 4 * on; } } }
++        for (o, e) in w.ob.iter().zip(m) { if !e.on { continue; } let want = i32::from((o.copy - t).rem_euclid(C) != 0); bad += (i32::from(o.moved) - want).abs(); }
++    }
++    (bad, peak)
++}
++fn block(k: K) -> Block { match k { Slime => Block::Slime, Honey => Block::Honey, Red => Block::Redstone, Terra => Block::Terracotta(4), Glass => Block::Glass, Push => Block::Piston { sticky: false, face: 5, extended: false }, Pull => Block::Piston { sticky: true, face: 4, extended: false } } }
++/// In the engine from slot t0 on: right slots (of 20), with the part of the first wrong one.
++fn real(sim: &mut Sim, m: &[E], limit: usize, codes: (u8, u8), t0: i32, slots: i32) -> f64 {
++    let low = m.iter().map(|e| e.p[1]).min().unwrap(); let at = |e: &E| [e.p[0] + made(t0 - e.r), e.p[1] - low + 8, e.p[2]];
++    if sim.start(&Machine { blocks: m.iter().map(|e| (at(e), block(e.k))).collect(), ..Machine::default() }, limit).is_err() { return -1.0; }
++    for e in m.iter().filter(|e| piston(e.k) && (e.r - t0).rem_euclid(C) == 0) { let (code, face) = if e.k == Push { (codes.0, 5) } else { (codes.1, 4) }; if sim.push_event(Event { at: at(e), block: code, data: [0, face] }).is_err() { return -1.0; } }
++    let mut who: HashMap<Pos, usize> = m.iter().enumerate().map(|(i, e)| (at(e), i)).collect(); let mut got = vec![0; m.len()];
++    for t in 0..3 * slots { if sim.tick().is_err() { return f64::from(t / 3); }
++        for s in sim.strokes() { if s.blocks.is_empty() { continue; } let way = if s.extends { s.face } else { s.face ^ 1 }; if way != 5 { return f64::from(t / 3); } let mv: Vec<(Pos, usize)> = s.blocks.iter().filter_map(|p| who.remove(p).map(|i| ([p[0] + 1, p[1], p[2]], i))).collect(); for (p, i) in mv { got[i] += 1; who.insert(p, i); } }
++        if t % 3 == 1 { let ok = m.iter().zip(&got).filter(|(e, g)| made(t0 + t / 3 + 1 - e.r) - made(t0 - e.r) == **g).count(); if ok < m.len() { return f64::from(t / 3) + 0.9 * ok as f64 / m.len() as f64; } } }
++    f64::from(slots)
++}
++fn show(m: &[E]) -> String { m.iter().map(|e| format!("{},{},{}:{}{}{}", e.p[0], e.p[1], e.p[2], match e.k { Slime => 'S', Honey => 'H', Red => 'R', Terra => 'T', Glass => 'G', Push => 'P', Pull => 'Q' }, e.r, if e.lock { "!" } else { "" })).collect::<Vec<_>>().join(" ") }
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect(); let n: i32 = a[0].parse().unwrap(); let limit: usize = a[1].parse().unwrap(); let secs: f64 = a[2].parse().unwrap(); let seed: u64 = a[3].parse().unwrap(); let out = &a[4];
++    let code = |sticky: bool| { let mut s = Sim::new(); let one = Machine { blocks: vec![([0, 0, 0], Block::Piston { sticky, face: 5, extended: false }), ([-1, 0, 0], Block::Redstone)], ..Machine::default() }; s.start(&one, 12).unwrap(); s.update([0, 0, 0]).unwrap(); s.events()[0].block }; let codes = (code(false), code(true));
++    // Pingu's backward4 layer; its slime comes first. Order of the pistons: as they fire.
++    let layer: Vec<(Pos, K)> = vec![([0, 0, 0], Slime), ([-2, 1, 0], Slime), ([-1, 1, 0], Slime), ([0, 1, 0], Slime), ([0, 1, 1], Slime), ([-3, -1, 1], Terra), ([-2, 1, -1], Red), ([0, 2, 1], Red), ([-3, 0, 2], Push), ([3, 3, -3], Push), ([3, 2, -1], Pull), ([1, 3, -1], Push)];
++    // END=rear or front: only that end counts and changes, the rest of the chain is fixed.
++    let end = std::env::var("END").unwrap_or_default(); let near = |r: i32| match end.as_str() { "rear" => r >= n - 6, "front" => r < 6, _ => true };
++    let mut base: Vec<E> = vec![];
++    for r in 0..n { for (i, (p, k)) in layer.iter().enumerate() { base.push(E { p: [p[0] - r + n / 2, p[1] - r + n / 2, p[2] + r - n / 2], k: *k, r, lock: i < 5 || !near(r), on: near(r) }); } }
++    let mut w = Work::new(); println!("{n} layers as they are: wrong {:?}", wrong(&mut w, &base, limit));
++    if a.len() > 5 && a[5] == "map" { w.log = Some(vec![]); wrong(&mut w, &base, limit); let log = w.log.take().unwrap();
++        for (t, v, p) in log { let e = base[v]; if e.r < 5 || e.r > 6 { continue; } let name = ["", "", "", "", "", "", "", "", "b", "N1", "s", "a"][v % 12]; let mut by: std::collections::BTreeMap<i32, Vec<String>> = Default::default(); for i in p { by.entry(base[i].r - e.r).or_default().push(["S", "S", "S", "S", "S", "T", "R", "R", "b", "N1", "s", "a"][i % 12].to_string()); } println!("slot {t}: {name} of layer {} moves {by:?}", e.r); }
++        // What rides on what: neighbours that slime holds, for the pistons and redstone of a middle layer.
++        let find = |p: Pos| base.iter().find(|e| e.p == p); for t in 0..5 { let at = |e: &E| [e.p[0] + made(t - e.r) - t, e.p[1], e.p[2]]; for e in base.iter().filter(|e| e.r == 6 && !sticky(e.k)) { let q = at(e); let mut near = vec![]; for o in base.iter().filter(|o| sticky(o.k)) { let z = at(o); if (0..3).map(|i| (z[i] - q[i]).abs()).sum::<i32>() == 1 { near.push(o.r - 6); } } println!("rest+{} {:?}{:?} touches slime of layers {near:?}", (t - 6).rem_euclid(5), e.k, [e.p[0], e.p[1], e.p[2]]); } } let _ = find; return; }
++    if a.len() > 5 { for r in 0..n { let mut one = base.clone(); for e in &mut one { e.on = e.r == r; } let all = wrong(&mut w, &one, limit); print!("layer {r}: {all:?} "); if all.0 > 0 { for i in 0..base.len() { if base[i].r == r { for e in &mut one { e.on = false; } one[i].on = true; let v = wrong(&mut w, &one, limit).0; if v > 0 { print!("{:?}{:?}:{v} ", base[i].k, layer[i % 12].0); } } } } println!(); } return; }
++    let start = Instant::now(); let best = Mutex::new((i32::MAX, 0.0f64)); let (tried, zero) = (AtomicU64::new(0), AtomicUsize::new(0)); let _ = HashSet::<i32>::new();
++    std::thread::scope(|sc| { for job in 0..std::env::var("JOBS").map_or(6u64, |x| x.parse().unwrap()) { let (base, best, tried, zero) = (&base, &best, &tried, &zero); sc.spawn(move || {
++        let mut x = (seed * 1000 + job + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15); let mut rnd = move |n: usize| { x ^= x << 13; x ^= x >> 7; x ^= x << 17; ((x >> 11) % n as u64) as usize };
++        let mut w = Work::new(); let mut sim = Sim::new(); let kinds = [Slime, Slime, Slime, Red, Red, Terra, Honey, Glass, Push, Pull, Pull];
++        while start.elapsed().as_secs_f64() < secs {
++            let mut m = base.clone(); let mut e = wrong(&mut w, &m, limit).0; let steps = 150_000 + rnd(250_000); let (h0, h1) = (2.0f64, 0.3f64);
++            for step in 0..steps { let heat = h0 * (h1 / h0).powf(step as f64 / steps as f64); let mut c = m.clone();
++                for _ in 0..1 + rnd(2) { let i = rnd(c.len()); let beside = |rnd: &mut dyn FnMut(usize) -> usize, mut q: Pos| { let d = rnd(6); q[d / 2] += if d % 2 == 0 { 1 } else { -1 }; q };
++                    match rnd(12) {
++                    0..=2 => { if !c[i].lock { c[i].p = beside(&mut rnd, c[i].p); } }
++                    3 | 4 => { let j = rnd(c.len()); if !c[i].lock { c[i].p = beside(&mut rnd, c[j].p); } }
++                    5..=7 => { let k = kinds[rnd(kinds.len())]; let r = if sticky(k) || rnd(2) == 0 { c[i].r } else { rnd(5) as i32 }; let p = beside(&mut rnd, c[i].p); if c.len() < base.len() + 14 { let q = E { p, k, r, lock: false, on: true }; let at = rnd(c.len() + 1); c.insert(at, q); } }
++                    8 | 9 => { if !c[i].lock { c.remove(i); } }
++                    10 => { if !c[i].lock { if rnd(2) == 0 { c[i].r = rnd(5) as i32; } else { c[i].k = kinds[rnd(kinds.len())]; } } }
++                    _ => { let j = rnd(c.len()); c.swap(i, j); } } }
++                let v = wrong(&mut w, &c, limit).0; if step % 256 == 0 { tried.fetch_add(256, Relaxed); if start.elapsed().as_secs_f64() > secs { break; } }
++                if v <= e || (rnd(1 << 20) as f64) < (f64::from(e - v) / heat).exp() * (1u64 << 20) as f64 { let better = v < e || v == 0; m = c; e = v;
++                    if better { let mut g = best.lock().unwrap(); if e < g.0 { g.0 = e; println!("{:5.1}s wrong {e}, {} blocks", start.elapsed().as_secs_f64(), m.len()); std::fs::write(format!("{out}.best"), show(&m)).unwrap(); }
++                        if e == 0 { drop(g); zero.fetch_add(1, Relaxed); let peak = wrong(&mut w, &m, limit).1; for t0 in 0..C { let s = real(&mut sim, &m, limit, codes, t0, 20); let mut g = best.lock().unwrap(); if s > g.1 { g.1 = s; println!("{:5.1}s ON PAPER at PL {peak}, engine {s:.2} slots from slot {t0}, {} blocks", start.elapsed().as_secs_f64(), m.len()); use std::io::Write; writeln!(std::fs::OpenOptions::new().create(true).append(true).open(out).unwrap(), "{s:.2} {peak} {t0} {}", show(&m)).unwrap(); } } } } }
++            }
++        }
++    }); } });
++    let last = *best.lock().unwrap(); println!("{n} layers, limit {limit}: {:.1} million tried, least wrong {}, {} work on paper, engine {:.2} slots", tried.load(Relaxed) as f64 / 1e6, last.0, zero.load(Relaxed), last.1);
++}
+diff -ruN a/tools/src/bin/moment.rs b/tools/src/bin/moment.rs
+--- a/tools/src/bin/moment.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/moment.rs	2026-12-28 19:14:09.590220584 +0100
+@@ -0,0 +1,53 @@
++//! LAYOUT..: pistons that find their load too heavy when they are updated at the start of a slot though it is not when they really push: by how much, how many firing
++//! pistons hang on that load, and whether something updates them again after those are out.
++use jsim::{Pos, Sim};
++use slimestone_tools::construct::layout::Layout;
++use std::collections::{BTreeMap, BTreeSet};
++fn main() {
++    let mut sum = BTreeMap::<String, usize>::new();
++    let (mut files, mut any, mut chain) = (0, 0, [0usize; 7]);
++    for f in std::env::args().skip(1) {
++        let l = Layout::read(&std::fs::read_to_string(&f).unwrap()).unwrap();
++        let (w, mut sim, cast, limit) = (&l.world, Sim::new(), l.cast(), l.limit().max(12));
++        files += 1;
++        let pos = |j: usize, t: i32| -> Pos { let (lane, x) = l.pistons[j]; [x + cast[j].at(t), lane.0, lane.1] };
++        let mut bad = false;
++        for t in (0..w.c).step_by(3) {
++            let who = |p: Pos| (0..w.pistons.len()).find(|&j| pos(j, t) == p);
++            // Without a limit: which are the strokes.
++            let mut run = |limit: usize| {
++                if l.snapshot(t).load(&mut sim, [0; 3], limit).is_err() || sim.tick().is_err() { return None; }
++                Some((sim.strokes(), sim.why()))
++            };
++            let (Some(free), Some(tight)) = (run(60), run(limit)) else { continue };
++            for s in free.0.iter().filter(|s| s.extends && !s.blocks.is_empty()) {
++                let Some(j) = who(s.piston) else { continue };
++                if s.blocks.len() > limit { *sum.entry("really over the limit".into()).or_default() += 1; continue; }
++                // Firing pistons in this tick that touch what it moves, at the start.
++                let near: BTreeSet<Pos> = s.blocks.iter().flat_map(|&b| (0..6).map(move |d| jsim::step(b, d))).collect();
++                let hang = (0..w.pistons.len()).filter(|&q| q != j && near.contains(&pos(q, t)) && (cast[q].since(t) == 0)).count();
++                let first = { // the least limit at which it is content at once
++                    (limit..limit + 12).find(|&m| l.snapshot(t).load(&mut sim, [0; 3], m).is_ok() && { let e = sim.events(); e.iter().any(|e| e.at == s.piston) }).map_or(99, |m| m - limit)
++                };
++                let did = tight.0.iter().any(|o| o.piston == s.piston && o.extends);
++                let again = tight.1.iter().any(|c| [c[3], c[4], c[5]] == s.piston && (c[0] == 0 || c[0] == 2));
++                if first == 0 { *sum.entry(format!("fine at once{}", if did { "" } else { ", but does not push" })).or_default() += 1; }
++                else {
++                    *sum.entry(format!("too heavy at first by {first}, hang on it {hang}: {}", if did { "updated again, PUSHES" } else if again { "updated again, still does not push" } else { "NOT updated again" })).or_default() += 1;
++                    if !did { bad = true; }
++                }
++            }
++        }
++        any += usize::from(bad);
++        // How many slots in a row does it do from each start?
++        let mut best = 0;
++        for t in (0..w.c).step_by(3) { for m in 1..=6 { if l.snapshot(t).load(&mut sim, [0; 3], 60).is_err() { break; }
++            let ok = (0..3 * m).all(|_| sim.tick().is_ok());
++            let there: BTreeSet<Pos> = sim.cells().iter().filter(|c| matches!(c.moving.map_or(c.block, |g| g.block), jsim::Block::Piston { extended: false, .. })).map(|c| c.at).collect();
++            if !ok || !(0..w.pistons.len()).all(|j| there.contains(&pos(j, t + 3 * m))) { break; } best = best.max(m as usize); } }
++        chain[best] += 1;
++    }
++    println!("{files} layouts, {any} with a piston that refuses at first and is not told again");
++    println!("most slots in a row that work without a limit (6 = more than a cycle): {chain:?}");
++    for (k, n) in sum { println!("{n:6}  {k}"); }
++}
+diff -ruN a/tools/src/bin/queue.rs b/tools/src/bin/queue.rs
+--- a/tools/src/bin/queue.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/queue.rs	2026-12-28 19:14:09.591220560 +0100
+@@ -0,0 +1,29 @@
++//! LAYOUT..: the order in which the pistons of a slot are told to go out and do it, in a real run from the first start that works.
++use jsim::{step, Pos, Sim};
++use slimestone_tools::construct::layout::Layout;
++fn main() {
++    let most: i32 = std::env::var("SLOTS").ok().and_then(|p| p.parse().ok()).unwrap_or(5);
++    for f in std::env::args().skip(1) {
++        let l = Layout::read(&std::fs::read_to_string(&f).unwrap()).unwrap();
++        let (w, mut sim, cast, pl) = (&l.world, Sim::new(), l.cast(), l.limit().max(12));
++        println!("== {f} PL {pl}");
++        let t0 = (0..w.c).step_by(3).max_by_key(|&t0| { if l.snapshot(t0).load(&mut sim, [0; 3], pl).is_err() { return 0; } (0..60).filter(|_| sim.tick().is_ok() && sim.strokes().iter().any(|s| s.extends && !s.blocks.is_empty())).count() }).unwrap();
++        l.snapshot(t0).load(&mut sim, [0; 3], pl).unwrap();
++        let pos = |j: usize, t: i32| -> Pos { let (lane, x) = l.pistons[j]; [x + cast[j].at(t), lane.0, lane.1] };
++        let name = |p: Pos, t: i32| -> String {
++            for dt in [0, 1, 2, 3, -1] { if let Some(j) = (0..w.pistons.len()).find(|&j| pos(j, t + dt) == p) { return format!("{}{j}", if w.pistons[j].sticky { "s" } else { "p" }); } }
++            for dt in [0, 1, -1] { if let Some(c) = l.cells.iter().find(|c| [c.x + w.segments[c.segment].made(t + dt), c.lane.0, c.lane.1] == p) { return format!("{:?} of {}", c.kind, (b'A' + c.segment as u8) as char).replace("Observer", "Obs"); } }
++            for j in 0..w.pistons.len() { if (0..6).any(|d| step(pos(j, t), d) == p) { return format!("head by {}{j}", if w.pistons[j].sticky { "s" } else { "p" }); } }
++            "?".into()
++        };
++        // Skip a cycle, as the first slots start from outside.
++        for t in t0..t0 + w.c + 3 * most {
++            if sim.tick().is_err() { println!("stops at {t}"); break; }
++            if t < t0 + if std::env::var_os("NOW").is_some() { 0 } else { w.c } - 1 { continue; }
++            let why: Vec<String> = sim.why().iter().map(|c| format!("{}{}<-{}{}", name([c[3], c[4], c[5]], t), ["+", "-", "x"][c[0] as usize], ["?", "out ", "in ", "landing ", "obs "][c[1] as usize], name([c[6], c[7], c[8]], t))).collect();
++            let did: Vec<String> = sim.strokes().iter().map(|s| format!("{}{}{}", name(s.piston, t), if s.extends { "+" } else { "-" }, s.blocks.len())).collect();
++            let should: Vec<String> = (0..w.pistons.len()).filter(|&j| cast[j].since(t) == 0).map(|j| format!("{}{j}>{}", if w.pistons[j].sticky { "s" } else { "p" }, (b'A' + w.pistons[j].victim as u8) as char)).collect();
++            println!("t{:3} ({:2}) should {}\n     strokes {}\n     told {}", t, t.rem_euclid(w.c), should.join(" "), did.join(" "), { let mut o: Vec<String> = vec![]; for x in why { if !o.contains(&x) { o.push(x); } } o.join(", ") });
++        }
++    }
++}
+diff -ruN a/tools/src/bin/why.rs b/tools/src/bin/why.rs
+--- a/tools/src/bin/why.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tools/src/bin/why.rs	2026-12-28 19:14:09.589220609 +0100
+@@ -0,0 +1,77 @@
++//! MACHINE.txt..: what updates every piston when it goes out and in. [--all] also every stroke
++use jsim::{step, Block, Machine, Pos, Sim};
++use std::collections::{BTreeMap, HashMap};
++fn main() {
++    let all = std::env::args().any(|a| a == "--all");
++    let mut sum: BTreeMap<String, usize> = BTreeMap::new();
++    for f in std::env::args().skip(1).filter(|a| !a.starts_with("--")) {
++        let m = Machine::load(&f).expect("machine");
++        let period: i32 = std::env::var("P").ok().and_then(|p| p.parse().ok()).unwrap_or(15);
++        let limit: usize = std::env::var("LIMIT").ok().and_then(|p| p.parse().ok()).unwrap_or(16);
++        let mut sim = Sim::new();
++        sim.start(&m, limit).unwrap();
++        let mut who: HashMap<Pos, usize> = m.blocks.iter().enumerate().map(|(i, b)| (b.0, i)).collect();
++        let mut words = vec![vec![]; m.blocks.len()];
++        // (tick, order, piston, out, front block), and decisions (tick, piston, what, root kind, root id, from id, blk)
++        let (mut strokes, mut calls) = (vec![], vec![]);
++        for t in 0..6 * period {
++            sim.tick().unwrap();
++            let before = who.clone();
++            for s in sim.strokes() {
++                let way = if s.extends { s.face } else { s.face ^ 1 };
++                let ahead = step(s.piston, s.face);
++                let front = who.get(&if s.extends { ahead } else { step(ahead, s.face) }).copied().filter(|_| !s.blocks.is_empty());
++                strokes.push((t, who.get(&s.piston).copied(), s.extends, front, s.blocks.len()));
++                let moved: Vec<(Pos, usize)> = s.blocks.iter().filter_map(|p| who.remove(p).map(|i| (step(*p, way), i))).collect();
++                for (p, i) in moved { if t >= 3 * period { words[i].push((t - 3 * period) % period); } who.insert(p, i); }
++            }
++            let at = |p: Pos| before.get(&p).or(who.get(&p)).copied();
++            let head = |p: Pos| (0..6u8).find_map(|d| { let i = at(step(p, d ^ 1))?; matches!(m.blocks[i].1, Block::Piston { face, .. } if face == d).then_some(i) });
++            for w in sim.why() {
++                let (p, r, g) = ([w[3], w[4], w[5]], [w[6], w[7], w[8]], [w[9], w[10], w[11]]);
++                calls.push((t, at(p), w[0], w[1], at(r).map(|i| (i, false)).or(head(r).map(|i| (i, true))), at(g), w[2], g == p));
++            }
++        }
++        words.iter_mut().for_each(|w| { w.sort(); w.dedup(); });
++        let glue = |i: usize| matches!(m.blocks[i].1, Block::Slime | Block::Honey);
++        let mut segs: Vec<Vec<i32>> = (0..words.len()).filter(|&i| glue(i)).map(|i| words[i].clone()).collect();
++        segs.sort(); segs.dedup();
++        let seg = |i: usize| segs.iter().position(|s| *s == words[i]).map_or("-".into(), |s| ((b'A' + s as u8) as char).to_string());
++        // The segment that a piston moves: of its fronts.
++        let mut moves: HashMap<usize, String> = HashMap::new();
++        for s in &strokes { if let (Some(p), Some(f)) = (s.1, s.3) { if !matches!(m.blocks[f].1, Block::Piston { .. }) { let e = moves.entry(p).or_default(); let n = seg(f); if !e.contains(&n) { e.push_str(&n); } } } }
++        let name = |p: usize| format!("{}{p}>{}", if matches!(m.blocks[p].1, Block::Piston { sticky: true, .. }) { "s" } else { "p" }, moves.get(&p).cloned().unwrap_or("?".into()));
++        println!("== {f}: segments {segs:?}");
++        let from = 4 * period;
++        for (k, s) in strokes.iter().enumerate().filter(|s| (from..from + period).contains(&s.1.0)) {
++            let Some(p) = s.1 else { continue };
++            // Decided since its last stroke, in time for this one.
++            let last = strokes[..k].iter().rev().find(|o| o.1 == s.1).map_or(0, |o| o.0);
++            let want = |w: i32| if s.2 { w == 0 } else { w == 1 };
++            let why: Vec<_> = calls.iter().filter(|c| c.1 == Some(p) && want(c.2) && c.0 >= last && c.0 <= s.0).collect();
++            let same = |o: usize| moves.get(&o) == moves.get(&p);
++            let zero = strokes.iter().any(|o| o.0 == s.0 && o.1 == s.1 && o.2 != s.2);
++            let say = |c: &(i32, Option<usize>, i32, i32, Option<(usize, bool)>, Option<usize>, i32, bool)| {
++                let own = c.4.is_some_and(|r| r.0 == p);
++                let whose = |i: usize| if same(i) { "same segment" } else { "OTHER segment" };
++                match (c.3, c.4) {
++                    (1 | 2, Some(_)) if own => format!("its own stroke {}", if c.3 == 1 { "out" } else { "in" }),
++                    (1, Some((i, _))) => format!("piston goes OUT ({})", whose(i)),
++                    (2, Some((i, _))) => format!("piston comes IN ({})", whose(i)),
++                    (3, _) if own => "it lands itself".into(),
++                    (3, Some((i, true))) => format!("head has LANDED = other piston done extending ({})", whose(i)),
++                    (3, Some((i, _))) if matches!(m.blocks[i].1, Block::Piston { .. }) => "another piston landed (after a ride or retracting)".into(),
++                    (3, Some(_)) => "a block landed".into(),
++                    (4, _) => "observer".into(),
++                    _ => format!("? {} {:?}", c.3, c.4),
++                }
++            };
++            let Some(first) = why.first() else { println!("  t{:2} {} {} nothing seen", s.0 - from, name(p), s.2); continue };
++            let mut ways: Vec<String> = why.iter().map(|c| say(c)).collect(); ways.sort(); ways.dedup();
++            let what = format!("{} {}", if zero { "0-tick" } else { "normal" }, if s.2 { "out" } else { "in " });
++            *sum.entry(format!("{what} | {} [{} gt before]", say(first), s.0 - first.0)).or_default() += 1;
++            if all { println!("  t{:2} {} {what} moves {:2}: first {} ({}) {} gt before; all {ways:?}", s.0 - from, name(p), s.4, say(first), first.4.map_or("?".into(), |r| name(r.0)), s.0 - first.0); }
++        }
++    }
++    for (k, n) in sum { println!("{n:4}  {k}"); }
++}

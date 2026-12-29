@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slimestone · Java Flyer &amp; Graph Viewer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="title">
+      <button id="run-title" type="button" title="Open machine bank (B)">Slimestone</button>
+    </div>
+    <span id="pl-fact" class="fact" title="Push limit">PL <strong>-</strong></span>
+    <span id="speed-fact" class="fact" title="Flying speed"><strong>-</strong> b/s</span>
+    <span id="bank-pl-fact" class="fact" title="Lightest machine in the bank at least as fast"></span>
+    <div class="player">
+      <button id="reset" type="button" aria-label="Reset tick" title="Reset to tick 0 (R)">↺</button>
+      <button id="step-back" type="button" aria-label="Step back" title="Step back (J / ←)">‹</button>
+      <button id="play" type="button" aria-label="Play / pause" title="Play / pause (K / Space)">❚❚</button>
+      <button id="step" type="button" aria-label="Step forward" title="Step forward (L / →)">›</button>
+    </div>
+    <div id="step-counter">gt 0 / 0</div>
+    <span id="status-fact" class="fact"></span>
+    <div class="spacer"></div>
+    <div class="segmented" role="group" aria-label="What to show">
+      <button id="shows-flyer" type="button" aria-pressed="false">Flyer</button>
+      <button id="shows-both" type="button" class="active" aria-pressed="true">Both</button>
+      <button id="shows-graph" type="button" aria-pressed="false">Graph</button>
+    </div>
+    <div class="actions">
+      <button id="toggle-colors" type="button" title="Color blocks &amp; nodes per segment A/B/C… (C)">Node colors</button>
+      <button id="toggle-timing" type="button" title="Show/hide bottom timing table (T)">Timing</button>
+      <button id="open-pareto" type="button" title="Open Push Limit vs Speed Pareto frontier (P)">Pareto</button>
+      <button id="open-bank" type="button" title="Open machine bank (B)">Bank</button>
+      <button id="export-litematic" type="button" title="Download this engine as a Litematica .litematic schematic">.litematic</button>
+      <button id="open-display" type="button" popovertarget="display-menu">Display</button>
+      <button id="toggle-settings" type="button" title="Toggle sidebar (X)">Panel</button>
+      <button id="open-help" type="button" aria-label="Help" title="Help (?)">?</button>
+    </div>
+  </header>
+
+  <main id="page" class="page">
+    <div id="stage" class="stage">
+      <section id="viewport" class="side" aria-label="Flyer 3D view">
+        <div class="view">
+          <canvas id="canvas"></canvas>
+          <div class="hud" id="hud"></div>
+          <div class="key-float" id="key-float"></div>
+          <button id="fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          </button>
+        </div>
+        <div class="strip">
+          <input id="scrub" type="range" min="0" step="0.05" value="0" aria-label="Tick scrubber">
+          <label>Speed
+            <input id="rate" type="range" min="0.5" max="20" step="0.5" value="6" style="width:84px">
+            <span id="rate-label" style="font:11px ui-monospace,monospace;min-width:44px;color:var(--accent)">6 gt/s</span>
+          </label>
+          <button id="cam-reset" type="button" title="Reset camera">Reset cam</button>
+        </div>
+      </section>
+
+      <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize flyer and graph" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+      <section class="side graph-side" aria-label="Carry graph">
+        <div class="view graph">
+          <svg id="board" role="img" aria-label="Carry graph"></svg>
+        </div>
+        <div class="strip">
+          <button id="tidy" type="button" title="Untangle graph layout">Tidy</button>
+          <select id="layout" aria-label="Graph layout">
+            <option value="circle" selected>Circle</option>
+            <option value="camera">Camera</option>
+            <option value="back">Back → Front</option>
+            <option value="up">Back ↑ Front</option>
+          </select>
+          <button id="hold" type="button" aria-pressed="false" title="Lock graph rotation while camera turns">Lock</button>
+          <p id="graph-state"></p>
+        </div>
+      </section>
+    </div>
+
+    <aside id="settings" class="settings" aria-label="Settings">
+      <section>
+        <h2>Graph &amp; Colors</h2>
+        <div class="pairs">
+          <label title="Show movement timing bar inside each graph node"><input id="show-moves" type="checkbox" checked>Moves</label>
+          <label title="Highlight max-load segments with a thick white ring"><input id="show-heaviest" type="checkbox" checked>Heaviest</label>
+          <label title="Show back-to-front x-length badge on each node"><input id="show-length" type="checkbox">Length</label>
+          <label title="Toggle bottom gt-by-gt timing table"><input id="show-timing" type="checkbox" checked>Timing</label>
+        </div>
+        <label title="Color slime/honey blocks and graph nodes by segment A, B, C… instead of Minecraft material colors">
+          <input id="color-per-node" type="checkbox" checked>Color per node (A/B/C…)
+        </label>
+      </section>
+
+      <section>
+        <h2>3D Display</h2>
+        <div class="pairs">
+          <label><input id="show-grid" type="checkbox" checked>Grid</label>
+          <label><input id="show-updaters" type="checkbox" checked>Updaters</label>
+          <label><input id="show-labels" type="checkbox">Node labels</label>
+          <label><input id="show-arrow" type="checkbox" checked>Direction</label>
+        </div>
+        <label class="range"><span>Zoom</span><input id="zoom-slider" type="range" min="0.4" max="3" step="0.05" value="1"><output id="zoom-label">1.0×</output></label>
+      </section>
+
+      <section>
+        <h2>Machine Info</h2>
+        <div id="machine-meta" class="machine-meta"></div>
+        <div id="machine-tags" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+        <div id="machine-note" class="note"></div>
+        <label class="export-ver"><span>Target MC</span><select id="litematic-version" aria-label="Target Minecraft version for .litematic"></select></label>
+        <div class="export-row">
+          <button id="export-litematic-rest" type="button" title="Export resting snapshot as .litematic">Export .litematic</button>
+          <button id="export-litematic-now" type="button" title="Export at current integer game tick">At gt</button>
+        </div>
+        <div id="export-status" class="note" hidden></div>
+      </section>
+
+      <section>
+        <h2>Selected Segment</h2>
+        <div id="seg-info" class="note">Click a node in the graph or press Clear to inspect all segments.</div>
+        <button id="clear-seg" type="button" hidden>Clear highlight</button>
+      </section>
+    </aside>
+  </main>
+
+  <section id="timing-dock" class="timing-dock" aria-label="Timing table">
+    <div class="timing-head">
+      <strong>Timing table</strong>
+      <span id="timing-summary"></span>
+      <span class="spacer"></span>
+      <span>Click a gt header to jump</span>
+      <button id="hide-timing" type="button" style="padding:1px 7px;font-size:11px">Hide</button>
+    </div>
+    <div class="timing-scroll">
+      <table id="timing-table" class="timing"></table>
+    </div>
+  </section>
+
+  <div id="display-menu" popover>
+    <h3>Display</h3>
+    <div class="opts">
+      <label><input type="checkbox" data-mirror="color-per-node">Color per node (A/B/C…)</label>
+      <label><input type="checkbox" data-mirror="show-timing">Timing table</label>
+      <label><input type="checkbox" data-mirror="show-moves">Moves bar in graph</label>
+      <label><input type="checkbox" data-mirror="show-heaviest">Heaviest ring</label>
+      <label><input type="checkbox" data-mirror="show-length">Segment lengths</label>
+      <label><input type="checkbox" data-mirror="show-grid">Floor grid</label>
+      <label><input type="checkbox" data-mirror="show-updaters">Show updaters</label>
+      <label><input type="checkbox" data-mirror="show-labels">Node labels in 3D</label>
+      <label><input type="checkbox" data-mirror="show-arrow">Fly direction arrow</label>
+    </div>
+  </div>
+
+  <dialog id="pareto-dialog" aria-labelledby="pareto-title">
+    <div class="dlg-head">
+      <div class="pareto-title-wrap">
+        <h2 id="pareto-title">Pareto Frontier · Push Limit vs Speed</h2>
+        <span id="pareto-summary" class="pareto-sub"></span>
+      </div>
+      <button class="dlg-close" type="button" data-close="pareto-dialog" aria-label="Close">×</button>
+    </div>
+    <div class="pareto-toolbar">
+      <div id="pareto-filters" class="tag-filters"></div>
+      <div class="spacer"></div>
+      <label class="pareto-lim" title="Hide engines above this push limit (empty = no cap)">Max PL <input id="pareto-max-pl" type="number" min="1" max="500" step="1" value="24" placeholder="All"></label>
+      <label class="pareto-lim" title="Hide engines faster than this (empty = no cap)">Max b/s <input id="pareto-max-spd" type="number" min="0.5" max="20" step="0.5" placeholder="All"></label>
+      <button id="pareto-reset-lim" type="button" title="Show all engines including PL 100">All</button>
+      <label class="pareto-chk"><input id="pareto-flying" type="checkbox" checked>Flying only</label>
+      <label class="pareto-chk"><input id="pareto-dominated" type="checkbox" checked>Show dominated</label>
+      <label class="pareto-chk"><input id="pareto-labels" type="checkbox" checked>Frontier labels</label>
+      <button id="pareto-swap" type="button" title="Swap X and Y axes">Swap axes</button>
+    </div>
+    <div class="pareto-body">
+      <div class="pareto-plot-col">
+        <div class="pareto-plot-wrap">
+          <svg id="pareto-svg" viewBox="0 0 820 500" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="pareto-tip" class="pareto-tip" hidden></div>
+        </div>
+        <div class="pareto-legend">
+          <span><i style="background:#6fe6d4"></i>Ours</span>
+          <span><i style="background:#f5c878"></i>Search</span>
+          <span><i style="background:#4c9be8"></i>Catalog</span>
+          <span><i class="ring"></i>Pareto optimal</span>
+          <span><i class="cur"></i>Current</span>
+          <span class="spacer"></span>
+          <span class="hint">Click a dot to inspect · double-click to view engine</span>
+        </div>
+      </div>
+      <aside class="pareto-side">
+        <div class="pareto-side-sec">
+          <h3 id="pareto-pick-title">Selected Point</h3>
+          <div id="pareto-pick-list" class="pareto-pick-list"></div>
+        </div>
+        <div class="pareto-side-sec pareto-ladder-sec">
+          <h3>Frontier Steps <span id="pareto-step-count"></span></h3>
+          <div id="pareto-ladder" class="pareto-ladder"></div>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="bank-dialog" aria-labelledby="bank-title">
+    <div class="dlg-head">
+      <h2 id="bank-title">Machine Bank</h2>
+      <button class="dlg-close" type="button" data-close="bank-dialog" aria-label="Close">×</button>
+    </div>
+    <div class="bank-body">
+      <div class="bank-side">
+        <input id="bank-find" type="search" placeholder="Find, e.g. FM-1388" aria-label="Search bank">
+        <label style="display:grid;gap:4px;font-size:12px;color:var(--soft)">Sort by
+          <select id="bank-sort">
+            <option value="own">Ours first</option>
+            <option value="pl">Lightest PL first</option>
+            <option value="speed">Fastest (b/s) first</option>
+            <option value="blocks">Fewest blocks</option>
+            <option value="cycle">Shortest cycle</option>
+          </select>
+        </label>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-bottom:6px">Filter tags</div>
+          <div id="bank-tags" class="tag-filters"></div>
+        </div>
+        <div id="bank-count" style="font-size:12px;color:var(--soft)"></div>
+      </div>
+      <div class="bank-main">
+        <div class="bank-chart-wrap">
+          <div class="bank-chart-head">
+            <span>Speed (b/s) vs Push Limit · click a dot to open</span>
+            <span id="chart-hover"></span>
+          </div>
+          <svg id="bank-chart" viewBox="0 0 720 130" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div id="bank-list" class="bank-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dlg-head">
+      <h2 id="help-title">Help &amp; Shortcuts</h2>
+      <button class="dlg-close" type="button" data-close="help-dialog" aria-label="Close">×</button>
+    </div>
+    <div class="help-body">
+      <section>
+        <h3>Camera (3D View)</h3>
+        <dl>
+          <dt><kbd>Drag</kbd></dt><dd>Orbit around the machine</dd>
+          <dt><kbd>Scroll</kbd></dt><dd>Zoom in or out</dd>
+          <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / <kbd>Q</kbd> <kbd>E</kbd></dt><dd>Orbit / pan around</dd>
+          <dt><kbd>R</kbd></dt><dd>Reset camera &amp; tick</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Playback &amp; Toggles</h3>
+        <dl>
+          <dt><kbd>K</kbd> or <kbd>Space</kbd></dt><dd>Play / pause</dd>
+          <dt><kbd>J</kbd> / <kbd>L</kbd> or <kbd>←</kbd> / <kbd>→</kbd></dt><dd>Step backward / forward 1 gt</dd>
+          <dt><kbd>C</kbd></dt><dd>Toggle color per node (A/B/C… vs Minecraft block colors)</dd>
+          <dt><kbd>T</kbd></dt><dd>Toggle timing table at the bottom</dd>
+          <dt><kbd>P</kbd></dt><dd>Open Push Limit vs Speed Pareto frontier plot</dd>
+          <dt><kbd>B</kbd></dt><dd>Open machine bank &amp; speed/PL chart</dd>
+          <dt><kbd>X</kbd></dt><dd>Toggle settings sidebar</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Carry Graph</h3>
+        <dl>
+          <dt>Nodes</dt><dd>Slime/honey segments with their name (A, B, C…) and push load. White ring marks the heaviest segment(s).</dd>
+          <dt>Arrows</dt><dd>Blue arrows push; red arrows pull. Labels show moves per cycle (×N). Hover to focus connected nodes.</dd>
+          <dt>Click node</dt><dd>Highlight that segment in the graph, 3D view, and timing table.</dd>
+          <dt>Drag node</dt><dd>Reposition a node manually; click <strong>Tidy</strong> to reset.</dd>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="./data.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

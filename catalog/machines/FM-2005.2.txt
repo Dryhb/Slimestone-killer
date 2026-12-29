@@ -1,0 +1,61 @@
+0 0 0 piston sticky=0 facing=east extended=0
+2 0 0 piston sticky=1 facing=west extended=0
+3 0 0 piston sticky=1 facing=up extended=0
+4 0 0 observer facing=east powered=0
+5 0 0 observer facing=down powered=0
+6 0 0 piston sticky=0 facing=north extended=0
+7 0 0 observer facing=west powered=0
+8 0 0 piston sticky=1 facing=south extended=0
+9 0 0 observer facing=east powered=0
+10 0 0 piston sticky=1 facing=west extended=0
+11 0 0 piston sticky=1 facing=east extended=0
+13 0 0 piston sticky=0 facing=west extended=0
+0 0 2 piston sticky=0 facing=east extended=0
+2 0 2 piston sticky=1 facing=west extended=0
+3 0 2 piston sticky=1 facing=east extended=0
+4 0 2 observer facing=west powered=0
+5 0 2 piston sticky=1 facing=north extended=0
+6 0 2 observer facing=east powered=0
+7 0 2 piston sticky=0 facing=south extended=0
+8 0 2 observer facing=down powered=0
+9 0 2 observer facing=west powered=0
+10 0 2 piston sticky=1 facing=up extended=0
+11 0 2 piston sticky=1 facing=east extended=0
+13 0 2 piston sticky=0 facing=west extended=0
+0 1 0 piston sticky=0 facing=east extended=0
+2 1 0 piston sticky=1 facing=west extended=0
+3 1 0 observer facing=north powered=0
+4 1 0 piston sticky=1 facing=west extended=0
+5 1 0 piston sticky=1 facing=south extended=0
+6 1 0 observer facing=up powered=0
+7 1 0 observer facing=west powered=0
+8 1 0 observer facing=west powered=0
+9 1 0 piston sticky=1 facing=south extended=0
+10 1 0 observer facing=up powered=0
+11 1 0 piston sticky=1 facing=east extended=0
+13 1 0 piston sticky=0 facing=west extended=0
+1 1 1 redstone_block
+2 1 1 piston sticky=1 facing=west extended=0
+11 1 1 piston sticky=1 facing=east extended=0
+12 1 1 redstone_block
+0 1 2 piston sticky=0 facing=east extended=0
+2 1 2 piston sticky=1 facing=west extended=0
+3 1 2 observer facing=up powered=0
+4 1 2 piston sticky=1 facing=north extended=0
+5 1 2 observer facing=east powered=0
+6 1 2 observer facing=east powered=0
+7 1 2 observer facing=up powered=0
+8 1 2 piston sticky=1 facing=north extended=0
+9 1 2 piston sticky=1 facing=east extended=0
+10 1 2 observer facing=south powered=0
+11 1 2 piston sticky=1 facing=east extended=0
+13 1 2 piston sticky=0 facing=west extended=0
+0 2 1 piston sticky=0 facing=east extended=0
+2 2 1 piston sticky=1 facing=west extended=0
+3 2 1 observer facing=east powered=0
+4 2 1 glass
+10 2 1 observer facing=west powered=0
+11 2 1 piston sticky=1 facing=east extended=0
+13 2 1 piston sticky=0 facing=west extended=0
+update 7 1 2
+at 12 update 7 1 2

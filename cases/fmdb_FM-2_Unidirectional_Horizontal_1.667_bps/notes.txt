@@ -1,0 +1,1 @@
+imported from fmdb FM-2 (https://www.reddit.com/r/Minecraft/comments/24cz6n/simple_easy_to_make_7_block_minecraft_slimeblock). fmdb 26.3 C engine: v=(-1,0,0) T=12.

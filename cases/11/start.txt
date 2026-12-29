@@ -1,0 +1,7 @@
+0 0 0 observer facing=north powered=0
+2 0 0 piston sticky=1 facing=west extended=0
+1 0 1 sandstone
+2 0 1 observer facing=south powered=0
+1 0 2 piston sticky=1 facing=east extended=0
+2 0 2 cyan_glazed_terracotta facing=south
+1 0 3 observer facing=south powered=0

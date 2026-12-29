@@ -1,0 +1,14 @@
+0 0 0 honey_block
+1 0 0 honey_block
+0 0 1 honey_block
+1 0 1 piston sticky=0 facing=north extended=0
+0 0 2 honey_block
+0 0 3 honey_block
+1 0 3 piston sticky=0 facing=north extended=0
+0 0 4 honey_block
+0 0 5 honey_block
+1 0 5 piston sticky=0 facing=north extended=0
+1 1 0 redstone_block
+0 1 3 redstone_block
+0 1 5 observer facing=west powered=0
+update 1 0 3

@@ -1,0 +1,90 @@
+moves	cycle	seed	segments	graph	guess	result	pl	loads	blocks	pistons
+1	10	1	2	A<B 1, B<A 1		no timing				
+1	10	1	3	A<B 1, B<C 1, C<A 1		no timing				
+1	10	1	2	A>B 1, B>A 1		no timing				
+1	10	1	3	A<B 1, B<C 1, C>A 1		no timing				
+1	10	1	3	A<B 1, B>C 1, C>A 1		no timing				
+1	10	1	2	A<B 1, B>A 1	5.00	flies	3	[3, 3]	6	2
+1	10	1	4	A>B 1, B<C 1, C<D 1, D>A 1	4.00	flies	4	[4, 4, 3, 3]	14	4
+1	10	1	4	A>B 1, B>C 1, C>D 1, D>A 1		no timing				
+1	10	1	4	A>B 1, B>C 1, C<D 1, D>A 1		no timing				
+1	10	1	4	A>B 1, B<C 1, C>D 1, D<A 1	4.00	flies	4	[4, 4, 4, 4]	16	4
+1	10	1	4	A<B 1, B<C 1, C<D 1, D<A 1	6.00	too heavy				
+1	10	1	5	A<E 1, B>D 1, C>A 1, D<C 1, E<B 1	6.00	flies	5	[4, 4, 5, 5, 4]	22	5
+1	10	1	5	A>B 1, B<C 1, C<D 1, D>E 1, E>A 1	5.00	flies	5	[4, 5, 3, 4, 2]	18	5
+1	10	1	5	A<E 1, B>D 1, C<A 1, D<C 1, E>B 1	6.00	too heavy				
+1	10	1	4	A<B 1, B<D 1, C<A 1, D>C 1	5.00	flies	5	[4, 3, 4, 5]	16	4
+1	10	1	5	A>E 1, B>D 1, C>A 1, D>C 1, E>B 1	8.00	too heavy				
+1	10	1	5	A<E 1, B<D 1, C<A 1, D<C 1, E<B 1	6.00	too heavy				
+1	10	1	5	A>B 1, B>E 1, C>D 1, D<A 1, E<C 1	5.00	flies	5	[4, 3, 4, 5, 4]	20	5
+1	10	1	5	A<E 1, B<D 1, C>A 1, D<C 1, E<B 1	5.00	flies	6	[5, 6, 3, 6, 2]	22	5
+1	10	1	5	A>B 1, B<C 1, C>D 1, D>E 1, E>A 1	5.00	flies	5	[5, 5, 5, 5, 4]	24	5
+1	10	1	3	A>C 1, B>A 1, C>B 1	7.00	flies	6	[6, 6, 5]	17	3
+1	9	2	2	A>B 1, B>A 1		no timing				
+1	9	2	2	A<B 1, B<A 1		no timing				
+1	9	2	5	A<E 1, B<A 1, C>B 1, D>C 1, E>D 1		no timing				
+1	9	2	3	A<B 1, B<C 1, C>A 1		no timing				
+1	9	2	3	A>B 1, B<C 1, C>A 1		no timing				
+1	9	2	2	A>B 1, B<A 1	4.00	flies	5	[2, 5]	7	2
+1	9	2	3	A<B 1, B<C 1, C<A 1	6.00	flies	7	[6, 7, 6]	19	3
+1	9	2	4	A>B 1, B<D 1, C>A 1, D<C 1	4.00	flies	5	[4, 5, 3, 3]	15	4
+1	9	2	4	A<B 1, B<D 1, C>A 1, D<C 1	6.00	not built				
+1	9	2	4	A>B 1, B>D 1, C>A 1, D>C 1		no timing				
+1	9	2	4	A<B 1, B<C 1, C<D 1, D<A 1	7.00	not built				
+1	9	2	4	A>B 1, B<C 1, C>D 1, D>A 1	6.00	flies	5	[3, 5, 5, 4]	17	4
+1	9	2	4	A<B 1, B>C 1, C<D 1, D>A 1	4.00	flies	5	[4, 4, 5, 4]	17	4
+1	9	2	6	A>F 1, B<E 1, C<D 1, D>B 1, E>A 1, F<C 1	4.00	flies	5	[4, 4, 4, 3, 3, 5]	22	6
+1	9	2	3	A>C 1, B>A 1, C>B 1	6.00	flies	6	[6, 6, 6]	18	3
+1	9	2	5	A>E 1, B<D 1, C>A 1, D>C 1, E>B 1	4.00	flies	5	[4, 5, 5, 5, 4]	23	5
+1	9	2	6	A>F 1, B<E 1, C>D 1, D>B 1, E>A 1, F<C 1	6.00	flies	5	[4, 3, 4, 5, 4, 3]	23	6
+1	9	2	6	A<F 1, B<E 1, C<D 1, D>B 1, E>A 1, F<C 1	4.00	flies	4	[4, 3, 4, 4, 4, 3]	21	6
+1	9	2	6	A>F 1, B>E 1, C<D 1, D>B 1, E<A 1, F<C 1	4.00	flies	5	[4, 4, 3, 3, 5, 4]	23	6
+2	12	3	4	A>B 2, A<D 1, B>C 1, B>D 1, C<A 1, D>A 1, D>C 1		no timing				
+2	12	3	2	A>B 1, A<B 1, B>A 1, B<A 1	9.00	flies	10	[10, 10]	20	4
+2	12	3	2	A<B 2, B>A 2	8.00	flies	10	[8, 10]	18	4
+2	12	3	2	A>B 2, B>A 1, B<A 1	9.00	flies	10	[10, 10]	19	4
+2	12	3	3	A>B 1, B>A 2, B>C 2, C>B 1	10.00	flies	12	[8, 12, 11]	30	6
+2	12	3	3	A>B 1, A>C 1, B>C 1, C>A 2, C>B 1		no timing				
+2	12	3	3	A<B 1, A<C 1, B>A 1, B>C 1, C>A 1, C>B 1	11.00	flies	12	[8, 11, 12]	30	6
+2	12	3	3	A>B 1, B>A 1, B<A 1, B>C 1, B<C 1, C>B 1	12.00	flies	13	[13, 13, 9]	34	6
+2	12	3	3	A<B 1, A>C 1, B>A 1, B>C 1, C>A 1, C>B 1		no timing				
+2	12	3	3	A>B 1, B>A 1, B>C 1, B<C 1, C<A 1, C>B 1		no timing				
+2	12	3	3	A<B 1, A<C 1, B<A 1, B>C 1, C>A 1, C>B 1		no timing				
+2	12	3	4	A>B 2, A>D 1, B>A 2, B>C 1, C>D 1, D>C 1	10.00	flies	12	[10, 12, 10, 11]	42	8
+2	12	3	2	A>B 1, A<B 1, B<A 2	10.00	flies	11	[11, 10]	20	4
+2	12	3	4	A>B 1, A>D 1, B>A 1, B<A 1, C>B 1, C>D 1, D>C 1, D<C 1	10.00	flies	12	[11, 11, 11, 12]	43	8
+2	12	3	2	A>B 2, B>A 2	9.00	flies	10	[10, 9]	19	4
+2	12	3	3	A>B 1, A<B 1, A>C 1, A<C 1, B<A 1, C>A 1	9.00	flies	11	[11, 11, 10]	32	6
+2	12	3	3	A<B 1, B>A 1, B>C 1, B<C 1, C>A 1, C>B 1	9.00	flies	11	[6, 11, 10]	26	6
+2	12	3	3	A>B 1, A>C 2, B<A 1, C>A 1, C>B 1	10.00	flies	11	[11, 7, 10]	27	6
+2	12	3	2	A<B 2, B<A 2	9.00	flies	11	[11, 10]	21	4
+1	10	4	2	A<B 1, B<A 1		no timing				
+1	10	4	2	A>B 1, B>A 1		no timing				
+1	10	4	3	A>C 1, B<A 1, C<B 1		no timing				
+1	10	4	2	A<B 1, B>A 1	5.00	flies	3	[3, 3]	6	2
+1	10	4	3	A>C 1, B>A 1, C>B 1	7.00	too heavy				
+1	10	4	3	A>C 1, B>A 1, C<B 1		no timing				
+1	10	4	3	A<B 1, B<C 1, C<A 1		no timing				
+1	10	4	4	A<B 1, B<D 1, C<A 1, D>C 1	5.00	flies	5	[4, 3, 4, 5]	16	4
+1	10	4	4	A<B 1, B<D 1, C<A 1, D<C 1	6.00	too heavy				
+1	10	4	4	A<B 1, B>D 1, C>A 1, D>C 1		no timing				
+1	10	4	5	A<B 1, B>C 1, C<D 1, D>E 1, E<A 1	6.00	too heavy				
+1	10	4	4	A>B 1, B>D 1, C>A 1, D>C 1		no timing				
+1	10	4	5	A<B 1, B<E 1, C<A 1, D<C 1, E<D 1	6.00	too heavy				
+1	10	4	5	A<B 1, B>D 1, C<E 1, D>C 1, E<A 1	6.00	too heavy				
+1	10	4	4	A>B 1, B<C 1, C>D 1, D<A 1	4.00	flies	4	[4, 4, 4, 4]	16	4
+1	10	4	4	A>D 1, B>A 1, C<B 1, D<C 1	4.00	flies	4	[4, 3, 3, 4]	14	4
+1	10	4	5	A>B 1, B<C 1, C<D 1, D>E 1, E>A 1	5.00	flies	4	[4, 4, 4, 4, 4]	20	5
+1	10	4	5	A>B 1, B>D 1, C>E 1, D<C 1, E<A 1	5.00	flies	5	[4, 5, 4, 4, 4]	21	5
+1	10	4	5	A>B 1, B>D 1, C>E 1, D>C 1, E>A 1	8.00	too heavy				
+1	10	4	5	A<E 1, B<D 1, C>A 1, D<C 1, E<B 1	5.00	flies	6	[5, 6, 3, 6, 2]	22	5
+1	10	4	5	A>B 1, B<C 1, C>D 1, D>E 1, E>A 1	5.00	flies	5	[5, 5, 5, 5, 4]	24	5
+1	9	5	2	A>B 1, B>A 1		no timing				
+1	9	5	2	A<B 1, B<A 1		no timing				
+1	9	5	3	A>B 1, B>C 1, C<A 1		no timing				
+1	9	5	2	A>B 1, B<A 1	4.00	flies	5	[2, 5]	7	2
+1	9	5	4	A>B 1, B<D 1, C>A 1, D<C 1	4.00	flies	5	[4, 5, 3, 3]	15	4
+1	9	5	4	A>B 1, B>C 1, C<D 1, D>A 1	6.00	flies	5	[3, 4, 5, 5]	17	4
+1	9	5	3	A>C 1, B>A 1, C>B 1	6.00	flies	6	[6, 6, 6]	18	3
+1	9	5	6	A>F 1, B>E 1, C<D 1, D>B 1, E<A 1, F<C 1	4.00	flies	5	[4, 4, 3, 3, 5, 4]	23	6
+1	9	5	6	A>F 1, B<E 1, C>D 1, D>B 1, E>A 1, F<C 1	6.00	flies	5	[4, 3, 4, 5, 4, 3]	23	6

@@ -1,0 +1,2583 @@
+118 0 2 piston sticky=0 facing=east extended=0
+120 0 2 glass
+121 0 2 glass
+122 0 2 glass
+123 0 2 glass
+124 0 2 glass
+125 0 2 glass
+126 0 2 glass
+127 0 2 glass
+128 0 2 glass
+129 0 2 observer facing=west powered=0
+130 0 2 piston sticky=0 facing=east extended=0
+132 0 2 glass
+133 0 2 glass
+134 0 2 piston sticky=0 facing=south extended=0
+135 0 2 piston sticky=0 facing=east extended=0
+137 0 2 glass
+138 0 2 redstone_block
+139 0 2 glass
+140 0 2 glass
+141 0 2 cyan_glazed_terracotta facing=west
+142 0 2 cyan_glazed_terracotta facing=east
+143 0 2 cyan_glazed_terracotta facing=east
+144 0 2 observer facing=west powered=0
+145 0 2 piston sticky=0 facing=east extended=0
+147 0 2 piston sticky=0 facing=west extended=0
+148 0 2 observer facing=east powered=0
+149 0 2 cyan_glazed_terracotta facing=west
+150 0 2 cyan_glazed_terracotta facing=west
+151 0 2 cyan_glazed_terracotta facing=north
+152 0 2 glass
+153 0 2 glass
+154 0 2 observer facing=west powered=0
+155 0 2 piston sticky=0 facing=east extended=0
+157 0 2 piston sticky=0 facing=west extended=0
+158 0 2 observer facing=east powered=0
+159 0 2 glass
+160 0 2 piston sticky=0 facing=west extended=0
+162 0 2 piston sticky=0 facing=east extended=0
+164 0 2 iron_trapdoor facing=north half=top open=0 powered=0
+165 0 2 sandstone
+1 0 3 piston sticky=0 facing=south extended=0
+155 0 3 piston sticky=0 facing=east extended=0
+157 0 3 redstone_lamp lit=0
+158 0 3 observer facing=west powered=0
+159 0 3 piston sticky=0 facing=east extended=0
+160 0 3 sandstone
+162 0 3 piston sticky=0 facing=west extended=0
+163 0 3 glass
+164 0 3 observer facing=north powered=0
+2 0 4 piston sticky=0 facing=west extended=0
+3 0 4 cyan_glazed_terracotta facing=south
+16 0 4 observer facing=west powered=0
+17 0 4 cyan_glazed_terracotta facing=east
+120 0 4 piston sticky=0 facing=east extended=0
+122 0 4 glass
+123 0 4 glass
+124 0 4 glass
+125 0 4 glass
+126 0 4 glass
+127 0 4 glass
+128 0 4 cyan_glazed_terracotta facing=north
+129 0 4 cyan_glazed_terracotta facing=north
+130 0 4 cyan_glazed_terracotta facing=north
+131 0 4 glass
+132 0 4 observer facing=west powered=0
+133 0 4 piston sticky=0 facing=east extended=0
+135 0 4 glass
+136 0 4 glass
+137 0 4 glass
+138 0 4 iron_trapdoor facing=north half=top open=0 powered=0
+139 0 4 observer facing=west powered=0
+155 0 4 piston sticky=0 facing=east extended=0
+157 0 4 observer facing=south powered=0
+158 0 4 piston sticky=0 facing=east extended=0
+160 0 4 observer facing=south powered=0
+161 0 4 glass
+162 0 4 glass
+163 0 4 glass
+164 0 4 sandstone
+12 0 5 piston sticky=0 facing=south extended=0
+13 0 5 observer facing=east powered=0
+14 0 5 observer facing=south powered=0
+20 0 5 observer facing=north powered=0
+92 0 5 observer facing=west powered=0
+93 0 5 piston sticky=0 facing=east extended=0
+95 0 5 cyan_glazed_terracotta facing=east
+96 0 5 cyan_glazed_terracotta facing=east
+97 0 5 cyan_glazed_terracotta facing=east
+98 0 5 glass
+99 0 5 glass
+100 0 5 glass
+101 0 5 observer facing=west powered=0
+102 0 5 piston sticky=0 facing=east extended=0
+104 0 5 glass
+105 0 5 glass
+106 0 5 glass
+107 0 5 glass
+108 0 5 observer facing=west powered=0
+109 0 5 piston sticky=0 facing=east extended=0
+111 0 5 glass
+112 0 5 glass
+113 0 5 glass
+114 0 5 glass
+115 0 5 glass
+116 0 5 glass
+117 0 5 glass
+118 0 5 glass
+119 0 5 observer facing=west powered=0
+120 0 5 piston sticky=0 facing=east extended=0
+122 0 5 glass
+123 0 5 glass
+124 0 5 glass
+125 0 5 glass
+126 0 5 glass
+127 0 5 glass
+128 0 5 glass
+129 0 5 glass
+130 0 5 glass
+131 0 5 glass
+132 0 5 observer facing=west powered=0
+133 0 5 piston sticky=0 facing=east extended=0
+135 0 5 glass
+136 0 5 glass
+137 0 5 glass
+138 0 5 cyan_glazed_terracotta facing=north
+139 0 5 observer facing=north powered=0
+142 0 5 observer facing=west powered=0
+143 0 5 piston sticky=0 facing=east extended=0
+145 0 5 observer facing=east powered=0
+146 0 5 iron_trapdoor facing=north half=top open=0 powered=0
+155 0 5 piston sticky=0 facing=east extended=0
+157 0 5 glass
+158 0 5 observer facing=south powered=0
+159 0 5 glass
+160 0 5 iron_trapdoor facing=north half=top open=0 powered=0
+161 0 5 observer facing=west powered=0
+162 0 5 piston sticky=0 facing=east extended=0
+164 0 5 iron_trapdoor facing=east half=top open=0 powered=0
+165 0 5 observer facing=west powered=0
+166 0 5 cyan_glazed_terracotta facing=east
+10 0 6 observer facing=west powered=0
+11 0 6 piston sticky=0 facing=east extended=0
+20 0 6 piston sticky=0 facing=west extended=0
+123 0 6 observer facing=west powered=0
+124 0 6 piston sticky=0 facing=east extended=0
+126 0 6 piston sticky=0 facing=up extended=0
+127 0 6 observer facing=east powered=0
+128 0 6 observer facing=east powered=0
+129 0 6 observer facing=east powered=0
+130 0 6 observer facing=up powered=0
+131 0 6 glass
+132 0 6 observer facing=west powered=0
+133 0 6 piston sticky=0 facing=east extended=0
+135 0 6 glass
+136 0 6 glass
+137 0 6 glass
+138 0 6 observer facing=south powered=0
+139 0 6 cyan_glazed_terracotta facing=south
+142 0 6 observer facing=west powered=0
+143 0 6 piston sticky=0 facing=east extended=0
+145 0 6 observer facing=north powered=0
+146 0 6 observer facing=south powered=0
+155 0 6 piston sticky=0 facing=east extended=0
+157 0 6 glass
+158 0 6 piston sticky=0 facing=east extended=0
+160 0 6 sandstone
+161 0 6 glass
+162 0 6 piston sticky=0 facing=west extended=0
+163 0 6 observer facing=east powered=0
+8 0 7 observer facing=west powered=0
+9 0 7 piston sticky=0 facing=east extended=0
+11 0 7 glass
+31 0 7 piston sticky=0 facing=east extended=0
+32 0 7 piston sticky=1 facing=west extended=0
+33 0 7 glass
+34 0 7 glass
+35 0 7 glass
+36 0 7 piston sticky=1 facing=up extended=0
+37 0 7 sandstone
+103 0 7 observer facing=north powered=0
+109 0 7 piston sticky=0 facing=east extended=0
+111 0 7 glass
+112 0 7 glass
+113 0 7 glass
+114 0 7 glass
+115 0 7 glass
+116 0 7 glass
+117 0 7 glass
+118 0 7 glass
+119 0 7 glass
+120 0 7 glass
+121 0 7 observer facing=west powered=0
+122 0 7 piston sticky=0 facing=east extended=0
+124 0 7 glass
+125 0 7 glass
+126 0 7 glass
+127 0 7 glass
+128 0 7 glass
+129 0 7 glass
+130 0 7 glass
+131 0 7 glass
+132 0 7 observer facing=west powered=0
+133 0 7 piston sticky=0 facing=east extended=0
+135 0 7 glass
+136 0 7 glass
+137 0 7 glass
+138 0 7 observer facing=up powered=0
+139 0 7 glass
+140 0 7 glass
+141 0 7 glass
+142 0 7 observer facing=west powered=0
+143 0 7 piston sticky=0 facing=east extended=0
+145 0 7 piston sticky=0 facing=south extended=0
+146 0 7 observer facing=south powered=0
+8 0 8 piston sticky=0 facing=east extended=0
+9 0 8 piston sticky=1 facing=west extended=0
+10 0 8 observer facing=east powered=0
+11 0 8 glass
+102 0 8 piston sticky=0 facing=up extended=0
+103 0 8 piston sticky=1 facing=west extended=0
+116 0 8 piston sticky=0 facing=east extended=0
+118 0 8 glass
+119 0 8 glass
+120 0 8 observer facing=west powered=0
+121 0 8 piston sticky=0 facing=east extended=0
+123 0 8 sandstone
+124 0 8 observer facing=east powered=0
+125 0 8 redstone_block
+5 0 9 piston sticky=0 facing=east extended=0
+6 0 9 piston sticky=1 facing=west extended=0
+7 0 9 sandstone
+8 0 9 observer facing=east powered=0
+9 0 9 glass
+10 0 9 glass
+11 0 9 glass
+97 0 9 piston sticky=0 facing=east extended=0
+99 0 9 glass
+100 0 9 glass
+101 0 9 glass
+102 0 9 observer facing=south powered=0
+108 0 9 observer facing=west powered=0
+109 0 9 piston sticky=0 facing=east extended=0
+111 0 9 glass
+112 0 9 glass
+113 0 9 glass
+114 0 9 glass
+115 0 9 glass
+116 0 9 glass
+117 0 9 glass
+118 0 9 glass
+119 0 9 glass
+120 0 9 glass
+121 0 9 observer facing=west powered=0
+122 0 9 piston sticky=0 facing=east extended=0
+124 0 9 glass
+125 0 9 glass
+126 0 9 glass
+127 0 9 glass
+128 0 9 glass
+129 0 9 glass
+130 0 9 glass
+131 0 9 glass
+132 0 9 glass
+133 0 9 glass
+134 0 9 observer facing=west powered=0
+135 0 9 piston sticky=0 facing=east extended=0
+137 0 9 glass
+138 0 9 glass
+139 0 9 cyan_glazed_terracotta facing=north
+140 0 9 glass
+141 0 9 glass
+142 0 9 glass
+143 0 9 glass
+144 0 9 glass
+8 0 10 piston sticky=0 facing=east extended=0
+9 0 10 piston sticky=1 facing=west extended=0
+10 0 10 observer facing=east powered=0
+11 0 10 glass
+97 0 10 piston sticky=0 facing=east extended=0
+99 0 10 glass
+100 0 10 glass
+101 0 10 glass
+102 0 10 observer facing=up powered=0
+141 0 10 piston sticky=0 facing=east extended=0
+143 0 10 glass
+144 0 10 glass
+152 0 10 piston sticky=0 facing=east extended=0
+154 0 10 glass
+155 0 10 glass
+156 0 10 glass
+157 0 10 glass
+158 0 10 glass
+159 0 10 observer facing=east powered=0
+160 0 10 iron_trapdoor facing=north half=bottom open=0 powered=0
+161 0 10 glass
+162 0 10 glass
+163 0 10 glass
+164 0 10 glass
+165 0 10 piston sticky=0 facing=up extended=0
+13 0 11 piston sticky=0 facing=west extended=0
+144 0 11 glass
+157 0 11 piston sticky=0 facing=east extended=0
+159 0 11 glass
+160 0 11 observer facing=west powered=0
+161 0 11 piston sticky=0 facing=east extended=0
+163 0 11 glass
+164 0 11 glass
+165 0 11 observer facing=south powered=0
+1 0 12 piston sticky=0 facing=north extended=0
+2 0 12 observer facing=east powered=0
+3 0 12 observer facing=east powered=0
+4 0 12 observer facing=north powered=0
+10 0 12 observer facing=west powered=0
+11 0 12 piston sticky=0 facing=east extended=0
+13 0 12 sandstone
+15 0 12 observer facing=east powered=0
+144 0 12 glass
+160 0 12 piston sticky=0 facing=east extended=0
+162 0 12 glass
+163 0 12 glass
+164 0 12 glass
+165 0 12 observer facing=south powered=0
+146 0 13 piston sticky=1 facing=west extended=0
+146 0 14 piston sticky=1 facing=west extended=0
+157 0 14 piston sticky=0 facing=east extended=0
+159 0 14 glass
+160 0 14 cyan_glazed_terracotta facing=east
+161 0 14 cyan_glazed_terracotta facing=west
+162 0 14 cyan_glazed_terracotta facing=west
+163 0 14 glass
+164 0 14 glass
+165 0 14 piston sticky=0 facing=north extended=0
+163 1 0 piston sticky=0 facing=east extended=0
+164 1 0 piston sticky=1 facing=west extended=0
+165 1 0 observer facing=east powered=0
+166 1 0 glass
+167 1 0 piston sticky=0 facing=east extended=1
+168 1 0 piston_head sticky=0 facing=east short=0
+3 1 1 slime_block
+4 1 1 slime_block
+5 1 1 piston sticky=1 facing=west extended=0
+6 1 1 slime_block
+7 1 1 slime_block
+53 1 1 slime_block
+54 1 1 slime_block
+79 1 1 piston sticky=0 facing=east extended=0
+81 1 1 glass
+82 1 1 observer facing=east powered=0
+83 1 1 piston sticky=0 facing=south extended=0
+84 1 1 observer facing=east powered=0
+85 1 1 observer facing=south powered=0
+118 1 1 piston sticky=0 facing=east extended=0
+120 1 1 glass
+121 1 1 glass
+122 1 1 observer facing=west powered=0
+123 1 1 piston sticky=0 facing=east extended=0
+125 1 1 glass
+126 1 1 glass
+127 1 1 observer facing=west powered=0
+128 1 1 piston sticky=0 facing=east extended=0
+130 1 1 glass
+131 1 1 glass
+132 1 1 glass
+133 1 1 glass
+134 1 1 glass
+135 1 1 glass
+136 1 1 glass
+137 1 1 glass
+138 1 1 glass
+139 1 1 observer facing=west powered=0
+140 1 1 sandstone
+141 1 1 piston sticky=0 facing=east extended=0
+143 1 1 glass
+144 1 1 piston sticky=1 facing=up extended=0
+145 1 1 cyan_glazed_terracotta facing=north
+146 1 1 glass
+147 1 1 observer facing=west powered=0
+148 1 1 piston sticky=0 facing=east extended=0
+150 1 1 slime_block
+1 1 2 observer facing=north powered=0
+3 1 2 slime_block
+4 1 2 observer facing=up powered=0
+5 1 2 observer facing=west powered=0
+12 1 2 slime_block
+13 1 2 piston sticky=1 facing=west extended=0
+14 1 2 slime_block
+15 1 2 slime_block
+16 1 2 slime_block
+17 1 2 slime_block
+18 1 2 slime_block
+19 1 2 slime_block
+20 1 2 slime_block
+21 1 2 slime_block
+22 1 2 slime_block
+23 1 2 slime_block
+24 1 2 piston sticky=1 facing=west extended=0
+25 1 2 observer facing=east powered=0
+49 1 2 observer facing=west powered=0
+50 1 2 piston sticky=0 facing=east extended=0
+52 1 2 piston sticky=0 facing=east extended=0
+53 1 2 glass
+54 1 2 slime_block
+58 1 2 observer facing=down powered=0
+78 1 2 observer facing=west powered=0
+79 1 2 slime_block
+80 1 2 piston sticky=0 facing=east extended=0
+82 1 2 observer facing=north powered=0
+84 1 2 glass
+85 1 2 glass
+86 1 2 glass
+89 1 2 piston sticky=0 facing=west extended=0
+90 1 2 piston sticky=1 facing=west extended=0
+94 1 2 slime_block
+108 1 2 piston sticky=0 facing=east extended=0
+110 1 2 glass
+111 1 2 observer facing=west powered=0
+112 1 2 slime_block
+113 1 2 piston sticky=0 facing=east extended=0
+115 1 2 observer facing=up powered=0
+116 1 2 glass
+117 1 2 observer facing=west powered=0
+118 1 2 slime_block
+119 1 2 piston sticky=0 facing=east extended=0
+121 1 2 cyan_glazed_terracotta facing=north
+122 1 2 cyan_glazed_terracotta facing=north
+123 1 2 cyan_glazed_terracotta facing=north
+124 1 2 glass
+125 1 2 glass
+126 1 2 glass
+127 1 2 glass
+128 1 2 glass
+129 1 2 observer facing=west powered=0
+130 1 2 piston sticky=0 facing=east extended=0
+132 1 2 glass
+133 1 2 glass
+134 1 2 cyan_glazed_terracotta facing=north
+135 1 2 cyan_glazed_terracotta facing=north
+136 1 2 observer facing=east powered=0
+137 1 2 iron_trapdoor facing=east half=bottom open=0 powered=0
+141 1 2 piston sticky=0 facing=east extended=0
+142 1 2 piston sticky=1 facing=west extended=0
+143 1 2 observer facing=east powered=0
+144 1 2 cyan_glazed_terracotta facing=south
+150 1 2 slime_block
+155 1 2 observer facing=north powered=0
+161 1 2 observer facing=west powered=0
+162 1 2 slime_block
+163 1 2 piston sticky=0 facing=east extended=0
+0 1 3 piston sticky=0 facing=south extended=0
+1 1 3 slime_block
+2 1 3 piston sticky=1 facing=west extended=0
+3 1 3 observer facing=east powered=0
+4 1 3 observer facing=east powered=0
+5 1 3 observer facing=north powered=0
+8 1 3 slime_block
+9 1 3 slime_block
+10 1 3 slime_block
+11 1 3 slime_block
+12 1 3 slime_block
+24 1 3 slime_block
+25 1 3 slime_block
+37 1 3 slime_block
+38 1 3 slime_block
+39 1 3 slime_block
+40 1 3 piston sticky=1 facing=west extended=0
+41 1 3 slime_block
+42 1 3 piston sticky=1 facing=west extended=0
+43 1 3 slime_block
+44 1 3 slime_block
+45 1 3 slime_block
+46 1 3 slime_block
+47 1 3 slime_block
+48 1 3 piston sticky=1 facing=west extended=0
+49 1 3 slime_block
+50 1 3 slime_block
+52 1 3 observer facing=south powered=0
+79 1 3 slime_block
+80 1 3 piston sticky=0 facing=east extended=0
+82 1 3 piston sticky=0 facing=east extended=0
+84 1 3 glass
+85 1 3 observer facing=north powered=0
+86 1 3 glass
+87 1 3 glass
+89 1 3 observer facing=south powered=0
+90 1 3 slime_block
+91 1 3 observer facing=west powered=0
+92 1 3 piston sticky=0 facing=east extended=0
+94 1 3 slime_block
+99 1 3 slime_block
+112 1 3 slime_block
+115 1 3 observer facing=north powered=0
+120 1 3 piston sticky=0 facing=east extended=0
+122 1 3 slime_block
+123 1 3 observer facing=west powered=0
+124 1 3 piston sticky=0 facing=east extended=0
+126 1 3 glass
+127 1 3 observer facing=up powered=0
+128 1 3 cyan_glazed_terracotta facing=east
+129 1 3 cyan_glazed_terracotta facing=east
+130 1 3 cyan_glazed_terracotta facing=east
+131 1 3 observer facing=west powered=0
+132 1 3 piston sticky=0 facing=east extended=0
+134 1 3 observer facing=down powered=0
+135 1 3 slime_block
+149 1 3 piston sticky=1 facing=south extended=0
+150 1 3 sandstone
+151 1 3 observer facing=east powered=0
+152 1 3 iron_trapdoor facing=east half=bottom open=0 powered=0
+153 1 3 piston sticky=0 facing=east extended=0
+155 1 3 slime_block
+1 1 4 piston sticky=0 facing=west extended=0
+2 1 4 slime_block
+3 1 4 observer facing=up powered=0
+8 1 4 slime_block
+9 1 4 observer facing=west powered=0
+10 1 4 piston sticky=0 facing=east extended=0
+12 1 4 cyan_glazed_terracotta facing=north
+13 1 4 cyan_glazed_terracotta facing=north
+14 1 4 observer facing=west powered=0
+15 1 4 slime_block
+16 1 4 slime_block
+17 1 4 piston sticky=0 facing=east extended=0
+19 1 4 sandstone
+20 1 4 piston sticky=0 facing=down extended=0
+21 1 4 slime_block
+37 1 4 slime_block
+40 1 4 observer facing=south powered=0
+41 1 4 slime_block
+46 1 4 observer facing=west powered=0
+47 1 4 slime_block
+54 1 4 slime_block
+77 1 4 piston sticky=0 facing=east extended=0
+79 1 4 slime_block
+80 1 4 piston sticky=0 facing=east extended=0
+82 1 4 glass
+83 1 4 glass
+84 1 4 piston sticky=0 facing=east extended=0
+86 1 4 observer facing=north powered=0
+87 1 4 observer facing=west powered=0
+88 1 4 piston sticky=0 facing=north extended=0
+89 1 4 observer facing=west powered=0
+90 1 4 slime_block
+96 1 4 piston sticky=0 facing=east extended=0
+98 1 4 glass
+99 1 4 slime_block
+112 1 4 observer facing=west powered=0
+113 1 4 piston sticky=0 facing=east extended=0
+115 1 4 slime_block
+116 1 4 piston sticky=0 facing=east extended=0
+118 1 4 glass
+119 1 4 observer facing=west powered=0
+120 1 4 slime_block
+121 1 4 cyan_glazed_terracotta facing=west
+122 1 4 cyan_glazed_terracotta facing=west
+123 1 4 cyan_glazed_terracotta facing=north
+124 1 4 observer facing=west powered=0
+125 1 4 piston sticky=0 facing=east extended=0
+127 1 4 observer facing=north powered=0
+128 1 4 glass
+129 1 4 slime_block
+130 1 4 observer facing=south powered=0
+139 1 4 observer facing=north powered=0
+142 1 4 slime_block
+147 1 4 slime_block
+148 1 4 slime_block
+149 1 4 slime_block
+155 1 4 slime_block
+2 1 5 observer facing=west powered=0
+3 1 5 slime_block
+4 1 5 slime_block
+5 1 5 piston sticky=1 facing=west extended=0
+8 1 5 slime_block
+12 1 5 slime_block
+15 1 5 slime_block
+16 1 5 observer facing=east powered=0
+19 1 5 observer facing=south powered=0
+20 1 5 slime_block
+21 1 5 slime_block
+37 1 5 slime_block
+41 1 5 slime_block
+47 1 5 piston sticky=0 facing=east extended=0
+49 1 5 glass
+50 1 5 glass
+51 1 5 glass
+52 1 5 piston sticky=0 facing=north extended=0
+54 1 5 slime_block
+55 1 5 slime_block
+56 1 5 piston sticky=1 facing=west extended=0
+57 1 5 slime_block
+58 1 5 slime_block
+59 1 5 piston sticky=1 facing=west extended=0
+60 1 5 slime_block
+61 1 5 slime_block
+62 1 5 slime_block
+63 1 5 slime_block
+64 1 5 slime_block
+65 1 5 slime_block
+66 1 5 slime_block
+67 1 5 slime_block
+68 1 5 slime_block
+69 1 5 piston sticky=1 facing=west extended=0
+70 1 5 slime_block
+77 1 5 slime_block
+92 1 5 slime_block
+95 1 5 observer facing=west powered=0
+96 1 5 slime_block
+115 1 5 observer facing=south powered=0
+120 1 5 piston sticky=0 facing=east extended=0
+122 1 5 cyan_glazed_terracotta facing=east
+123 1 5 cyan_glazed_terracotta facing=east
+124 1 5 cyan_glazed_terracotta facing=east
+125 1 5 glass
+126 1 5 glass
+127 1 5 sandstone
+129 1 5 observer facing=south powered=0
+130 1 5 observer facing=west powered=0
+131 1 5 piston sticky=0 facing=east extended=0
+133 1 5 glass
+134 1 5 glass
+135 1 5 observer facing=west powered=0
+136 1 5 piston sticky=0 facing=east extended=0
+138 1 5 piston sticky=1 facing=south extended=0
+139 1 5 slime_block
+140 1 5 piston sticky=0 facing=east extended=0
+142 1 5 slime_block
+143 1 5 observer facing=west powered=0
+144 1 5 piston sticky=0 facing=east extended=0
+146 1 5 glass
+147 1 5 slime_block
+155 1 5 slime_block
+3 1 6 slime_block
+5 1 6 observer facing=south powered=0
+7 1 6 observer facing=north powered=0
+8 1 6 piston sticky=0 facing=east extended=0
+10 1 6 slime_block
+12 1 6 sandstone
+13 1 6 piston sticky=0 facing=east extended=0
+15 1 6 cyan_glazed_terracotta facing=west
+16 1 6 cyan_glazed_terracotta facing=west
+17 1 6 piston sticky=0 facing=up extended=0
+20 1 6 slime_block
+36 1 6 piston sticky=0 facing=south extended=0
+37 1 6 slime_block
+41 1 6 slime_block
+50 1 6 piston sticky=0 facing=east extended=0
+52 1 6 sandstone
+57 1 6 observer facing=south powered=0
+58 1 6 slime_block
+70 1 6 slime_block
+77 1 6 slime_block
+78 1 6 observer facing=east powered=0
+92 1 6 slime_block
+93 1 6 piston sticky=0 facing=east extended=0
+95 1 6 slime_block
+96 1 6 slime_block
+97 1 6 cyan_glazed_terracotta facing=north
+98 1 6 cyan_glazed_terracotta facing=north
+99 1 6 cyan_glazed_terracotta facing=north
+100 1 6 observer facing=west powered=0
+101 1 6 piston sticky=0 facing=east extended=0
+103 1 6 slime_block
+104 1 6 observer facing=north powered=0
+106 1 6 observer facing=north powered=0
+109 1 6 observer facing=north powered=0
+111 1 6 observer facing=down powered=0
+112 1 6 piston sticky=0 facing=east extended=0
+114 1 6 glass
+115 1 6 observer facing=up powered=0
+116 1 6 observer facing=west powered=0
+117 1 6 piston sticky=0 facing=east extended=0
+119 1 6 glass
+120 1 6 observer facing=west powered=0
+121 1 6 piston sticky=0 facing=east extended=0
+123 1 6 slime_block
+124 1 6 slime_block
+125 1 6 piston sticky=0 facing=east extended=0
+139 1 6 piston sticky=0 facing=west extended=0
+142 1 6 slime_block
+147 1 6 slime_block
+154 1 6 observer facing=west powered=0
+155 1 6 slime_block
+156 1 6 piston sticky=0 facing=east extended=0
+158 1 6 observer facing=up powered=0
+159 1 6 glass
+160 1 6 observer facing=up powered=0
+2 1 7 slime_block
+3 1 7 slime_block
+7 1 7 slime_block
+8 1 7 slime_block
+10 1 7 piston sticky=0 facing=east extended=0
+12 1 7 glass
+13 1 7 glass
+14 1 7 glass
+15 1 7 glass
+16 1 7 glass
+17 1 7 observer facing=south powered=0
+18 1 7 cyan_glazed_terracotta facing=south
+23 1 7 slime_block
+24 1 7 piston sticky=0 facing=south extended=0
+31 1 7 piston sticky=0 facing=east extended=0
+32 1 7 piston sticky=1 facing=west extended=0
+33 1 7 observer facing=east powered=0
+34 1 7 glass
+35 1 7 glass
+37 1 7 observer facing=up powered=0
+41 1 7 observer facing=north powered=0
+48 1 7 slime_block
+49 1 7 observer facing=west powered=0
+50 1 7 slime_block
+51 1 7 glass
+52 1 7 observer facing=south powered=0
+55 1 7 slime_block
+67 1 7 observer facing=west powered=0
+68 1 7 piston sticky=0 facing=east extended=0
+70 1 7 slime_block
+77 1 7 slime_block
+89 1 7 observer facing=west powered=0
+90 1 7 piston sticky=0 facing=east extended=0
+92 1 7 slime_block
+103 1 7 slime_block
+104 1 7 piston sticky=0 facing=east extended=0
+106 1 7 slime_block
+107 1 7 piston sticky=0 facing=east extended=0
+109 1 7 slime_block
+4 1 8 observer facing=north powered=0
+5 1 8 slime_block
+6 1 8 slime_block
+7 1 8 piston sticky=1 facing=west extended=0
+8 1 8 piston sticky=0 facing=east extended=0
+10 1 8 cyan_glazed_terracotta facing=east
+11 1 8 glass
+12 1 8 piston sticky=0 facing=south extended=0
+13 1 8 observer facing=east powered=0
+14 1 8 observer facing=south powered=0
+15 1 8 glass
+16 1 8 glass
+17 1 8 observer facing=up powered=0
+18 1 8 cyan_glazed_terracotta facing=east
+23 1 8 piston sticky=0 facing=east extended=0
+37 1 8 piston sticky=0 facing=west extended=0
+39 1 8 observer facing=west powered=0
+40 1 8 piston sticky=0 facing=east extended=0
+42 1 8 piston sticky=0 facing=east extended=0
+43 1 8 slime_block
+44 1 8 observer facing=north powered=0
+46 1 8 piston sticky=0 facing=east extended=0
+48 1 8 slime_block
+55 1 8 slime_block
+56 1 8 observer facing=east powered=0
+67 1 8 slime_block
+77 1 8 observer facing=west powered=0
+78 1 8 piston sticky=0 facing=east extended=0
+80 1 8 slime_block
+89 1 8 slime_block
+103 1 8 slime_block
+106 1 8 slime_block
+115 1 8 observer facing=west powered=0
+116 1 8 slime_block
+117 1 8 piston sticky=0 facing=east extended=0
+119 1 8 glass
+120 1 8 observer facing=west powered=0
+121 1 8 piston sticky=0 facing=east extended=0
+123 1 8 piston sticky=0 facing=east extended=0
+125 1 8 piston sticky=0 facing=east extended=1
+126 1 8 piston_head sticky=0 facing=east short=0
+127 1 8 observer facing=west powered=0
+128 1 8 slime_block
+129 1 8 slime_block
+130 1 8 piston sticky=1 facing=west extended=0
+131 1 8 slime_block
+132 1 8 observer facing=east powered=0
+133 1 8 slime_block
+134 1 8 piston sticky=1 facing=east extended=0
+136 1 8 slime_block
+137 1 8 slime_block
+6 1 9 observer facing=west powered=0
+7 1 9 piston sticky=0 facing=east extended=0
+9 1 9 glass
+10 1 9 observer facing=west powered=0
+11 1 9 piston sticky=0 facing=east extended=0
+25 1 9 piston sticky=0 facing=west extended=0
+37 1 9 slime_block
+38 1 9 piston sticky=1 facing=west extended=0
+39 1 9 slime_block
+40 1 9 slime_block
+41 1 9 piston sticky=1 facing=west extended=0
+42 1 9 slime_block
+43 1 9 slime_block
+44 1 9 piston sticky=0 facing=east extended=0
+46 1 9 slime_block
+49 1 9 observer facing=west powered=0
+50 1 9 piston sticky=0 facing=east extended=0
+52 1 9 piston sticky=0 facing=north extended=0
+53 1 9 slime_block
+54 1 9 slime_block
+55 1 9 slime_block
+67 1 9 slime_block
+68 1 9 observer facing=east powered=0
+80 1 9 slime_block
+81 1 9 observer facing=north powered=0
+88 1 9 observer facing=west powered=0
+89 1 9 slime_block
+96 1 9 observer facing=west powered=0
+97 1 9 slime_block
+98 1 9 piston sticky=0 facing=east extended=0
+100 1 9 glass
+101 1 9 glass
+106 1 9 piston sticky=0 facing=east extended=0
+108 1 9 slime_block
+128 1 9 piston sticky=0 facing=east extended=0
+129 1 9 observer facing=south powered=0
+131 1 9 piston sticky=0 facing=west extended=0
+13 1 10 piston sticky=0 facing=west extended=0
+14 1 10 observer facing=down powered=0
+15 1 10 piston sticky=0 facing=east extended=0
+16 1 10 glass
+17 1 10 glass
+18 1 10 piston sticky=0 facing=north extended=0
+19 1 10 glass
+20 1 10 sandstone
+21 1 10 glass
+23 1 10 piston sticky=0 facing=west extended=0
+25 1 10 slime_block
+26 1 10 observer facing=west powered=0
+27 1 10 piston sticky=0 facing=east extended=0
+29 1 10 glass
+30 1 10 sandstone
+31 1 10 cyan_glazed_terracotta facing=east
+32 1 10 observer facing=west powered=0
+33 1 10 sandstone
+46 1 10 slime_block
+47 1 10 piston sticky=0 facing=east extended=0
+49 1 10 slime_block
+50 1 10 piston sticky=0 facing=east extended=0
+52 1 10 sandstone
+67 1 10 slime_block
+76 1 10 observer facing=north powered=0
+77 1 10 slime_block
+78 1 10 slime_block
+79 1 10 piston sticky=1 facing=west extended=0
+80 1 10 slime_block
+81 1 10 piston sticky=0 facing=east extended=0
+83 1 10 glass
+84 1 10 glass
+85 1 10 glass
+86 1 10 observer facing=west powered=0
+87 1 10 piston sticky=0 facing=east extended=0
+89 1 10 slime_block
+96 1 10 observer facing=west powered=0
+97 1 10 slime_block
+98 1 10 piston sticky=0 facing=east extended=0
+100 1 10 glass
+101 1 10 glass
+108 1 10 observer facing=west powered=0
+109 1 10 piston sticky=0 facing=east extended=0
+111 1 10 slime_block
+112 1 10 piston sticky=0 facing=east extended=0
+114 1 10 piston sticky=0 facing=south extended=0
+115 1 10 observer facing=east powered=0
+116 1 10 observer facing=south powered=0
+124 1 10 observer facing=down powered=0
+125 1 10 piston sticky=0 facing=east extended=0
+137 1 10 piston sticky=0 facing=west extended=0
+138 1 10 piston sticky=0 facing=north extended=0
+139 1 10 slime_block
+140 1 10 piston sticky=1 facing=west extended=0
+141 1 10 slime_block
+142 1 10 observer facing=east powered=0
+151 1 10 observer facing=west powered=0
+152 1 10 slime_block
+153 1 10 piston sticky=0 facing=east extended=0
+155 1 10 glass
+156 1 10 cyan_glazed_terracotta facing=north
+157 1 10 cyan_glazed_terracotta facing=north
+158 1 10 cyan_glazed_terracotta facing=north
+159 1 10 observer facing=down powered=0
+160 1 10 sandstone
+161 1 10 observer facing=east powered=0
+162 1 10 redstone_lamp lit=0
+166 1 10 observer facing=west powered=0
+167 1 10 sandstone
+168 1 10 piston sticky=1 facing=north extended=0
+0 1 11 piston sticky=0 facing=north extended=0
+1 1 11 piston sticky=1 facing=west extended=0
+10 1 11 observer facing=west powered=0
+11 1 11 piston sticky=0 facing=east extended=0
+13 1 11 slime_block
+21 1 11 piston sticky=0 facing=east extended=0
+22 1 11 cyan_glazed_terracotta facing=south
+23 1 11 observer facing=down powered=0
+24 1 11 cyan_glazed_terracotta facing=east
+25 1 11 cyan_glazed_terracotta facing=west
+26 1 11 cyan_glazed_terracotta facing=east
+27 1 11 cyan_glazed_terracotta facing=north
+28 1 11 cyan_glazed_terracotta facing=east
+29 1 11 observer facing=south powered=0
+30 1 11 cyan_glazed_terracotta facing=north
+32 1 11 piston sticky=0 facing=west extended=0
+33 1 11 piston sticky=0 facing=east extended=0
+35 1 11 piston sticky=0 facing=east extended=0
+36 1 11 cyan_glazed_terracotta facing=north
+37 1 11 cyan_glazed_terracotta facing=east
+38 1 11 cyan_glazed_terracotta facing=east
+39 1 11 cyan_glazed_terracotta facing=east
+40 1 11 cyan_glazed_terracotta facing=east
+41 1 11 observer facing=north powered=0
+46 1 11 slime_block
+47 1 11 observer facing=east powered=0
+49 1 11 glass
+50 1 11 glass
+51 1 11 glass
+52 1 11 observer facing=south powered=0
+67 1 11 slime_block
+68 1 11 piston sticky=1 facing=west extended=0
+69 1 11 slime_block
+70 1 11 slime_block
+71 1 11 slime_block
+72 1 11 slime_block
+73 1 11 slime_block
+74 1 11 slime_block
+75 1 11 slime_block
+76 1 11 piston sticky=1 facing=west extended=0
+77 1 11 slime_block
+89 1 11 observer facing=west powered=0
+90 1 11 piston sticky=0 facing=east extended=0
+92 1 11 glass
+93 1 11 slime_block
+94 1 11 observer facing=west powered=0
+95 1 11 piston sticky=0 facing=east extended=0
+97 1 11 slime_block
+100 1 11 glass
+101 1 11 glass
+111 1 11 glass
+112 1 11 observer facing=west powered=0
+113 1 11 piston sticky=0 facing=east extended=0
+127 1 11 piston sticky=0 facing=west extended=0
+128 1 11 observer facing=north powered=0
+136 1 11 piston sticky=1 facing=north extended=0
+137 1 11 slime_block
+139 1 11 slime_block
+140 1 11 cyan_glazed_terracotta facing=north
+141 1 11 slime_block
+144 1 11 slime_block
+152 1 11 slime_block
+157 1 11 slime_block
+158 1 11 observer facing=east powered=0
+160 1 11 glass
+161 1 11 glass
+162 1 11 observer facing=west powered=0
+163 1 11 piston sticky=0 facing=east extended=0
+165 1 11 observer facing=up powered=0
+166 1 11 slime_block
+167 1 11 slime_block
+168 1 11 slime_block
+1 1 12 slime_block
+3 1 12 slime_block
+4 1 12 slime_block
+10 1 12 slime_block
+11 1 12 slime_block
+15 1 12 slime_block
+19 1 12 piston sticky=0 facing=east extended=0
+21 1 12 slime_block
+31 1 12 slime_block
+32 1 12 slime_block
+33 1 12 slime_block
+34 1 12 slime_block
+35 1 12 piston sticky=1 facing=west extended=0
+36 1 12 slime_block
+40 1 12 piston sticky=0 facing=east extended=0
+42 1 12 piston sticky=0 facing=east extended=0
+43 1 12 cyan_glazed_terracotta facing=east
+44 1 12 cyan_glazed_terracotta facing=north
+45 1 12 cyan_glazed_terracotta facing=east
+46 1 12 cyan_glazed_terracotta facing=east
+47 1 12 cyan_glazed_terracotta facing=east
+48 1 12 cyan_glazed_terracotta facing=east
+49 1 12 cyan_glazed_terracotta facing=east
+50 1 12 cyan_glazed_terracotta facing=east
+51 1 12 cyan_glazed_terracotta facing=south
+77 1 12 slime_block
+93 1 12 slime_block
+100 1 12 slime_block
+101 1 12 piston sticky=0 facing=east extended=0
+115 1 12 piston sticky=0 facing=west extended=0
+120 1 12 piston sticky=0 facing=east extended=0
+122 1 12 glass
+123 1 12 observer facing=west powered=0
+124 1 12 piston sticky=0 facing=east extended=0
+126 1 12 piston sticky=1 facing=north extended=0
+127 1 12 slime_block
+128 1 12 sandstone
+129 1 12 observer facing=east powered=0
+130 1 12 observer facing=up powered=0
+135 1 12 observer facing=down powered=0
+136 1 12 slime_block
+139 1 12 observer facing=west powered=0
+141 1 12 slime_block
+142 1 12 piston sticky=0 facing=east extended=0
+144 1 12 slime_block
+154 1 12 observer facing=west powered=0
+155 1 12 piston sticky=0 facing=east extended=0
+157 1 12 slime_block
+158 1 12 piston sticky=0 facing=east extended=0
+160 1 12 slime_block
+161 1 12 cyan_glazed_terracotta facing=east
+162 1 12 observer facing=west powered=0
+163 1 12 piston sticky=0 facing=east extended=0
+165 1 12 cyan_glazed_terracotta facing=east
+166 1 12 observer facing=north powered=0
+1 1 13 slime_block
+2 1 13 piston sticky=1 facing=west extended=0
+8 1 13 piston sticky=0 facing=east extended=0
+10 1 13 slime_block
+12 1 13 observer facing=down powered=0
+18 1 13 observer facing=west powered=0
+19 1 13 slime_block
+21 1 13 observer facing=south powered=0
+27 1 13 slime_block
+28 1 13 piston sticky=1 facing=west extended=0
+29 1 13 slime_block
+30 1 13 slime_block
+31 1 13 piston sticky=1 facing=west extended=0
+32 1 13 observer facing=east powered=0
+35 1 13 observer facing=south powered=0
+36 1 13 slime_block
+37 1 13 piston sticky=1 facing=west extended=0
+38 1 13 slime_block
+39 1 13 slime_block
+40 1 13 slime_block
+93 1 13 glass
+94 1 13 cyan_glazed_terracotta facing=south
+95 1 13 cyan_glazed_terracotta facing=west
+96 1 13 cyan_glazed_terracotta facing=west
+97 1 13 observer facing=west powered=0
+98 1 13 piston sticky=0 facing=east extended=0
+100 1 13 slime_block
+102 1 13 piston sticky=0 facing=north extended=0
+103 1 13 observer facing=east powered=0
+104 1 13 observer facing=north powered=0
+112 1 13 observer facing=west powered=0
+113 1 13 piston sticky=0 facing=east extended=0
+122 1 13 piston sticky=0 facing=west extended=0
+123 1 13 observer facing=east powered=0
+124 1 13 observer facing=east powered=0
+125 1 13 observer facing=south powered=0
+126 1 13 cyan_glazed_terracotta facing=south
+127 1 13 observer facing=east powered=0
+128 1 13 iron_trapdoor facing=south half=top open=0 powered=0
+132 1 13 piston sticky=0 facing=east extended=0
+134 1 13 slime_block
+139 1 13 observer facing=west powered=0
+140 1 13 slime_block
+141 1 13 slime_block
+142 1 13 piston sticky=1 facing=west extended=0
+145 1 13 observer facing=down powered=0
+146 1 13 slime_block
+147 1 13 observer facing=east powered=0
+157 1 13 slime_block
+160 1 13 observer facing=south powered=0
+168 1 13 piston sticky=1 facing=north extended=0
+2 1 14 slime_block
+3 1 14 observer facing=east powered=0
+7 1 14 observer facing=west powered=0
+8 1 14 slime_block
+19 1 14 slime_block
+21 1 14 glass
+23 1 14 observer facing=north powered=0
+29 1 14 glass
+30 1 14 iron_trapdoor facing=north half=top open=0 powered=0
+31 1 14 observer facing=west powered=0
+32 1 14 cyan_glazed_terracotta facing=east
+38 1 14 observer facing=south powered=0
+40 1 14 observer facing=south powered=0
+100 1 14 piston sticky=0 facing=east extended=0
+102 1 14 slime_block
+103 1 14 glass
+104 1 14 glass
+105 1 14 glass
+106 1 14 glass
+107 1 14 observer facing=west powered=0
+108 1 14 slime_block
+112 1 14 piston sticky=0 facing=east extended=0
+114 1 14 piston sticky=0 facing=north extended=0
+115 1 14 observer facing=east powered=0
+116 1 14 observer facing=north powered=0
+117 1 14 glass
+118 1 14 glass
+119 1 14 observer facing=west powered=0
+120 1 14 piston sticky=0 facing=east extended=0
+134 1 14 piston sticky=0 facing=west extended=0
+135 1 14 observer facing=east powered=0
+136 1 14 observer facing=east powered=0
+137 1 14 observer facing=south powered=0
+142 1 14 piston sticky=0 facing=east extended=0
+144 1 14 glass
+145 1 14 observer facing=down powered=0
+146 1 14 slime_block
+151 1 14 glass
+152 1 14 slime_block
+156 1 14 observer facing=west powered=0
+157 1 14 slime_block
+158 1 14 piston sticky=0 facing=east extended=0
+160 1 14 glass
+161 1 14 slime_block
+166 1 14 redstone_lamp lit=0
+167 1 14 observer facing=west powered=0
+168 1 14 slime_block
+1 1 15 slime_block
+23 1 15 piston sticky=0 facing=east extended=0
+25 1 15 piston sticky=0 facing=east extended=0
+26 1 15 observer facing=north powered=0
+27 1 15 cyan_glazed_terracotta facing=east
+28 1 15 observer facing=west powered=0
+29 1 15 cyan_glazed_terracotta facing=east
+30 1 15 cyan_glazed_terracotta facing=east
+32 1 15 piston sticky=0 facing=west extended=0
+33 1 15 slime_block
+108 1 15 piston sticky=0 facing=east extended=0
+110 1 15 glass
+111 1 15 observer facing=west powered=0
+112 1 15 piston sticky=0 facing=east extended=0
+114 1 15 glass
+115 1 15 glass
+116 1 15 glass
+117 1 15 glass
+118 1 15 observer facing=west powered=0
+119 1 15 piston sticky=0 facing=east extended=0
+121 1 15 piston sticky=0 facing=north extended=0
+122 1 15 observer facing=east powered=0
+123 1 15 observer facing=north powered=0
+124 1 15 glass
+125 1 15 observer facing=west powered=0
+126 1 15 piston sticky=0 facing=east extended=0
+128 1 15 glass
+129 1 15 glass
+130 1 15 glass
+131 1 15 observer facing=west powered=0
+132 1 15 piston sticky=0 facing=east extended=0
+146 1 15 piston sticky=0 facing=west extended=0
+152 1 15 slime_block
+168 1 15 piston sticky=1 facing=south extended=0
+1 1 16 piston sticky=0 facing=east extended=0
+3 1 16 observer facing=west powered=0
+4 1 16 piston sticky=0 facing=east extended=0
+6 1 16 observer facing=west powered=0
+7 1 16 sandstone
+8 1 16 iron_trapdoor facing=east half=top open=0 powered=0
+9 1 16 observer facing=west powered=0
+10 1 16 sandstone
+11 1 16 iron_trapdoor facing=east half=top open=0 powered=0
+12 1 16 observer facing=west powered=0
+13 1 16 sandstone
+14 1 16 piston sticky=0 facing=east extended=0
+15 1 16 cyan_glazed_terracotta facing=east
+16 1 16 cyan_glazed_terracotta facing=east
+17 1 16 cyan_glazed_terracotta facing=east
+18 1 16 cyan_glazed_terracotta facing=east
+19 1 16 cyan_glazed_terracotta facing=east
+20 1 16 cyan_glazed_terracotta facing=east
+21 1 16 cyan_glazed_terracotta facing=east
+22 1 16 cyan_glazed_terracotta facing=east
+23 1 16 observer facing=west powered=0
+24 1 16 cyan_glazed_terracotta facing=east
+25 1 16 cyan_glazed_terracotta facing=east
+27 1 16 piston sticky=0 facing=west extended=0
+124 1 16 piston sticky=0 facing=east extended=0
+125 1 16 piston sticky=1 facing=west extended=0
+126 1 16 observer facing=east powered=0
+127 1 16 glass
+128 1 16 glass
+129 1 16 glass
+130 1 16 glass
+131 1 16 glass
+132 1 16 glass
+133 1 16 piston sticky=0 facing=north extended=0
+134 1 16 observer facing=east powered=0
+135 1 16 observer facing=north powered=0
+152 1 16 piston sticky=0 facing=east extended=0
+154 1 16 glass
+155 1 16 glass
+156 1 16 glass
+157 1 16 glass
+158 1 16 glass
+159 1 16 glass
+160 1 16 observer facing=west powered=0
+161 1 16 piston sticky=0 facing=east extended=0
+163 1 16 glass
+164 1 16 glass
+165 1 16 piston sticky=0 facing=east extended=0
+167 1 16 piston sticky=0 facing=east extended=1
+168 1 16 piston_head sticky=0 facing=east short=0
+129 2 0 piston sticky=0 facing=east extended=0
+130 2 0 piston sticky=1 facing=west extended=0
+131 2 0 observer facing=east powered=0
+132 2 0 glass
+133 2 0 piston sticky=0 facing=south extended=0
+134 2 0 observer facing=east powered=0
+135 2 0 observer facing=south powered=0
+157 2 0 piston sticky=0 facing=east extended=0
+159 2 0 glass
+160 2 0 glass
+161 2 0 observer facing=west powered=0
+162 2 0 sandstone
+163 2 0 glass
+164 2 0 glass
+165 2 0 glass
+166 2 0 glass
+167 2 0 glass
+168 2 0 redstone_block
+7 2 1 slime_block
+8 2 1 slime_block
+9 2 1 piston sticky=1 facing=west extended=0
+10 2 1 slime_block
+11 2 1 slime_block
+12 2 1 slime_block
+13 2 1 slime_block
+14 2 1 piston sticky=1 facing=west extended=0
+15 2 1 slime_block
+16 2 1 slime_block
+17 2 1 slime_block
+18 2 1 slime_block
+19 2 1 slime_block
+20 2 1 slime_block
+21 2 1 slime_block
+22 2 1 slime_block
+23 2 1 slime_block
+24 2 1 piston sticky=1 facing=west extended=0
+25 2 1 slime_block
+26 2 1 slime_block
+27 2 1 slime_block
+28 2 1 slime_block
+29 2 1 slime_block
+30 2 1 slime_block
+31 2 1 slime_block
+32 2 1 slime_block
+33 2 1 slime_block
+34 2 1 slime_block
+35 2 1 piston sticky=1 facing=west extended=0
+36 2 1 slime_block
+37 2 1 slime_block
+38 2 1 slime_block
+39 2 1 slime_block
+40 2 1 slime_block
+41 2 1 slime_block
+42 2 1 piston sticky=1 facing=west extended=0
+43 2 1 slime_block
+44 2 1 slime_block
+45 2 1 slime_block
+46 2 1 slime_block
+47 2 1 slime_block
+48 2 1 slime_block
+49 2 1 slime_block
+50 2 1 piston sticky=1 facing=west extended=0
+51 2 1 slime_block
+52 2 1 slime_block
+53 2 1 slime_block
+58 2 1 slime_block
+59 2 1 observer facing=east powered=0
+60 2 1 iron_trapdoor facing=north half=bottom open=0 powered=0
+63 2 1 observer facing=west powered=0
+64 2 1 piston sticky=0 facing=east extended=0
+66 2 1 observer facing=east powered=0
+67 2 1 piston sticky=0 facing=south extended=0
+68 2 1 observer facing=east powered=0
+69 2 1 observer facing=south powered=0
+108 2 1 piston sticky=0 facing=east extended=0
+110 2 1 glass
+111 2 1 observer facing=west powered=0
+112 2 1 piston sticky=0 facing=east extended=0
+114 2 1 glass
+115 2 1 glass
+116 2 1 glass
+117 2 1 glass
+118 2 1 observer facing=west powered=0
+119 2 1 piston sticky=0 facing=east extended=0
+121 2 1 piston sticky=0 facing=south extended=0
+122 2 1 observer facing=east powered=0
+123 2 1 observer facing=south powered=0
+124 2 1 glass
+125 2 1 observer facing=west powered=0
+126 2 1 piston sticky=0 facing=east extended=0
+128 2 1 observer facing=south powered=0
+129 2 1 glass
+130 2 1 glass
+131 2 1 observer facing=west powered=0
+132 2 1 piston sticky=0 facing=east extended=0
+145 2 1 piston sticky=0 facing=west extended=0
+150 2 1 piston sticky=0 facing=east extended=0
+152 2 1 glass
+153 2 1 observer facing=west powered=0
+154 2 1 slime_block
+156 2 1 observer facing=west powered=0
+157 2 1 slime_block
+158 2 1 piston sticky=0 facing=east extended=0
+160 2 1 glass
+161 2 1 glass
+162 2 1 cyan_glazed_terracotta facing=east
+163 2 1 observer facing=east powered=0
+164 2 1 iron_trapdoor facing=south half=bottom open=0 powered=0
+1 2 2 observer facing=north powered=0
+3 2 2 slime_block
+4 2 2 iron_trapdoor facing=north half=top open=0 powered=0
+5 2 2 observer facing=south powered=0
+6 2 2 slime_block
+7 2 2 piston sticky=1 facing=west extended=0
+14 2 2 observer facing=east powered=0
+56 2 2 piston sticky=0 facing=east extended=0
+58 2 2 slime_block
+59 2 2 cyan_glazed_terracotta facing=south
+60 2 2 observer facing=north powered=0
+63 2 2 slime_block
+64 2 2 piston sticky=0 facing=east extended=0
+66 2 2 observer facing=north powered=0
+68 2 2 glass
+69 2 2 glass
+70 2 2 glass
+73 2 2 piston sticky=0 facing=west extended=0
+74 2 2 piston sticky=1 facing=west extended=0
+94 2 2 slime_block
+99 2 2 observer facing=west powered=0
+100 2 2 piston sticky=0 facing=east extended=0
+102 2 2 slime_block
+103 2 2 glass
+104 2 2 glass
+105 2 2 glass
+106 2 2 glass
+107 2 2 observer facing=west powered=0
+108 2 2 slime_block
+112 2 2 piston sticky=0 facing=east extended=0
+114 2 2 piston sticky=0 facing=south extended=0
+115 2 2 observer facing=east powered=0
+116 2 2 observer facing=south powered=0
+117 2 2 cyan_glazed_terracotta facing=north
+118 2 2 cyan_glazed_terracotta facing=north
+119 2 2 observer facing=west powered=0
+120 2 2 piston sticky=0 facing=east extended=0
+134 2 2 piston sticky=0 facing=west extended=0
+135 2 2 observer facing=east powered=0
+136 2 2 observer facing=east powered=0
+137 2 2 observer facing=north powered=0
+139 2 2 observer facing=down powered=0
+144 2 2 observer facing=up powered=0
+145 2 2 slime_block
+149 2 2 observer facing=west powered=0
+150 2 2 slime_block
+153 2 2 observer facing=north powered=0
+154 2 2 piston sticky=1 facing=west extended=0
+157 2 2 slime_block
+158 2 2 observer facing=west powered=0
+159 2 2 piston sticky=0 facing=east extended=0
+161 2 2 glass
+162 2 2 slime_block
+0 2 3 piston sticky=0 facing=south extended=0
+1 2 3 slime_block
+3 2 3 observer facing=east powered=0
+4 2 3 observer facing=south powered=0
+6 2 3 slime_block
+25 2 3 slime_block
+26 2 3 piston sticky=1 facing=west extended=0
+27 2 3 slime_block
+28 2 3 piston sticky=1 facing=west extended=0
+29 2 3 slime_block
+30 2 3 slime_block
+31 2 3 slime_block
+32 2 3 slime_block
+33 2 3 slime_block
+34 2 3 slime_block
+35 2 3 slime_block
+36 2 3 slime_block
+37 2 3 piston sticky=1 facing=west extended=0
+38 2 3 observer facing=east powered=0
+43 2 3 observer facing=east powered=0
+49 2 3 observer facing=east powered=0
+50 2 3 slime_block
+51 2 3 slime_block
+52 2 3 slime_block
+53 2 3 piston sticky=1 facing=west extended=0
+54 2 3 slime_block
+56 2 3 slime_block
+58 2 3 piston sticky=0 facing=east extended=0
+60 2 3 slime_block
+61 2 3 piston sticky=0 facing=east extended=0
+63 2 3 slime_block
+64 2 3 piston sticky=0 facing=east extended=0
+66 2 3 piston sticky=0 facing=east extended=0
+68 2 3 glass
+69 2 3 observer facing=north powered=0
+70 2 3 glass
+71 2 3 glass
+73 2 3 observer facing=south powered=0
+74 2 3 slime_block
+79 2 3 observer facing=west powered=0
+90 2 3 observer facing=south powered=0
+99 2 3 slime_block
+102 2 3 piston sticky=0 facing=south extended=0
+103 2 3 observer facing=east powered=0
+104 2 3 observer facing=south powered=0
+112 2 3 observer facing=west powered=0
+113 2 3 piston sticky=0 facing=east extended=0
+122 2 3 piston sticky=0 facing=west extended=0
+123 2 3 observer facing=east powered=0
+124 2 3 observer facing=east powered=0
+125 2 3 observer facing=north powered=0
+126 2 3 cyan_glazed_terracotta facing=north
+127 2 3 observer facing=east powered=0
+128 2 3 iron_trapdoor facing=north half=top open=0 powered=0
+133 2 3 piston sticky=0 facing=up extended=0
+134 2 3 slime_block
+135 2 3 slime_block
+136 2 3 piston sticky=0 facing=east extended=0
+138 2 3 glass
+139 2 3 slime_block
+140 2 3 glass
+141 2 3 glass
+142 2 3 observer facing=west powered=0
+143 2 3 piston sticky=0 facing=east extended=0
+145 2 3 slime_block
+146 2 3 observer facing=down powered=0
+149 2 3 piston sticky=1 facing=south extended=0
+150 2 3 observer facing=up powered=0
+151 2 3 observer facing=down powered=0
+152 2 3 observer facing=up powered=0
+155 2 3 piston sticky=0 facing=east extended=0
+157 2 3 slime_block
+162 2 3 observer facing=up powered=0
+1 2 4 piston sticky=0 facing=west extended=0
+2 2 4 slime_block
+3 2 4 observer facing=east powered=0
+4 2 4 iron_trapdoor facing=east half=top open=0 powered=0
+6 2 4 slime_block
+15 2 4 piston sticky=0 facing=east extended=0
+17 2 4 cyan_glazed_terracotta facing=west
+18 2 4 piston sticky=0 facing=up extended=0
+27 2 4 slime_block
+54 2 4 slime_block
+56 2 4 slime_block
+57 2 4 piston sticky=1 facing=west extended=0
+58 2 4 slime_block
+60 2 4 piston sticky=1 facing=west extended=0
+63 2 4 observer facing=west powered=0
+64 2 4 piston sticky=0 facing=east extended=0
+66 2 4 cyan_glazed_terracotta facing=west
+67 2 4 cyan_glazed_terracotta facing=south
+68 2 4 piston sticky=0 facing=east extended=0
+70 2 4 observer facing=north powered=0
+71 2 4 observer facing=west powered=0
+72 2 4 piston sticky=0 facing=north extended=0
+73 2 4 observer facing=west powered=0
+74 2 4 slime_block
+77 2 4 observer facing=up powered=0
+79 2 4 observer facing=up powered=0
+99 2 4 observer facing=west powered=0
+100 2 4 slime_block
+101 2 4 piston sticky=0 facing=east extended=0
+115 2 4 piston sticky=0 facing=west extended=0
+120 2 4 piston sticky=0 facing=east extended=0
+122 2 4 glass
+123 2 4 observer facing=west powered=0
+124 2 4 piston sticky=0 facing=east extended=0
+126 2 4 piston sticky=1 facing=south extended=0
+127 2 4 slime_block
+128 2 4 cyan_glazed_terracotta facing=east
+129 2 4 observer facing=east powered=0
+130 2 4 observer facing=down powered=0
+142 2 4 observer facing=down powered=0
+145 2 4 slime_block
+149 2 4 slime_block
+157 2 4 piston sticky=0 facing=east extended=0
+159 2 4 slime_block
+160 2 4 piston sticky=0 facing=east extended=0
+162 2 4 glass
+163 2 4 glass
+164 2 4 glass
+165 2 4 cyan_glazed_terracotta facing=east
+2 2 5 slime_block
+3 2 5 piston sticky=1 facing=west extended=0
+4 2 5 observer facing=south powered=0
+5 2 5 slime_block
+6 2 5 piston sticky=1 facing=west extended=0
+8 2 5 observer facing=up powered=0
+10 2 5 piston sticky=0 facing=east extended=0
+12 2 5 slime_block
+13 2 5 observer facing=north powered=0
+15 2 5 piston sticky=0 facing=east extended=0
+17 2 5 observer facing=south powered=0
+18 2 5 slime_block
+25 2 5 slime_block
+26 2 5 piston sticky=1 facing=west extended=0
+27 2 5 slime_block
+41 2 5 observer facing=west powered=0
+42 2 5 piston sticky=0 facing=east extended=0
+44 2 5 slime_block
+45 2 5 piston sticky=0 facing=east extended=0
+47 2 5 piston sticky=0 facing=south extended=0
+48 2 5 observer facing=east powered=0
+49 2 5 observer facing=south powered=0
+60 2 5 observer facing=east powered=0
+68 2 5 slime_block
+70 2 5 observer facing=east powered=0
+74 2 5 observer facing=west powered=0
+75 2 5 piston sticky=0 facing=east extended=0
+77 2 5 slime_block
+98 2 5 slime_block
+100 2 5 piston sticky=0 facing=east extended=0
+111 2 5 glass
+112 2 5 observer facing=west powered=0
+113 2 5 piston sticky=0 facing=east extended=0
+127 2 5 piston sticky=0 facing=west extended=0
+128 2 5 observer facing=south powered=0
+138 2 5 piston sticky=1 facing=south extended=0
+139 2 5 slime_block
+142 2 5 observer facing=north powered=0
+159 2 5 slime_block
+160 2 5 observer facing=east powered=0
+161 2 5 glass
+162 2 5 observer facing=west powered=0
+163 2 5 piston sticky=0 facing=east extended=0
+2 2 6 piston sticky=0 facing=east extended=0
+4 2 6 observer facing=west powered=0
+5 2 6 slime_block
+9 2 6 observer facing=west powered=0
+10 2 6 slime_block
+18 2 6 slime_block
+19 2 6 piston sticky=0 facing=down extended=0
+23 2 6 slime_block
+24 2 6 piston sticky=1 facing=west extended=0
+25 2 6 slime_block
+27 2 6 glass
+28 2 6 observer facing=west powered=0
+29 2 6 piston sticky=0 facing=east extended=0
+31 2 6 slime_block
+32 2 6 glass
+33 2 6 observer facing=west powered=0
+34 2 6 piston sticky=0 facing=east extended=0
+36 2 6 piston sticky=0 facing=south extended=0
+37 2 6 observer facing=east powered=0
+38 2 6 observer facing=south powered=0
+44 2 6 glass
+45 2 6 observer facing=west powered=0
+46 2 6 piston sticky=0 facing=east extended=0
+58 2 6 piston sticky=0 facing=west extended=0
+59 2 6 observer facing=east powered=0
+60 2 6 observer facing=east powered=0
+61 2 6 observer facing=south powered=0
+77 2 6 piston sticky=0 facing=east extended=0
+79 2 6 piston sticky=0 facing=south extended=0
+80 2 6 observer facing=east powered=0
+81 2 6 observer facing=south powered=0
+92 2 6 observer facing=west powered=0
+95 2 6 observer facing=west powered=0
+96 2 6 piston sticky=0 facing=east extended=0
+98 2 6 slime_block
+99 2 6 observer facing=west powered=0
+100 2 6 piston sticky=0 facing=east extended=0
+103 2 6 observer facing=west powered=0
+108 2 6 observer facing=west powered=0
+109 2 6 piston sticky=0 facing=east extended=0
+111 2 6 slime_block
+112 2 6 piston sticky=0 facing=east extended=0
+114 2 6 piston sticky=0 facing=north extended=0
+115 2 6 observer facing=east powered=0
+116 2 6 observer facing=north powered=0
+124 2 6 observer facing=west powered=0
+125 2 6 piston sticky=0 facing=east extended=0
+139 2 6 piston sticky=0 facing=west extended=0
+142 2 6 piston sticky=0 facing=east extended=0
+144 2 6 slime_block
+145 2 6 slime_block
+146 2 6 observer facing=down powered=0
+1 2 7 observer facing=west powered=0
+2 2 7 slime_block
+7 2 7 observer facing=west powered=0
+8 2 7 slime_block
+9 2 7 piston sticky=1 facing=west extended=0
+10 2 7 slime_block
+11 2 7 observer facing=east powered=0
+18 2 7 slime_block
+19 2 7 observer facing=south powered=0
+22 2 7 slime_block
+23 2 7 slime_block
+24 2 7 piston sticky=0 facing=south extended=0
+25 2 7 observer facing=east powered=0
+26 2 7 observer facing=south powered=0
+30 2 7 observer facing=up powered=0
+31 2 7 piston sticky=1 facing=west extended=0
+32 2 7 glass
+33 2 7 glass
+34 2 7 observer facing=west powered=0
+35 2 7 piston sticky=0 facing=east extended=0
+48 2 7 piston sticky=0 facing=west extended=0
+49 2 7 observer facing=east powered=0
+50 2 7 observer facing=east powered=0
+51 2 7 observer facing=north powered=0
+55 2 7 observer facing=west powered=0
+56 2 7 piston sticky=0 facing=east extended=0
+70 2 7 piston sticky=0 facing=west extended=0
+71 2 7 observer facing=east powered=0
+72 2 7 observer facing=east powered=0
+73 2 7 observer facing=south powered=0
+77 2 7 observer facing=west powered=0
+78 2 7 piston sticky=0 facing=east extended=0
+92 2 7 piston sticky=0 facing=west extended=0
+93 2 7 observer facing=east powered=0
+94 2 7 observer facing=east powered=0
+95 2 7 observer facing=south powered=0
+98 2 7 glass
+99 2 7 observer facing=west powered=0
+100 2 7 piston sticky=0 facing=east extended=0
+103 2 7 observer facing=north powered=0
+108 2 7 slime_block
+109 2 7 slime_block
+4 2 8 observer facing=west powered=0
+5 2 8 slime_block
+8 2 8 piston sticky=0 facing=east extended=0
+10 2 8 cyan_glazed_terracotta facing=east
+11 2 8 glass
+12 2 8 piston sticky=0 facing=south extended=0
+13 2 8 observer facing=east powered=0
+14 2 8 observer facing=south powered=0
+15 2 8 glass
+16 2 8 glass
+18 2 8 glass
+19 2 8 observer facing=down powered=0
+22 2 8 observer facing=west powered=0
+23 2 8 piston sticky=0 facing=east extended=0
+37 2 8 piston sticky=0 facing=west extended=0
+38 2 8 observer facing=east powered=0
+39 2 8 observer facing=east powered=0
+40 2 8 observer facing=north powered=0
+55 2 8 piston sticky=0 facing=east extended=0
+57 2 8 piston sticky=0 facing=north extended=0
+58 2 8 observer facing=east powered=0
+59 2 8 observer facing=north powered=0
+67 2 8 observer facing=west powered=0
+68 2 8 piston sticky=0 facing=east extended=0
+80 2 8 piston sticky=0 facing=west extended=0
+81 2 8 observer facing=east powered=0
+82 2 8 observer facing=east powered=0
+83 2 8 observer facing=north powered=0
+89 2 8 observer facing=west powered=0
+90 2 8 piston sticky=0 facing=east extended=0
+103 2 8 piston sticky=0 facing=west extended=0
+106 2 8 observer facing=north powered=0
+110 2 8 glass
+111 2 8 glass
+112 2 8 observer facing=west powered=0
+113 2 8 piston sticky=0 facing=east extended=0
+115 2 8 slime_block
+116 2 8 piston sticky=0 facing=east extended=0
+118 2 8 glass
+119 2 8 observer facing=west powered=0
+120 2 8 observer facing=west powered=0
+121 2 8 iron_trapdoor facing=east half=top open=0 powered=0
+122 2 8 observer facing=west powered=0
+123 2 8 iron_trapdoor facing=east half=top open=0 powered=0
+124 2 8 observer facing=west powered=0
+125 2 8 iron_trapdoor facing=east half=top open=0 powered=0
+126 2 8 observer facing=west powered=0
+128 2 8 observer facing=west powered=0
+129 2 8 slime_block
+130 2 8 piston sticky=1 facing=east extended=0
+131 2 8 slime_block
+132 2 8 slime_block
+133 2 8 slime_block
+134 2 8 observer facing=up powered=0
+136 2 8 observer facing=down powered=0
+137 2 8 slime_block
+5 2 9 piston sticky=0 facing=east extended=0
+7 2 9 glass
+8 2 9 glass
+9 2 9 glass
+10 2 9 observer facing=west powered=0
+11 2 9 piston sticky=0 facing=east extended=0
+25 2 9 piston sticky=0 facing=west extended=0
+26 2 9 observer facing=east powered=0
+27 2 9 observer facing=east powered=0
+28 2 9 observer facing=north powered=0
+37 2 9 slime_block
+39 2 9 observer facing=east powered=0
+42 2 9 observer facing=east powered=0
+46 2 9 observer facing=south powered=0
+67 2 9 piston sticky=0 facing=east extended=0
+69 2 9 piston sticky=0 facing=north extended=0
+70 2 9 observer facing=east powered=0
+71 2 9 observer facing=north powered=0
+89 2 9 piston sticky=0 facing=east extended=0
+91 2 9 piston sticky=0 facing=north extended=0
+92 2 9 observer facing=east powered=0
+93 2 9 observer facing=north powered=0
+97 2 9 piston sticky=0 facing=east extended=0
+99 2 9 glass
+100 2 9 glass
+101 2 9 glass
+102 2 9 glass
+103 2 9 observer facing=south powered=0
+107 2 9 piston sticky=0 facing=east extended=0
+109 2 9 glass
+110 2 9 slime_block
+124 2 9 observer facing=down powered=0
+132 2 9 observer facing=down powered=0
+13 2 10 piston sticky=0 facing=west extended=0
+14 2 10 sandstone
+15 2 10 piston sticky=0 facing=east extended=0
+16 2 10 piston sticky=0 facing=north extended=0
+17 2 10 cyan_glazed_terracotta facing=north
+18 2 10 cyan_glazed_terracotta facing=east
+19 2 10 cyan_glazed_terracotta facing=east
+20 2 10 observer facing=up powered=0
+21 2 10 glass
+23 2 10 piston sticky=0 facing=west extended=0
+25 2 10 slime_block
+26 2 10 slime_block
+27 2 10 piston sticky=1 facing=west extended=0
+28 2 10 piston sticky=0 facing=east extended=0
+30 2 10 piston sticky=1 facing=east extended=0
+31 2 10 slime_block
+32 2 10 slime_block
+33 2 10 slime_block
+34 2 10 slime_block
+35 2 10 observer facing=north powered=0
+46 2 10 observer facing=west powered=0
+49 2 10 observer facing=west powered=0
+80 2 10 observer facing=east powered=0
+97 2 10 piston sticky=0 facing=east extended=0
+99 2 10 glass
+100 2 10 glass
+101 2 10 glass
+102 2 10 observer facing=down powered=0
+103 2 10 observer facing=west powered=0
+107 2 10 slime_block
+111 2 10 observer facing=west powered=0
+112 2 10 piston sticky=0 facing=east extended=0
+114 2 10 glass
+115 2 10 observer facing=down powered=0
+116 2 10 glass
+117 2 10 glass
+118 2 10 slime_block
+119 2 10 glass
+120 2 10 observer facing=west powered=0
+121 2 10 piston sticky=0 facing=east extended=0
+123 2 10 slime_block
+124 2 10 slime_block
+125 2 10 piston sticky=0 facing=east extended=0
+137 2 10 piston sticky=0 facing=west extended=0
+138 2 10 piston sticky=0 facing=north extended=0
+139 2 10 slime_block
+140 2 10 observer facing=east powered=0
+144 2 10 slime_block
+152 2 10 observer facing=north powered=0
+156 2 10 observer facing=west powered=0
+157 2 10 piston sticky=0 facing=east extended=0
+159 2 10 sandstone
+160 2 10 glass
+161 2 10 glass
+162 2 10 sandstone
+0 2 11 piston sticky=0 facing=north extended=0
+1 2 11 piston sticky=1 facing=west extended=0
+2 2 11 observer facing=east powered=0
+4 2 11 observer facing=north powered=0
+12 2 11 observer facing=north powered=0
+13 2 11 slime_block
+15 2 11 observer facing=south powered=0
+18 2 11 slime_block
+19 2 11 slime_block
+20 2 11 observer facing=south powered=0
+22 2 11 glass
+23 2 11 sandstone
+27 2 11 slime_block
+32 2 11 glass
+45 2 11 slime_block
+46 2 11 piston sticky=1 facing=west extended=0
+69 2 11 observer facing=east powered=0
+77 2 11 observer facing=north powered=0
+91 2 11 piston sticky=0 facing=east extended=0
+93 2 11 cyan_glazed_terracotta facing=south
+94 2 11 cyan_glazed_terracotta facing=south
+95 2 11 cyan_glazed_terracotta facing=west
+96 2 11 cyan_glazed_terracotta facing=west
+97 2 11 cyan_glazed_terracotta facing=west
+98 2 11 cyan_glazed_terracotta facing=west
+99 2 11 glass
+100 2 11 observer facing=west powered=0
+101 2 11 piston sticky=0 facing=east extended=0
+103 2 11 glass
+104 2 11 observer facing=west powered=0
+105 2 11 piston sticky=0 facing=east extended=0
+107 2 11 slime_block
+115 2 11 observer facing=north powered=0
+129 2 11 observer facing=north powered=0
+130 2 11 observer facing=west powered=0
+134 2 11 iron_trapdoor facing=west half=top open=0 powered=0
+135 2 11 observer facing=west powered=0
+136 2 11 piston sticky=1 facing=north extended=0
+137 2 11 slime_block
+139 2 11 piston sticky=1 facing=north extended=0
+140 2 11 piston sticky=0 facing=east extended=0
+144 2 11 slime_block
+148 2 11 observer facing=west powered=0
+149 2 11 slime_block
+150 2 11 piston sticky=0 facing=east extended=0
+152 2 11 slime_block
+155 2 11 observer facing=west powered=0
+156 2 11 slime_block
+157 2 11 piston sticky=1 facing=west extended=0
+162 2 11 redstone_lamp lit=0
+166 2 11 slime_block
+167 2 11 observer facing=east powered=0
+168 2 11 redstone_lamp lit=0
+0 2 12 observer facing=south powered=0
+1 2 12 slime_block
+3 2 12 slime_block
+4 2 12 slime_block
+5 2 12 piston sticky=1 facing=west extended=0
+6 2 12 slime_block
+10 2 12 observer facing=north powered=0
+11 2 12 cyan_glazed_terracotta facing=south
+12 2 12 cyan_glazed_terracotta facing=south
+13 2 12 piston sticky=1 facing=east extended=0
+15 2 12 slime_block
+16 2 12 slime_block
+17 2 12 slime_block
+18 2 12 slime_block
+21 2 12 slime_block
+22 2 12 slime_block
+23 2 12 observer facing=south powered=0
+27 2 12 slime_block
+32 2 12 observer facing=south powered=0
+33 2 12 piston sticky=0 facing=north extended=0
+45 2 12 slime_block
+77 2 12 piston sticky=0 facing=east extended=0
+79 2 12 slime_block
+80 2 12 piston sticky=0 facing=east extended=0
+82 2 12 glass
+83 2 12 glass
+84 2 12 piston sticky=0 facing=east extended=0
+86 2 12 observer facing=south powered=0
+87 2 12 observer facing=west powered=0
+88 2 12 piston sticky=0 facing=south extended=0
+89 2 12 observer facing=west powered=0
+90 2 12 slime_block
+91 2 12 slime_block
+100 2 12 observer facing=up powered=0
+112 2 12 observer facing=west powered=0
+113 2 12 piston sticky=0 facing=east extended=0
+115 2 12 slime_block
+116 2 12 piston sticky=0 facing=east extended=0
+118 2 12 glass
+119 2 12 observer facing=west powered=0
+120 2 12 slime_block
+121 2 12 cyan_glazed_terracotta facing=south
+122 2 12 cyan_glazed_terracotta facing=north
+123 2 12 observer facing=west powered=0
+124 2 12 piston sticky=0 facing=east extended=0
+126 2 12 cyan_glazed_terracotta facing=north
+127 2 12 observer facing=south powered=0
+128 2 12 glass
+129 2 12 slime_block
+130 2 12 observer facing=north powered=0
+134 2 12 slime_block
+135 2 12 piston sticky=1 facing=west extended=0
+136 2 12 slime_block
+137 2 12 piston sticky=1 facing=west extended=0
+138 2 12 observer facing=east powered=0
+141 2 12 observer facing=west powered=0
+148 2 12 observer facing=west powered=0
+149 2 12 slime_block
+152 2 12 piston sticky=0 facing=east extended=0
+154 2 12 slime_block
+157 2 12 observer facing=west powered=0
+160 2 12 piston sticky=0 facing=east extended=0
+162 2 12 slime_block
+166 2 12 piston sticky=1 facing=south extended=0
+1 2 13 piston sticky=0 facing=west extended=0
+2 2 13 observer facing=east powered=0
+4 2 13 piston sticky=0 facing=west extended=0
+6 2 13 slime_block
+10 2 13 piston sticky=0 facing=east extended=0
+12 2 13 slime_block
+13 2 13 observer facing=south powered=0
+23 2 13 glass
+27 2 13 slime_block
+29 2 13 observer facing=east powered=0
+34 2 13 redstone_block
+40 2 13 slime_block
+41 2 13 piston sticky=1 facing=west extended=0
+42 2 13 slime_block
+43 2 13 slime_block
+44 2 13 slime_block
+45 2 13 slime_block
+79 2 13 slime_block
+80 2 13 piston sticky=0 facing=east extended=0
+82 2 13 piston sticky=0 facing=east extended=0
+84 2 13 glass
+85 2 13 observer facing=south powered=0
+86 2 13 glass
+87 2 13 glass
+89 2 13 observer facing=north powered=0
+90 2 13 slime_block
+100 2 13 observer facing=up powered=0
+112 2 13 slime_block
+115 2 13 observer facing=south powered=0
+120 2 13 piston sticky=0 facing=east extended=0
+122 2 13 slime_block
+123 2 13 observer facing=west powered=0
+124 2 13 piston sticky=0 facing=east extended=0
+126 2 13 glass
+127 2 13 observer facing=down powered=0
+128 2 13 cyan_glazed_terracotta facing=east
+129 2 13 cyan_glazed_terracotta facing=east
+130 2 13 cyan_glazed_terracotta facing=east
+131 2 13 observer facing=west powered=0
+132 2 13 slime_block
+137 2 13 slime_block
+138 2 13 slime_block
+139 2 13 slime_block
+140 2 13 piston sticky=1 facing=west extended=0
+142 2 13 slime_block
+143 2 13 piston sticky=0 facing=east extended=0
+145 2 13 iron_trapdoor facing=north half=top open=0 powered=0
+146 2 13 observer facing=west powered=0
+147 2 13 piston sticky=0 facing=east extended=0
+149 2 13 slime_block
+150 2 13 observer facing=east powered=0
+154 2 13 slime_block
+155 2 13 observer facing=down powered=0
+168 2 13 observer facing=south powered=0
+2 2 14 slime_block
+3 2 14 piston sticky=1 facing=west extended=0
+4 2 14 slime_block
+5 2 14 piston sticky=1 facing=west extended=0
+6 2 14 slime_block
+7 2 14 piston sticky=1 facing=west extended=0
+8 2 14 slime_block
+13 2 14 glass
+19 2 14 slime_block
+20 2 14 piston sticky=1 facing=west extended=0
+21 2 14 slime_block
+22 2 14 piston sticky=1 facing=west extended=0
+23 2 14 slime_block
+24 2 14 slime_block
+25 2 14 slime_block
+26 2 14 slime_block
+27 2 14 piston sticky=1 facing=west extended=0
+32 2 14 piston sticky=0 facing=north extended=0
+33 2 14 slime_block
+34 2 14 slime_block
+79 2 14 slime_block
+80 2 14 piston sticky=0 facing=east extended=0
+82 2 14 observer facing=south powered=0
+84 2 14 glass
+85 2 14 glass
+86 2 14 glass
+89 2 14 piston sticky=0 facing=west extended=0
+90 2 14 piston sticky=1 facing=west extended=0
+108 2 14 piston sticky=0 facing=east extended=0
+110 2 14 glass
+111 2 14 observer facing=west powered=0
+112 2 14 slime_block
+113 2 14 piston sticky=0 facing=east extended=0
+115 2 14 observer facing=down powered=0
+132 2 14 piston sticky=0 facing=east extended=0
+134 2 14 cyan_glazed_terracotta facing=west
+135 2 14 cyan_glazed_terracotta facing=east
+136 2 14 cyan_glazed_terracotta facing=south
+137 2 14 cyan_glazed_terracotta facing=south
+138 2 14 cyan_glazed_terracotta facing=south
+139 2 14 observer facing=west powered=0
+140 2 14 piston sticky=0 facing=east extended=0
+142 2 14 slime_block
+143 2 14 piston sticky=0 facing=east extended=0
+145 2 14 cyan_glazed_terracotta facing=east
+146 2 14 observer facing=north powered=0
+149 2 14 observer facing=west powered=0
+150 2 14 piston sticky=0 facing=east extended=0
+152 2 14 slime_block
+161 2 14 glass
+162 2 14 observer facing=west powered=0
+163 2 14 piston sticky=0 facing=east extended=0
+165 2 14 observer facing=up powered=0
+166 2 14 slime_block
+167 2 14 slime_block
+168 2 14 slime_block
+1 2 15 slime_block
+2 2 15 piston sticky=1 facing=west extended=0
+4 2 15 observer facing=south powered=0
+8 2 15 slime_block
+9 2 15 piston sticky=1 facing=west extended=0
+10 2 15 slime_block
+11 2 15 slime_block
+12 2 15 piston sticky=1 facing=west extended=0
+13 2 15 slime_block
+14 2 15 slime_block
+15 2 15 slime_block
+16 2 15 slime_block
+17 2 15 slime_block
+18 2 15 piston sticky=1 facing=west extended=0
+19 2 15 slime_block
+23 2 15 slime_block
+33 2 15 slime_block
+79 2 15 slime_block
+80 2 15 piston sticky=0 facing=east extended=0
+82 2 15 observer facing=east powered=0
+83 2 15 piston sticky=0 facing=north extended=0
+84 2 15 observer facing=east powered=0
+85 2 15 observer facing=north powered=0
+142 2 15 piston sticky=0 facing=east extended=0
+144 2 15 glass
+145 2 15 piston sticky=1 facing=down extended=0
+151 2 15 observer facing=west powered=0
+152 2 15 slime_block
+166 2 15 sandstone
+167 2 15 sandstone
+0 2 16 observer facing=west powered=0
+1 2 16 piston sticky=1 facing=west extended=0
+2 2 16 glass
+3 2 16 glass
+4 2 16 glass
+152 2 16 piston sticky=0 facing=east extended=0
+154 2 16 glass
+155 2 16 glass
+156 2 16 glass
+157 2 16 glass
+158 2 16 glass
+159 2 16 glass
+160 2 16 observer facing=west powered=0
+161 2 16 piston sticky=0 facing=east extended=0
+163 2 16 glass
+164 2 16 glass
+165 2 16 glass
+166 2 16 observer facing=east powered=0
+167 2 16 glass
+168 2 16 redstone_block
+7 3 1 observer facing=north powered=0
+10 3 1 observer facing=east powered=0
+15 3 1 observer facing=east powered=0
+25 3 1 observer facing=east powered=0
+36 3 1 observer facing=east powered=0
+43 3 1 observer facing=east powered=0
+51 3 1 observer facing=east powered=0
+58 3 1 piston sticky=0 facing=east extended=0
+60 3 1 glass
+61 3 1 redstone_block
+62 3 1 glass
+63 3 1 glass
+64 3 1 glass
+65 3 1 glass
+66 3 1 glass
+67 3 1 glass
+68 3 1 observer facing=west powered=0
+69 3 1 piston sticky=0 facing=east extended=0
+71 3 1 piston sticky=0 facing=west extended=0
+72 3 1 observer facing=east powered=0
+73 3 1 glass
+74 3 1 glass
+75 3 1 glass
+76 3 1 glass
+77 3 1 observer facing=west powered=0
+78 3 1 piston sticky=0 facing=east extended=0
+80 3 1 piston sticky=0 facing=west extended=0
+81 3 1 observer facing=east powered=0
+82 3 1 glass
+83 3 1 glass
+84 3 1 glass
+85 3 1 glass
+86 3 1 glass
+87 3 1 glass
+88 3 1 glass
+89 3 1 glass
+90 3 1 observer facing=west powered=0
+91 3 1 piston sticky=0 facing=east extended=0
+93 3 1 piston sticky=0 facing=west extended=0
+94 3 1 observer facing=east powered=0
+95 3 1 glass
+96 3 1 glass
+97 3 1 glass
+98 3 1 glass
+99 3 1 glass
+100 3 1 glass
+101 3 1 observer facing=west powered=0
+102 3 1 piston sticky=0 facing=east extended=0
+104 3 1 piston sticky=0 facing=west extended=0
+105 3 1 observer facing=east powered=0
+106 3 1 glass
+107 3 1 glass
+108 3 1 glass
+109 3 1 glass
+110 3 1 glass
+111 3 1 glass
+112 3 1 glass
+113 3 1 glass
+114 3 1 observer facing=west powered=0
+115 3 1 piston sticky=0 facing=east extended=0
+117 3 1 piston sticky=0 facing=west extended=0
+118 3 1 observer facing=east powered=0
+119 3 1 glass
+120 3 1 glass
+121 3 1 glass
+122 3 1 glass
+123 3 1 glass
+124 3 1 glass
+125 3 1 piston sticky=0 facing=west extended=0
+157 3 1 piston sticky=0 facing=east extended=0
+159 3 1 glass
+160 3 1 glass
+161 3 1 observer facing=west powered=0
+162 3 1 piston sticky=0 facing=east extended=0
+164 3 1 observer facing=north powered=0
+165 3 1 sandstone
+166 3 1 observer facing=east powered=0
+167 3 1 glass
+168 3 1 piston sticky=0 facing=west extended=0
+63 3 2 observer facing=west powered=0
+64 3 2 sandstone
+94 3 2 observer facing=west powered=0
+95 3 2 piston sticky=0 facing=east extended=0
+97 3 2 glass
+98 3 2 glass
+99 3 2 glass
+100 3 2 glass
+101 3 2 cyan_glazed_terracotta facing=north
+102 3 2 cyan_glazed_terracotta facing=north
+103 3 2 cyan_glazed_terracotta facing=north
+104 3 2 observer facing=west powered=0
+105 3 2 piston sticky=0 facing=east extended=0
+107 3 2 cyan_glazed_terracotta facing=north
+108 3 2 cyan_glazed_terracotta facing=west
+109 3 2 cyan_glazed_terracotta facing=west
+110 3 2 glass
+111 3 2 glass
+112 3 2 glass
+113 3 2 glass
+114 3 2 glass
+115 3 2 glass
+116 3 2 observer facing=west powered=0
+117 3 2 sandstone
+118 3 2 piston sticky=0 facing=east extended=0
+120 3 2 glass
+121 3 2 glass
+122 3 2 observer facing=west powered=0
+123 3 2 piston sticky=0 facing=east extended=0
+125 3 2 sandstone
+140 3 2 piston sticky=0 facing=east extended=0
+141 3 2 piston sticky=1 facing=west extended=0
+142 3 2 observer facing=east powered=0
+143 3 2 glass
+145 3 2 observer facing=south powered=0
+162 3 2 piston sticky=0 facing=south extended=0
+163 3 2 sandstone
+1 3 3 piston sticky=0 facing=south extended=0
+27 3 3 observer facing=east powered=0
+29 3 3 observer facing=east powered=0
+54 3 3 observer facing=east powered=0
+56 3 3 observer facing=south powered=0
+60 3 3 observer facing=west powered=0
+74 3 3 observer facing=south powered=0
+118 3 3 piston sticky=0 facing=east extended=0
+119 3 3 piston sticky=1 facing=west extended=0
+120 3 3 observer facing=east powered=0
+121 3 3 glass
+122 3 3 glass
+123 3 3 glass
+124 3 3 glass
+125 3 3 observer facing=south powered=0
+135 3 3 observer facing=west powered=0
+139 3 3 glass
+140 3 3 observer facing=west powered=0
+141 3 3 piston sticky=0 facing=east extended=0
+143 3 3 glass
+145 3 3 observer facing=south powered=0
+146 3 3 piston sticky=0 facing=east extended=0
+148 3 3 glass
+149 3 3 glass
+150 3 3 observer facing=south powered=0
+151 3 3 sandstone
+152 3 3 observer facing=south powered=0
+157 3 3 observer facing=north powered=0
+2 3 4 piston sticky=0 facing=west extended=0
+6 3 4 observer facing=north powered=0
+58 3 4 observer facing=east powered=0
+100 3 4 piston sticky=0 facing=east extended=0
+102 3 4 glass
+103 3 4 observer facing=west powered=0
+104 3 4 piston sticky=0 facing=east extended=0
+106 3 4 glass
+107 3 4 observer facing=west powered=0
+108 3 4 piston sticky=0 facing=east extended=0
+110 3 4 glass
+111 3 4 observer facing=west powered=0
+112 3 4 piston sticky=0 facing=east extended=0
+114 3 4 glass
+115 3 4 glass
+116 3 4 glass
+117 3 4 observer facing=west powered=0
+118 3 4 piston sticky=0 facing=east extended=0
+120 3 4 glass
+121 3 4 observer facing=west powered=0
+122 3 4 piston sticky=0 facing=east extended=0
+124 3 4 glass
+125 3 4 iron_trapdoor facing=north half=top open=0 powered=0
+126 3 4 cyan_glazed_terracotta facing=north
+127 3 4 cyan_glazed_terracotta facing=north
+128 3 4 glass
+129 3 4 iron_trapdoor facing=north half=top open=0 powered=0
+130 3 4 observer facing=west powered=0
+131 3 4 observer facing=west powered=0
+132 3 4 observer facing=west powered=0
+133 3 4 observer facing=north powered=0
+134 3 4 observer facing=west powered=0
+135 3 4 piston sticky=0 facing=east extended=0
+137 3 4 glass
+138 3 4 iron_trapdoor facing=north half=top open=0 powered=0
+139 3 4 observer facing=west powered=0
+140 3 4 glass
+141 3 4 glass
+142 3 4 piston sticky=0 facing=east extended=0
+145 3 4 observer facing=west powered=0
+146 3 4 piston sticky=0 facing=east extended=0
+148 3 4 cyan_glazed_terracotta facing=south
+149 3 4 cyan_glazed_terracotta facing=east
+150 3 4 observer facing=east powered=0
+151 3 4 iron_trapdoor facing=west half=top open=0 powered=0
+152 3 4 observer facing=south powered=0
+159 3 4 observer facing=west powered=0
+160 3 4 piston sticky=0 facing=east extended=0
+162 3 4 observer facing=south powered=0
+163 3 4 observer facing=west powered=0
+164 3 4 piston sticky=1 facing=east extended=0
+165 3 4 piston sticky=1 facing=east extended=0
+167 3 4 observer facing=up powered=0
+12 3 5 piston sticky=0 facing=south extended=0
+13 3 5 observer facing=east powered=0
+14 3 5 observer facing=south powered=0
+18 3 5 observer facing=north powered=0
+27 3 5 observer facing=east powered=0
+44 3 5 observer facing=west powered=0
+98 3 5 observer facing=west powered=0
+99 3 5 piston sticky=0 facing=east extended=0
+101 3 5 glass
+102 3 5 glass
+103 3 5 observer facing=west powered=0
+104 3 5 piston sticky=0 facing=east extended=0
+106 3 5 glass
+107 3 5 observer facing=west powered=0
+108 3 5 piston sticky=0 facing=east extended=0
+110 3 5 glass
+111 3 5 observer facing=west powered=0
+112 3 5 piston sticky=0 facing=east extended=0
+114 3 5 glass
+115 3 5 glass
+116 3 5 glass
+117 3 5 observer facing=west powered=0
+118 3 5 piston sticky=0 facing=east extended=0
+120 3 5 observer facing=west powered=0
+121 3 5 observer facing=west powered=0
+122 3 5 observer facing=west powered=0
+123 3 5 piston sticky=0 facing=east extended=0
+124 3 5 glass
+125 3 5 sandstone
+126 3 5 glass
+127 3 5 glass
+128 3 5 sandstone
+129 3 5 sandstone
+130 3 5 glass
+131 3 5 observer facing=north powered=0
+133 3 5 piston sticky=0 facing=west extended=0
+134 3 5 observer facing=west powered=0
+135 3 5 piston sticky=0 facing=east extended=0
+137 3 5 glass
+138 3 5 cyan_glazed_terracotta facing=north
+139 3 5 observer facing=north powered=0
+140 3 5 glass
+141 3 5 observer facing=west powered=0
+142 3 5 piston sticky=0 facing=east extended=0
+159 3 5 piston sticky=0 facing=east extended=0
+161 3 5 glass
+162 3 5 observer facing=east powered=0
+163 3 5 observer facing=east powered=0
+164 3 5 note_block instrument=harp note=2 powered=0
+165 3 5 observer facing=west powered=0
+166 3 5 cyan_glazed_terracotta facing=east
+10 3 6 observer facing=west powered=0
+11 3 6 piston sticky=0 facing=east extended=0
+18 3 6 piston sticky=0 facing=west extended=0
+25 3 6 observer facing=east powered=0
+31 3 6 observer facing=north powered=0
+111 3 6 observer facing=west powered=0
+112 3 6 piston sticky=0 facing=east extended=0
+114 3 6 glass
+115 3 6 glass
+116 3 6 glass
+117 3 6 observer facing=west powered=0
+118 3 6 piston sticky=0 facing=east extended=0
+120 3 6 glass
+121 3 6 glass
+122 3 6 observer facing=west powered=0
+123 3 6 piston sticky=0 facing=east extended=0
+125 3 6 observer facing=south powered=0
+126 3 6 glass
+127 3 6 glass
+128 3 6 glass
+129 3 6 observer facing=south powered=0
+130 3 6 observer facing=east powered=0
+131 3 6 observer facing=south powered=0
+132 3 6 iron_trapdoor facing=north half=top open=0 powered=0
+133 3 6 observer facing=west powered=0
+134 3 6 iron_trapdoor facing=north half=top open=0 powered=0
+135 3 6 observer facing=west powered=0
+136 3 6 piston sticky=0 facing=east extended=0
+138 3 6 observer facing=south powered=0
+139 3 6 cyan_glazed_terracotta facing=south
+145 3 6 observer facing=north powered=0
+146 3 6 piston sticky=0 facing=east extended=0
+148 3 6 observer facing=north powered=0
+149 3 6 cyan_glazed_terracotta facing=west
+150 3 6 observer facing=east powered=0
+151 3 6 observer facing=east powered=0
+152 3 6 piston sticky=0 facing=north extended=0
+153 3 6 glass
+154 3 6 glass
+155 3 6 observer facing=west powered=0
+156 3 6 piston sticky=0 facing=east extended=0
+158 3 6 piston sticky=0 facing=down extended=0
+159 3 6 glass
+160 3 6 piston sticky=0 facing=down extended=0
+161 3 6 observer facing=east powered=0
+162 3 6 observer facing=east powered=0
+163 3 6 iron_trapdoor facing=west half=top open=0 powered=0
+164 3 6 observer facing=south powered=0
+8 3 7 piston sticky=0 facing=east extended=0
+10 3 7 cyan_glazed_terracotta facing=north
+11 3 7 glass
+108 3 7 observer facing=west powered=0
+109 3 7 piston sticky=0 facing=east extended=0
+111 3 7 glass
+112 3 7 observer facing=west powered=0
+113 3 7 piston sticky=0 facing=east extended=0
+115 3 7 glass
+116 3 7 glass
+117 3 7 observer facing=west powered=0
+118 3 7 piston sticky=0 facing=east extended=0
+120 3 7 glass
+121 3 7 glass
+122 3 7 observer facing=west powered=0
+123 3 7 piston sticky=0 facing=east extended=0
+125 3 7 observer facing=east powered=0
+126 3 7 iron_trapdoor facing=west half=top open=0 powered=0
+127 3 7 sandstone
+128 3 7 observer facing=east powered=0
+129 3 7 observer facing=south powered=0
+130 3 7 observer facing=north powered=0
+131 3 7 observer facing=east powered=0
+132 3 7 observer facing=east powered=0
+133 3 7 observer facing=east powered=0
+134 3 7 observer facing=north powered=0
+135 3 7 observer facing=west powered=0
+136 3 7 piston sticky=0 facing=east extended=0
+138 3 7 observer facing=down powered=0
+139 3 7 piston sticky=0 facing=east extended=0
+141 3 7 observer facing=west powered=0
+142 3 7 piston sticky=0 facing=east extended=0
+146 3 7 piston sticky=0 facing=east extended=0
+147 3 7 piston sticky=1 facing=west extended=0
+148 3 7 cyan_glazed_terracotta facing=south
+149 3 7 iron_trapdoor facing=south half=top open=0 powered=0
+150 3 7 observer facing=west powered=0
+151 3 7 piston sticky=0 facing=east extended=0
+153 3 7 sandstone
+154 3 7 observer facing=east powered=0
+155 3 7 glass
+156 3 7 glass
+157 3 7 glass
+158 3 7 sandstone
+159 3 7 piston sticky=0 facing=west extended=0
+160 3 7 observer facing=west powered=0
+161 3 7 iron_trapdoor facing=south half=top open=0 powered=0
+162 3 7 observer facing=west powered=0
+163 3 7 sandstone
+164 3 7 iron_trapdoor facing=east half=top open=0 powered=0
+4 3 8 observer facing=north powered=0
+5 3 8 piston sticky=1 facing=west extended=0
+8 3 8 piston sticky=0 facing=east extended=0
+9 3 8 piston sticky=1 facing=west extended=0
+10 3 8 observer facing=east powered=0
+11 3 8 glass
+5 3 9 piston sticky=0 facing=east extended=0
+6 3 9 piston sticky=1 facing=west extended=0
+7 3 9 sandstone
+8 3 9 observer facing=east powered=0
+9 3 9 glass
+10 3 9 glass
+11 3 9 glass
+125 3 9 piston sticky=0 facing=east extended=0
+126 3 9 piston sticky=1 facing=west extended=0
+127 3 9 observer facing=east powered=0
+128 3 9 glass
+129 3 9 piston sticky=0 facing=north extended=0
+130 3 9 observer facing=east powered=0
+131 3 9 observer facing=east powered=0
+132 3 9 iron_trapdoor facing=east half=top open=0 powered=0
+133 3 9 observer facing=north powered=0
+134 3 9 piston sticky=0 facing=north extended=0
+135 3 9 sandstone
+136 3 9 observer facing=west powered=0
+137 3 9 piston sticky=0 facing=east extended=0
+139 3 9 cyan_glazed_terracotta facing=east
+140 3 9 glass
+141 3 9 observer facing=west powered=0
+142 3 9 piston sticky=0 facing=east extended=0
+144 3 9 piston sticky=0 facing=north extended=0
+145 3 9 observer facing=north powered=0
+146 3 9 observer facing=west powered=0
+147 3 9 sandstone
+148 3 9 piston sticky=0 facing=east extended=0
+150 3 9 observer facing=north powered=0
+151 3 9 observer facing=south powered=0
+152 3 9 glass
+153 3 9 iron_trapdoor facing=east half=top open=0 powered=0
+154 3 9 observer facing=west powered=0
+155 3 9 observer facing=west powered=0
+156 3 9 piston sticky=0 facing=east extended=0
+158 3 9 observer facing=south powered=0
+159 3 9 observer facing=south powered=0
+160 3 9 sandstone
+161 3 9 observer facing=east powered=0
+162 3 9 iron_trapdoor facing=west half=top open=0 powered=0
+163 3 9 sandstone
+164 3 9 sandstone
+165 3 9 piston sticky=0 facing=down extended=0
+8 3 10 piston sticky=0 facing=east extended=0
+9 3 10 piston sticky=1 facing=west extended=0
+10 3 10 observer facing=east powered=0
+11 3 10 glass
+107 3 10 observer facing=south powered=0
+118 3 10 observer facing=north powered=0
+123 3 10 observer facing=north powered=0
+124 3 10 piston sticky=0 facing=east extended=0
+126 3 10 piston sticky=0 facing=down extended=0
+127 3 10 observer facing=east powered=0
+128 3 10 observer facing=east powered=0
+129 3 10 observer facing=east powered=0
+130 3 10 observer facing=down powered=0
+131 3 10 glass
+132 3 10 observer facing=north powered=0
+133 3 10 piston sticky=0 facing=east extended=0
+135 3 10 observer facing=south powered=0
+136 3 10 glass
+137 3 10 sandstone
+144 3 10 observer facing=south powered=0
+145 3 10 observer facing=north powered=0
+148 3 10 piston sticky=0 facing=east extended=0
+149 3 10 piston sticky=1 facing=west extended=0
+150 3 10 sandstone
+151 3 10 observer facing=south powered=0
+152 3 10 glass
+153 3 10 observer facing=east powered=0
+154 3 10 observer facing=east powered=0
+155 3 10 observer facing=north powered=0
+156 3 10 glass
+157 3 10 glass
+158 3 10 piston sticky=1 facing=north extended=0
+159 3 10 piston sticky=1 facing=north extended=0
+160 3 10 piston sticky=0 facing=east extended=0
+162 3 10 observer facing=up powered=0
+163 3 10 glass
+164 3 10 piston sticky=0 facing=west extended=0
+165 3 10 observer facing=south powered=0
+13 3 11 piston sticky=0 facing=west extended=0
+14 3 11 sandstone
+18 3 11 observer facing=south powered=0
+27 3 11 observer facing=south powered=0
+119 3 11 piston sticky=0 facing=east extended=0
+120 3 11 piston sticky=1 facing=west extended=0
+121 3 11 observer facing=east powered=0
+122 3 11 glass
+123 3 11 glass
+124 3 11 glass
+125 3 11 glass
+126 3 11 glass
+127 3 11 glass
+128 3 11 glass
+129 3 11 observer facing=west powered=0
+130 3 11 piston sticky=0 facing=east extended=0
+132 3 11 iron_trapdoor facing=south half=top open=0 powered=0
+133 3 11 observer facing=west powered=0
+134 3 11 sandstone
+135 3 11 iron_trapdoor facing=north half=top open=0 powered=0
+136 3 11 cyan_glazed_terracotta facing=south
+137 3 11 observer facing=south powered=0
+138 3 11 observer facing=south powered=0
+139 3 11 observer facing=west powered=0
+140 3 11 observer facing=east powered=0
+141 3 11 observer facing=down powered=0
+144 3 11 observer facing=east powered=0
+145 3 11 iron_trapdoor facing=south half=top open=0 powered=0
+149 3 11 piston sticky=0 facing=east extended=0
+151 3 11 observer facing=south powered=0
+152 3 11 observer facing=east powered=0
+153 3 11 observer facing=north powered=0
+156 3 11 piston sticky=0 facing=east extended=0
+158 3 11 sandstone
+159 3 11 glass
+160 3 11 glass
+161 3 11 glass
+162 3 11 observer facing=down powered=0
+163 3 11 glass
+164 3 11 observer facing=north powered=0
+165 3 11 observer facing=west powered=0
+1 3 12 piston sticky=0 facing=north extended=0
+2 3 12 observer facing=east powered=0
+3 3 12 observer facing=east powered=0
+4 3 12 observer facing=north powered=0
+6 3 12 observer facing=east powered=0
+15 3 12 observer facing=south powered=0
+91 3 12 observer facing=south powered=0
+134 3 12 iron_trapdoor facing=south half=top open=0 powered=0
+136 3 12 piston sticky=0 facing=east extended=0
+138 3 12 observer facing=west powered=0
+149 3 12 piston sticky=0 facing=east extended=0
+151 3 12 observer facing=south powered=0
+152 3 12 observer facing=north powered=0
+154 3 12 glass
+155 3 12 observer facing=west powered=0
+156 3 12 piston sticky=0 facing=east extended=0
+158 3 12 observer facing=south powered=0
+162 3 12 observer facing=north powered=0
+163 3 12 observer facing=west powered=0
+164 3 12 observer facing=west powered=0
+165 3 12 observer facing=west powered=0
+12 3 13 piston sticky=0 facing=east extended=0
+14 3 13 piston sticky=0 facing=north extended=0
+15 3 13 observer facing=east powered=0
+27 3 13 observer facing=north powered=0
+42 3 13 observer facing=east powered=0
+79 3 13 observer facing=west powered=0
+80 3 13 sandstone
+90 3 13 observer facing=north powered=0
+132 3 13 piston sticky=0 facing=east extended=0
+134 3 13 observer facing=north powered=0
+135 3 13 observer facing=west powered=0
+136 3 13 cyan_glazed_terracotta facing=east
+142 3 13 observer facing=up powered=0
+149 3 13 piston sticky=0 facing=east extended=0
+151 3 13 observer facing=east powered=0
+152 3 13 observer facing=north powered=0
+154 3 13 glass
+155 3 13 piston sticky=0 facing=east extended=0
+157 3 13 glass
+158 3 13 iron_trapdoor facing=south half=top open=0 powered=0
+2 3 14 observer facing=north powered=0
+4 3 14 observer facing=east powered=0
+6 3 14 observer facing=east powered=0
+8 3 14 observer facing=east powered=0
+21 3 14 observer facing=east powered=0
+23 3 14 observer facing=east powered=0
+79 3 14 observer facing=west powered=0
+80 3 14 sandstone
+142 3 14 observer facing=up powered=0
+152 3 14 observer facing=west powered=0
+153 3 14 piston sticky=0 facing=east extended=0
+155 3 14 glass
+156 3 14 sandstone
+157 3 14 observer facing=east powered=0
+158 3 14 observer facing=south powered=0
+1 3 15 observer facing=north powered=0
+10 3 15 observer facing=east powered=0
+13 3 15 observer facing=east powered=0
+19 3 15 observer facing=east powered=0
+152 3 15 observer facing=west powered=0
+153 3 15 piston sticky=0 facing=east extended=0
+155 3 15 glass
+156 3 15 piston sticky=0 facing=east extended=0
+158 3 15 glass
+159 3 15 glass
+160 3 15 glass
+161 3 15 glass
+162 3 15 glass
+163 3 15 glass
+164 3 15 glass
+165 3 15 glass
+166 3 15 glass
+167 3 15 glass
+168 3 15 piston sticky=0 facing=west extended=0

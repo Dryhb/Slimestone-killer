@@ -1,0 +1,27 @@
+0 0 2 observer facing=north powered=0
+0 0 3 observer facing=north powered=0
+0 0 4 piston sticky=1 facing=up extended=0
+0 0 5 piston sticky=1 facing=up extended=0
+0 0 6 cobblestone_wall up=0 north=tall east=none south=tall west=none
+0 0 7 piston sticky=1 facing=south extended=1
+0 0 8 piston_head sticky=1 facing=south short=0
+0 0 9 piston sticky=0 facing=north extended=0
+0 1 4 observer facing=north powered=0
+0 1 5 piston sticky=1 facing=south extended=0
+0 1 6 observer facing=down powered=0
+0 1 7 piston sticky=1 facing=south extended=1
+0 1 8 piston_head sticky=1 facing=south short=0
+0 1 9 piston sticky=0 facing=north extended=0
+0 2 6 piston sticky=1 facing=south extended=0
+0 2 7 redstone_block
+0 3 0 observer facing=down powered=0
+0 3 1 observer facing=north powered=0
+0 3 2 redstone_lamp lit=0
+0 3 3 observer facing=north powered=0
+0 3 4 note_block instrument=harp note=0 powered=0
+0 3 5 observer facing=north powered=0
+0 3 6 glass
+0 3 7 piston sticky=1 facing=south extended=1
+0 3 8 piston_head sticky=1 facing=south short=0
+0 3 9 piston sticky=0 facing=north extended=0
+power 0 2 6 4

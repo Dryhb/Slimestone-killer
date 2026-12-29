@@ -1,0 +1,14 @@
+# built here
+/target/
+/.toolchain/
+/engine/c/umcases
+__pycache__/
+
+# this computer only
+.claude/settings.local.json
+
+# other people's talks (screenshots and copied messages)
+/docs/discord/
+/docs/discord2/
+/docs/discord_ideas.txt
+/docs/discord_ideas2.txt

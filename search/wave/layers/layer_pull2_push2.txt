@@ -1,0 +1,17 @@
+0 12 redstone_block
+1 12 slime_block
+2 12 piston sticky=1 facing=west extended=0
+1 13 slime_block
+0 14 piston sticky=0 facing=east extended=0
+1 14 slime_block
+2 14 honey_block
+0 15 redstone_block
+1 15 slime_block
+2 15 glass
+0 16 piston sticky=0 facing=east extended=0
+1 16 slime_block
+2 16 piston sticky=1 facing=west extended=0
+1 17 redstone_block
+mirror 28
+pull 3 12 0
+pull 4 16 3

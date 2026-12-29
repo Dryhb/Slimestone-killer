@@ -1,0 +1,246 @@
+--- a/tools/src/construct/export.rs
++++ b/tools/src/construct/export.rs
+@@ -45,6 +45,12 @@
+     }
+ }
+ 
++/// FINE=RUN of `Layout::right`, 0 to use the ticks from every start instead.
++pub fn fine() -> usize {
++    static FINE: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++    *FINE.get_or_init(|| std::env::var("FINE").ok().and_then(|n| n.parse().ok()).unwrap_or(0))
++}
++
+ impl Layout {
+     /// What the engine calls the block of this cell.
+     fn block(&self, cell: &Cell, powered: bool) -> Block {
+@@ -62,7 +68,7 @@
+     }
+ 
+     /// Every piston with the role that it has: the k-th of a column takes the k-th firing.
+-    pub(crate) fn cast(&self) -> Vec<&Role> {
++    pub fn cast(&self) -> Vec<&Role> {
+         let mut ranks = BTreeMap::new();
+         self.world.pistons.iter().map(|q| {
+             let rank = ranks.entry(q.column).or_insert(0);
+@@ -332,6 +338,51 @@
+         self.from_ticks(limit, starts, cycles, 1)
+     }
+ 
++    /// How far it is from flying: for how many ticks it does as planned, at most a cycle from each tick of the cycle, all added up.
++    pub fn far(&self, limit: usize) -> usize {
++        let (mut sim, c) = (Sim::new(), self.world.c);
++        if fine() == 0 { return (0..c).map(|t| self.watch(&mut sim, limit, [0; 3], t, c, true).map_or(c, |(at, _)| at - t) as usize).sum(); }
++        self.right(&mut sim, limit)
++    }
++
++    /// How much it does right: for every 3 gt of the cycle alone, and then RUN times that from the start that goes best, for as long as all is right, up to
++    /// a cycle. The first shows every piston that gets its power and its updates in the right order, the second whether one leads to the next.
++    /// So a flyer has (1 + RUN) times all of its segments and pistons in all parts of the cycle.
++    fn right(&self, sim: &mut Sim, limit: usize) -> usize {
++        let (w, cast) = (&self.world, self.cast());
++        let all = w.segments.len() + self.pistons.len();
++        let good = |sim: &mut Sim, t: i32| {
++            let there: HashMap<Pos, Block> = sim.cells().iter().map(|c| (c.at, c.moving.map_or(c.block, |g| g.block))).collect();
++            let mut good = vec![true; w.segments.len()];
++            for cell in &self.cells {
++                let at = [cell.x + w.segments[cell.segment].made(t), cell.lane.0, cell.lane.1];
++                if there.get(&at).map(|&b| unpowered(b)) != Some(self.block(cell, false)) { good[cell.segment] = false; }
++            }
++            // One that fires next may be on its way already.
++            let pistons = self.pistons.iter().zip(&cast).filter(|(&(lane, x), role)| match there.get(&[x + role.at(t), lane.0, lane.1]) {
++                Some(Block::Piston { extended, .. }) => !extended || role.since(t) == 0,
++                _ => false,
++            }).count();
++            good.into_iter().filter(|g| *g).count() + pistons
++        };
++        let (mut alone, mut best) = (0, 0);
++        for t in (0..w.c).step_by(3) {
++            if self.snapshot(t).load(sim, [0; 3], limit).is_err() { continue; }
++            let mut sum = 0;
++            for m in 1..=w.c / 3 {
++                // Looks before the last of the three, as the next strokes may be that early.
++                if (0..2).any(|_| sim.tick().is_err()) { break; }
++                let now = good(sim, t + 3 * m);
++                if sim.tick().is_err() { break; }
++                if m == 1 { alone += now; }
++                sum += now;
++                if now < all { break; }
++            }
++            best = best.max(sum);
++        }
++        alone + fine() * best
++    }
++
+     /// Does it fly from at least so many ticks of the cycle, at every place?
+     fn from_ticks(&self, limit: usize, starts: u64, cycles: i32, least: i32) -> bool {
+         let (mut sim, c) = (Sim::new(), self.world.c);
+--- a/tools/src/construct/build/search.rs
++++ b/tools/src/construct/build/search.rs
+@@ -20,6 +20,17 @@
+ 
+ /// The lightest layout found in about `steps` placements. After every round the worst flyers are replaced by the
+ /// best ones. With a `known` layout it starts from what that has of this plan: the segments that move the same.
++/// scratch: DROP=percent that `far` may drop in one step, 100 for no such rule
++fn drop() -> usize {
++    static DROP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++    *DROP.get_or_init(|| std::env::var("DROP").ok().and_then(|d| d.parse().ok()).unwrap_or(100))
++}
++
++fn lack() -> f64 {
++    static LACK: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
++    *LACK.get_or_init(|| std::env::var("LACK").ok().and_then(|d| d.parse().ok()).unwrap_or(0.0))
++}
++
+ pub fn build(plan: &Plan, steps: usize, seed: u64, known: Option<&Layout>) -> Option<Layout> {
+     build_with(plan, steps, seed, known, &SQUEEZERS.map(|s| s.1), BUILDERS, None)
+ }
+@@ -136,7 +147,11 @@
+     }
+     b.points = known.is_none() && segments >= MANY;
+     let steps = if b.points { steps.max((usual_steps(plan) as f64 * LEAST) as usize * count / BUILDERS) } else { steps };
+-    let energy = |f: &Option<Found>| f.as_ref().map_or(f64::INFINITY, |f| f.energy);
++    // Those that do little of what they should count as heavier (LACK: how much), or else the teams that go on are light and nowhere near flying.
++    let (c, slots) = (plan.world.c as usize, plan.world.c as usize / 3);
++    let fine = crate::construct::export::fine();
++    let full = if fine == 0 { c * c } else { (1 + fine) * slots * (segments + pistons(plan)) } as f64;
++    let energy = |f: &Option<Found>| f.as_ref().map_or(f64::INFINITY, |f| if drop() >= 100 || f.far == usize::MAX { f.energy } else { f.energy * (1.0 + lack() * (1.0 - f.far as f64 / full).max(0.0)) });
+     let sorted = |mut flyers: Vec<Option<Found>>| {
+         flyers.sort_by(|a, b| energy(a).total_cmp(&energy(b)));
+         flyers
+@@ -246,6 +261,8 @@
+     pub(super) energy: f64,
+     pub(super) best: State,
+     pub(super) rank: Vec<usize>,
++    /// See `Layout::far`.
++    pub(super) far: usize,
+ }
+ 
+ impl Builder<'_> {
+@@ -285,7 +302,8 @@
+     pub(super) fn found(&self, state: State) -> Found {
+         let weights = self.weights(&state);
+         let rank = self.real(&state, &weights).unwrap_or_else(|| vec![usize::MAX]);
+-        Found { best: state.clone(), energy: self.energy(&weights), rank, state, weights }
++        let far = self.far(&state);
++        Found { best: state.clone(), energy: self.energy(&weights), rank, state, weights, far }
+     }
+ 
+     /// Does it fly? Returns its ranked loads (including any attached updaters) if it does.
+@@ -304,6 +322,12 @@
+         }
+         let ok = layout.flies(layout.limit().max(GAME), 1, 4);
+         if !ok {
++            if let Ok(dir) = std::env::var("DUMP_FAIL") {
++                static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++                let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++                let top = layout.loads().into_iter().max().unwrap_or(0);
++                if n < 4000 { let _ = std::fs::write(format!("{dir}/pl{top:02}_{n}.layout"), layout.write()); }
++            }
+             return None;
+         }
+         let mut loads = ranked(&layout.loads());
+@@ -317,6 +341,15 @@
+         Some(loads)
+     }
+ 
++    fn far(&self, state: &State) -> usize {
++        if drop() >= 100 || self.loose || !self.tables.has_zero { return usize::MAX; }
++        let layout = self.layout(state);
++        // AIM=limit that it should fly with, even if it is still heavier.
++        static AIM: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++        let aim = *AIM.get_or_init(|| std::env::var("AIM").ok().and_then(|d| d.parse().ok()).unwrap_or(usize::MAX));
++        layout.far(layout.limit().min(aim).max(GAME))
++    }
++
+     /// Connects the blocks of a loose flyer.
+     fn tighten(&mut self, state: &State) -> Option<Found> {
+         let Some(state) = self.route(state) else {
+@@ -360,11 +393,17 @@
+     }
+ 
+     /// Goes on from here if it is not too heavy.
+-    pub(super) fn accept(&self, found: &mut Found, next: Weighed, most: f64) -> bool {
++    pub(super) fn accept(&mut self, found: &mut Found, next: Weighed, most: f64) -> bool {
+         let energy = self.energy(&next.1);
+         if energy > most || self.circular(&next.0) {
+             return false;
+         }
++        // It may get a little further from flying, but not much at once.
++        let far = self.far(&next.0);
++        if far < found.far && far + self.mixer.below(1 + found.far * drop() / 100) < found.far {
++            return false;
++        }
++        found.far = far;
+         ((found.state, found.weights), found.energy) = (next, energy);
+         let est = ranked(&self.sums(&found.weights));
+         if est < found.rank {
+--- a/tools/src/construct/build/place.rs
++++ b/tools/src/construct/build/place.rs
+@@ -5,6 +5,12 @@
+ /// A piston is first looked a place for with no longer path of new glue than this, which is nearly always enough, and then with any.
+ const SHORT: u16 = 6;
+ 
++/// BESIDE=so many places beside pistons of the same tick are tried for every piston (see `Builder::beside`).
++fn beside() -> usize {
++    static MANY: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++    *MANY.get_or_init(|| std::env::var("BESIDE").ok().and_then(|n| n.parse().ok()).unwrap_or(0))
++}
++
+ impl Spot {
+     /// What may power it. Only with `rich` also glue of other segments, see `Builder::rich`.
+     pub(super) fn powers(&self, rich: bool) -> impl Iterator<Item = &Feed> {
+@@ -143,6 +149,8 @@
+         let (best, filled) = self.cheapest(state, job, &atoms, &area, &w, &market);
+         self.free = places;
+         let looked = best.len();
++        let mut best = best;
++        best.extend(self.beside(state, &atoms, &options));
+         self.settled |= looked == 0 && filled;
+         let (mut found, mut heavy): (Option<(f64, Weighed)>, bool) = (None, false);
+         for (cost, o, at) in best {
+@@ -166,6 +174,34 @@
+         found.map(|f| f.1)
+     }
+ 
++    /// Places right beside a piston (or its head) that acts in the same tick, whichever segments they belong to: when one goes out or comes in, the
++    /// other gets an update, and that lets it go out and in within one tick. A few of them at random, for pistons that do that.
++    fn beside(&mut self, state: &State, atoms: &[(Atom, At)], options: &[(usize, usize, usize)]) -> Vec<(f64, usize, At)> {
++        let many = beside();
++        if many == 0 || !self.tables.has_zero { return vec![]; }
++        let world = &self.plan.world;
++        let mut all: Vec<(usize, At)> = vec![];
++        for (o, &(spot, ..)) in options.iter().enumerate() {
++            let role = &world.pistons[spot].roles[0];
++            for shot in role.shots.iter().filter(|s| s.zero()) {
++                let f = shot.fire.rem_euclid(world.c);
++                for q in &state.pistons {
++                    let (other, piston) = (&world.pistons[q.spot].roles[0], &world.pistons[q.spot]);
++                    if !(other.since(f) == 0 || other.retracts(f)) { continue; }
++                    let x = q.at.1 + other.at(f) - role.at(f);
++                    all.extend(SIDE.iter().flat_map(|&d| [x, x + piston.face].map(|x| (o, (q.at.0.wrapping_add(d), x)))));
++                }
++            }
++        }
++        self.mixer.shuffle(&mut all);
++        let mut out = vec![];
++        for (o, at) in all {
++            if out.len() >= many { break; }
++            if !out.contains(&(0.0, o, at)) && self.allowed(state, atoms, Atom::Piston(options[o].0), at) { out.push((0.0, o, at)); }
++        }
++        out
++    }
++
+     /// The column of a piston, if another one of it is there.
+     pub(super) fn column(&self, state: &State, job: Job) -> Option<usize> {
+         state.pistons.iter().find(|p| (p.job.0, p.job.1) == (job.0, job.1)).map(|p| self.plan.world.pistons[p.spot].column)
+--- a/tools/src/construct/build/crew.rs
++++ b/tools/src/construct/build/crew.rs
+@@ -121,7 +121,7 @@
+     Placed { job orbit spot at needs source blocks updater }
+     Source { segment kind at through relay early }
+     State { choice ties joined glue sources pistons orbits symmetry middle }
+-    Found { state weights energy best rank }
++    Found { state weights energy best rank far }
+     Layout { world cells pistons updaters counted }
+     World { c segments slime pistons together relays }
+     Link { from on to ahead }

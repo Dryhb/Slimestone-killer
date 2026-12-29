@@ -1,0 +1,20 @@
+word 000100100100
+word 100000100100
+word 100100000100
+word 100100100000
+arrow 0 push 1 2
+arrow 0 pull 3 1
+arrow 1 pull 0 1
+arrow 1 push 2 2
+arrow 2 pull 1 1
+arrow 2 push 3 2
+arrow 3 push 0 2
+arrow 3 pull 2 1
+pin 0 push 1 6 9
+pin 0 pull 3 3
+pin 1 pull 0 6
+pin 1 push 2 0 9
+pin 2 pull 1 9
+pin 2 push 3 0 3
+pin 3 push 0 3 6
+pin 3 pull 2 0

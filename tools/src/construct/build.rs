@@ -1,0 +1,408 @@
+//! Places the pistons of a plan with their glue and power, and keeps moving them to lighter places.
+//!
+//! A `State` always obeys the physics tables. The one way to change it: take some pistons out with everything that
+//! only they need, and put them back one by one where they cost least. An empty state with all pistons to be put in
+//! is the start.
+
+use super::bits::Bits;
+use super::layout::{circle, step, Cell, Kind, Lane, Layout, Updater};
+use super::loads::{self, Riders};
+use super::physics::{middle, Atom, Joint, On, Role};
+use super::plan::{Feed, Group, Memory, Near, Never, Plan, Spot};
+use super::side_by_side;
+use std::cell;
+use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
+
+mod around;
+mod board;
+mod costs;
+pub mod crew;
+pub mod explore;
+mod free;
+mod glue;
+mod joints;
+pub mod known;
+mod lists;
+mod mates;
+mod place;
+mod points;
+mod price;
+mod search;
+mod squeeze;
+mod symmetry;
+mod tables;
+mod ties;
+pub mod trial;
+use around::{Around, Market};
+use board::{around, lane, moved, number, places, spread, stamp, Area, At, Costs, Lanes, Window, ANY, BLOCK, FAR, GLUE, KINDS, MIDDLE, OBSERVER, PULSE, ROW, SIDE};
+use crew::Crew;
+use free::{Clashes, AT_HAND};
+use joints::{Joined, Shove};
+use lists::Lists;
+use price::{ranked, Price, Weighed, Weights};
+pub use price::{score, too_many, weight};
+pub use search::{build, build_in, usual_steps, Outcome, Search, Watch};
+use search::{build_with, Found, BUILDERS, GROWTH};
+use squeeze::{SQUEEZERS, SELDOM, RUNG, RUNGS, MATES};
+use symmetry::Symmetry;
+pub(super) use tables::{code, Blocks, Clashing, Quick, Tables};
+use tables::{BLOCKS, RIDES, RIDE_BESIDE, RIDE_GLUE, RIDE_OTHER};
+use ties::Ties;
+
+/// A piston to place: its group, the share of the moves that it makes with the others of its column, and its number there.
+type Job = (usize, usize, usize);
+
+fn beyond(at: At, direction: u8) -> At {
+    let (to, x) = step(lane(at.0), at.1, direction);
+    (number(to), x)
+}
+
+/// Numbers that only look random: the same every time, so a graph always gives the same flyer.
+pub struct Mixer(pub u64);
+impl Mixer {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let z = (self.0 ^ self.0 >> 30).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        let z = (z ^ z >> 27).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ z >> 31
+    }
+    pub fn below(&mut self, n: usize) -> usize {
+        (((self.next() >> 32) * n as u64) >> 32) as usize
+    }
+    /// The number of one of these, each as likely as it says.
+    fn weighted(&mut self, likely: &[f64]) -> usize {
+        let mut left = likely.iter().sum::<f64>() * self.below(1 << 20) as f64 / f64::from(1 << 20);
+        likely.iter().position(|one| { left -= one; left < 0.0 }).unwrap_or(0)
+    }
+    pub(super) fn shuffle<T>(&mut self, list: &mut [T]) {
+        for i in (1..list.len()).rev() {
+            list.swap(i, self.below(i + 1));
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct PlacedUpdater {
+    at: At,
+    face: u8,
+}
+
+#[derive(Clone)]
+struct Placed {
+    job: Job,
+    /// The same for all its images.
+    orbit: usize,
+    spot: usize,
+    at: At,
+    /// Glue that it needs, with its segment. What its power goes through is not in here: that stays as long as the source, see `Builder::needed`.
+    needs: Few<(usize, At)>,
+    /// The sources that it needs: its power, the redstone blocks that it pushes, and what pushes it from behind, if that is no glue.
+    source: usize,
+    blocks: Few<usize>,
+    /// Sideways piston that updates this one for a pulse of no ticks.
+    updater: Option<PlacedUpdater>,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Source {
+    segment: usize,
+    kind: Kind,
+    at: At,
+    /// The glue that an observer powers through, and which of `World::relays` that is if it is of another segment.
+    through: Option<At>,
+    relay: Option<usize>,
+    /// True for an observer dropped by a sticky pusher (`Piston::leaves`) with a 0-tick pulse.
+    early: bool,
+}
+
+#[derive(Clone)]
+struct State {
+    /// Per group: how its moves are shared out.
+    choice: Lists<usize>,
+    ties: Ties,
+    /// Which segments one stroke moves, see `rejoin`.
+    joined: Joined,
+    glue: Lists<At>,
+    sources: Vec<Option<Source>>,
+    pistons: Vec<Placed>,
+    orbits: usize,
+    symmetry: Option<Arc<Symmetry>>,
+    /// Where the images of lane 0, 0 are: says around which lane everything turns.
+    middle: Lane,
+}
+
+/// A list that is nearly always short, and then has no memory of its own, so that a state is quick to copy.
+#[derive(Clone, Default)]
+struct Few<T> {
+    some: [T; 3],
+    count: usize,
+    /// All of them, when there are more.
+    all: Vec<T>,
+}
+impl<T: Copy> Few<T> {
+    fn push(&mut self, new: T) {
+        if let Some(one) = self.some.get_mut(self.count) { *one = new } else {
+            if self.all.is_empty() {
+                self.all.extend(self.some);
+            }
+            self.all.push(new);
+        }
+        self.count += 1;
+    }
+}
+impl<T> std::ops::Deref for Few<T> {
+    type Target = [T];
+    fn deref(&self) -> &[T] {
+        if self.all.is_empty() { &self.some[..self.count] } else { &self.all }
+    }
+}
+impl<T> std::ops::DerefMut for Few<T> {
+    fn deref_mut(&mut self) -> &mut [T] {
+        if self.all.is_empty() { &mut self.some[..self.count] } else { &mut self.all }
+    }
+}
+
+/// Why something that a builder tried came to nothing.
+#[derive(Clone, Copy)]
+enum Miss {
+    Place,
+    Heavy,
+    Glue,
+    Power,
+    Join,
+    Start,
+    Tight,
+    Graft,
+}
+/// The same in words.
+const MISSES: [&str; 8] = [
+    "no place for a piston", "too heavy with the piston", "no room for the glue that carries it", "no room for its power", "its blocks cannot be connected",
+    "gave up a start", "could not connect a loose flyer", "two changes do not go together",
+];
+
+struct Builder<'a> {
+    plan: &'a Plan,
+    tables: &'a Tables,
+    price: Arc<Price>,
+    /// How often each segment was one of the heaviest lately, from 0 to 1.
+    heaviest: Vec<f64>,
+    n: usize,
+    mixer: Mixer,
+    /// Kept, because making them takes time.
+    free: Vec<u64>,
+    bad: Vec<u64>,
+    costs: Vec<Costs>,
+    boards: [Vec<u64>; 4],
+    /// Clashes that were asked for lately, each in the place that its key gives: the key and both sets.
+    at_hand: Vec<cell::Cell<u64>>,
+    /// For lists of new atoms, and which segments one stroke moves (`Joints::number`): what clashes with them, as if all glue was of different materials.
+    clashes: HashMap<(Vec<usize>, Option<usize>), Clashes>,
+    steps: usize,
+    /// How many of the turns each squeezer gets, and the one that had the last turn.
+    mix: Vec<usize>,
+    used: usize,
+    /// Does it look for flyers that are their own image?
+    symmetric: bool,
+    /// Do segments that play the same part share out their moves the same way?
+    alike: bool,
+    /// Does it now also make what is seldom better and takes long to look through: pistons that shove, and power through glue of another segment?
+    /// It does in one of so many turns (`SELDOM`), and what is there already it keeps anyway.
+    rich: bool,
+    /// Does it start from a layout of points?
+    points: bool,
+    /// Is the flyer loose: only the blocks that pistons need are there, and what connects them is an estimate?
+    loose: bool,
+    /// Is there no sense in looking further away for a place for the last piston? Then there was one that is too heavy, or there were enough places and none
+    /// of them worked out.
+    settled: bool,
+    /// Why the last piston could not be put in the last place that was tried, and how often it was what.
+    why: Miss,
+    misses: [usize; MISSES.len()],
+    watch: Option<Watch<'a>>,
+}
+
+impl<'a> Builder<'a> {
+    fn new(plan: &'a Plan, tables: &'a Tables, mix: &[usize], seed: u64) -> Self {
+        let mut mix = mix.to_vec();
+        if plan.pinned {
+            // Only then: all other plans are built as if there was no such squeezer.
+            if let Some(turns) = mix.get_mut(RUNG) { *turns += RUNGS; }
+        }
+        Builder { plan, tables, price: Price::new(GROWTH.0), heaviest: vec![0.0; plan.world.segments.len()], n: plan.world.segments.len(), free: vec![], bad: vec![], boards: Default::default(), at_hand: vec![cell::Cell::new(0); (1 + 2 * tables.words) << AT_HAND], clashes: HashMap::new(), costs: plan.world.segments.iter().map(|_| Costs::new()).collect(), mixer: Mixer(seed << 32), steps: 0, mix, used: 0, symmetric: seed % 8 < 4, alike: seed % 2 == 1, rich: false, points: false, loose: false, settled: false, why: Miss::Place, misses: [0; MISSES.len()], watch: None }
+    }
+
+    fn atoms(&self, state: &State) -> Vec<(Atom, At)> {
+        // A source is at most four atoms, and mostly three.
+        let mut out = Vec::with_capacity(state.glue.count() + 3 * state.sources.len() + state.pistons.len() + 8);
+        out.extend(state.glue.every().map(|(s, at)| (Atom::Glue(s), at)));
+        for source in state.sources.iter().flatten() {
+            out.extend(Self::source_atoms(source));
+        }
+        out.extend(state.pistons.iter().map(|p| (Atom::Piston(p.spot), p.at)));
+        out
+    }
+
+    fn source_atoms(source: &Source) -> impl Iterator<Item = (Atom, At)> + Clone {
+        let s = source.segment;
+        // What powers pistons by quasi connectivity counts in the lane below.
+        let below = |at: At| (at.0.wrapping_sub(ROW), at.1);
+        let all = match source.kind {
+            Kind::Observer(d) => {
+                let out = source.through.unwrap_or_else(|| beyond(source.at, d));
+                let on = if source.early { On::Early } else { On::Pulse };
+                let rest = [Some((Atom::Eye(s), beyond(source.at, d ^ 1)))];
+                let [power, more] = match (source.through, source.relay) {
+                    (_, Some(r)) => [Some((Atom::Through(r), out)), None],
+                    (Some(_), None) => [Some((Atom::Power(s, on), out)), Some((Atom::Quasi(s, on), below(out)))],
+                    (None, None) => [Some((Atom::Point(s, on), out)), if source.early { None } else { Some((Atom::Under(s), below(out))) }],
+                };
+                [rest[0], power, more]
+            }
+            Kind::Redstone => [Some((Atom::Power(s, On::Still), source.at)), Some((Atom::Quasi(s, On::Still), below(source.at))), None],
+            Kind::Terracotta | Kind::Stone | Kind::Lamp => [Some((Atom::Wire(s), source.at)), None, None],
+            Kind::Glass | Kind::Glue | Kind::Idle(..) => [None; 3],
+        };
+        let block = if source.kind == Kind::Terracotta { Atom::Slick(s) } else { Atom::Solid(s) };
+        [Some((block, source.at))].into_iter().chain(all).flatten()
+    }
+
+    /// The blocks that would give a piston in this place some power that needs no glue, see `Feed::blocks`.
+    fn feeding(at: At, feed: &Feed, face: i32) -> impl Iterator<Item = Source> {
+        let segment = feed.near.segment;
+        let early = feed.on == On::Early;
+        feed.blocks(face).into_iter().map(move |(kind, to, dx)| Source { segment, kind, at: (at.0.wrapping_add(number(to)), at.1 + dx), through: None, relay: None, early })
+    }
+
+    /// A flyer without blocks yet.
+    fn empty(&self, symmetry: Option<Arc<Symmetry>>) -> State {
+        let choice = Lists::new(self.plan.groups.len());
+        State { ties: self.ties(&choice).expect("the plan has materials"), joined: Joined::default(), choice, glue: Lists::new(self.n), sources: vec![], pistons: vec![], orbits: 0, symmetry, middle: (0, 0) }
+    }
+
+    /// A flyer from nothing, if it takes at most so many steps.
+    fn start(&mut self, tries: usize, steps: usize) -> Option<State> {
+        let plan = self.plan;
+        let symmetry = if self.symmetric { (0..100).find_map(|_| Symmetry::random(plan, &mut self.mixer)).map(Arc::new) } else { None };
+        let mut state = self.empty(symmetry);
+        state.around((MIDDLE, MIDDLE), &mut self.mixer);
+        let mut todo = vec![];
+        for g in 0..plan.groups.len() {
+            todo.extend(self.share(&mut state, g)?);
+        }
+        self.rejoin(&mut state).ok()?;
+        self.mixer.shuffle(&mut todo);
+        self.finish(state, todo, tries, steps)
+    }
+
+    /// Places the pistons that are still to do, if that takes at most so many steps.
+    fn finish(&mut self, state: State, mut todo: Vec<Job>, tries: usize, steps: usize) -> Option<State> {
+        let (plan, end) = (self.plan, self.steps.saturating_add(steps));
+        let mut now = self.weigh(state);
+        let (mut failed, mut last) = (0, None::<Job>);
+        while !todo.is_empty() {
+            if self.steps >= end {
+                return None;
+            }
+            let state = &now.0;
+            // First what hangs on segments that are there.
+            let there = |s: usize| !state.glue[s].is_empty();
+            let sources = |job: &Job| plan.groups[job.0].shares[job.1].spots.iter().map(|&s| plan.spots[s].source);
+            let near = |job: &Job| usize::from(there(plan.groups[job.0].victim)) + usize::from(sources(job).any(there));
+            // The other half of a rung comes right after the first one, while there is still room beside that.
+            let mate = last.take().and_then(|one| todo.iter().position(|&other| plan.rung(one, other)));
+            let i = mate.or_else(|| (0..todo.len()).max_by_key(|&i| near(&todo[i])))?;
+            let job = todo.swap_remove(i);
+            if let Some(next) = self.insert(&now, job, if mate.is_some() { tries.max(MATES) } else { tries }, f64::INFINITY) {
+                now = next;
+                last = plan.pinned.then_some(job);
+                continue;
+            }
+            // No room: take out some pistons that are in the way, and do those later.
+            failed += 1;
+            // The next layout is there sooner than a place for all of them.
+            let most = if self.points { 0 } else { 4 * state.pistons.len() };
+            if failed > 20 + most || state.pistons.is_empty() {
+                return None;
+            }
+            let ends: Vec<usize> = sources(&job).chain([plan.groups[job.0].victim]).collect();
+            let mut close: Vec<&Placed> = state.pistons.iter().filter(|p| {
+                [plan.spots[p.spot].source, plan.world.pistons[p.spot].victim].iter().any(|s| ends.contains(s))
+            }).collect();
+            self.mixer.shuffle(&mut close);
+            let close = Self::some(close.into_iter(), 1 + self.mixer.below(3));
+            let mut state = now.0;
+            self.remove(&mut state, |p| close.iter().any(|c| c.0 == p.orbit));
+            now = self.weigh(state);
+            todo.push(job);
+            todo.extend(close.into_iter().map(|c| c.1));
+        }
+        Some(now.0)
+    }
+
+    /// Do pistons wait for each other within a tick? One that pulls only retracts when its power goes, and what carries that may be pulled then too.
+    fn circular(&self, state: &State) -> bool {
+        let (world, mut waits) = (&self.plan.world, vec![]);
+        for p in &state.pistons {
+            let q = &world.pistons[p.spot];
+            let Some(source) = state.sources.get(p.source).copied().flatten().filter(|_| q.sticky) else { continue };
+            let track = &world.segments[source.segment];
+            for shot in q.roles.iter().flat_map(|role| &role.shots) {
+                let t = shot.hits(true).rem_euclid(world.c);
+                // An observer has power at some ticks only.
+                if track.goes(t) && (source.kind == Kind::Redstone || track.pulses_at(t, false)) { waits.push([(q.victim, t), (source.segment, t)]); }
+            }
+        }
+        if waits.is_empty() { return false; }
+        waits.extend(Self::chains(&self.shoves(&state.choice)).into_iter().map(|Shove { of, with, tick }| [(with, tick as i32), (of, tick as i32)]));
+        circle(&waits).is_some()
+    }
+
+    fn layout(&self, state: &State) -> Layout {
+        let mut world = self.plan.world.clone();
+        world.slime = self.materials(state);
+        let mut used: Vec<usize> = state.sources.iter().flatten().filter_map(|o| o.relay).collect();
+        used.sort_unstable();
+        used.dedup();
+        world.relays = used.into_iter().map(|r| self.plan.world.relays[r]).collect();
+        world.together = Self::chains(&self.shoves(&state.choice)).into_iter().map(|Shove { of, with, tick }| Joint { of, with, tick, blocks: None }).collect();
+        world.pistons = state.pistons.iter().map(|p| {
+            let mut q = self.plan.world.pistons[p.spot].clone();
+            let want = &self.plan.spots[p.spot];
+            let contact_at = (p.at.0, p.at.1 + want.contact + want.plate);
+            if !q.sticky && q.face == 1 && !self.plan.without.has("sticky")
+                && q.roles.iter().all(|r| r.shots.iter().all(|s| s.hold <= 0))
+                && state.sources.iter().flatten().any(|o| o.early && o.segment == q.victim && o.at == contact_at)
+            {
+                q.leaves = true;
+            }
+            q
+        }).collect();
+        let mut cells: Vec<Cell> = state.glue.every().map(|(segment, (i, x))| Cell { segment, kind: Kind::Glue, lane: lane(i), x }).collect();
+        cells.extend(state.sources.iter().flatten().map(|o| Cell { segment: o.segment, kind: o.kind, lane: lane(o.at.0), x: o.at.1 }));
+        let updaters = state.pistons.iter().enumerate().filter_map(|(q, p)| {
+            let u = p.updater?;
+            Some(Updater { of: q, face: u.face, sticky: false, lane: lane(u.at.0), x: u.at.1, role: None })
+        }).collect();
+        let mut layout = Layout { world, cells, pistons: state.pistons.iter().map(|p| (lane(p.at.0), p.at.1)).collect(), updaters, counted: None };
+        layout.carriers();
+        Self::attach_updaters(&mut layout);
+        layout
+    }
+}
+
+impl Plan {
+    /// Do these two pistons make a rung: a push and a pull the other way, between the same segments and at the same tick? See `ring`.
+    fn rung(&self, one: Job, other: Job) -> bool {
+        let of = |job: Job| {
+            let (group, share) = (&self.groups[job.0], &self.groups[job.0].shares[job.1]);
+            share.spots.first().map(|&s| (self.spots[s].source, group.victim, self.world.pistons[s].sticky, share.moves.first()))
+        };
+        of(one).zip(of(other)).is_some_and(|(a, b)| (a.0, a.1, a.2, a.3) == (b.1, b.0, !b.2, b.3))
+    }
+
+    /// What the builders of this plan tried that came to nothing: why, and how often.
+    pub fn misses(&self) -> Vec<(&'static str, usize)> {
+        MISSES.into_iter().zip(self.tables.get().map_or([0; MISSES.len()], |tables| *tables.misses.lock().unwrap())).collect()
+    }
+}

@@ -1,0 +1,10 @@
+word 1000000000 slime
+word 0000001000 slime
+cell 0 Glue 32768 32768 32769
+cell 1 Glue 32768 32769 32768
+cell 0 Observer:4 32769 32768 32769
+cell 1 Observer:5 32769 32769 32768
+piston 0 0 1 0 32768 32768 32768
+role 0:1 0 6 - -
+piston 1 1 -1 2 32768 32769 32769
+role 4:1 0 0 - -
