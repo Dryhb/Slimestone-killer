@@ -1,5 +1,7 @@
 # Slimestone-killer
 
+**[Browse the flying machines in your browser](https://dryhb.github.io/Slimestone-killer/)**: 3D view, carry graph, timing table and `.litematic` download. Nothing to install.
+
 Related projects: the [Flying Machine DB](https://github.com/KK-mp4/fmdb) by KK-mp4 and the [Bedrock flying machine simulator](https://github.com/77Tigers/FastFlyingMachineSimulatorMCBE) by 77Tigers.
 
 A program that designs Minecraft flying machines (Java 26.3). It goes from a **graph** (which segment pushes or pulls which) to a **timing** to **real blocks**, and
@@ -9,12 +11,12 @@ flies every result in a simulator.
 
 ## Where it stands (project halted 2026-12-28)
 
-| speed | lightest engine here | push limit (PL) |
+| speed | lightest engine here (click to view it) | push limit (PL) |
 |---|---|---|
-| 4.44 b/s | `search/suite/2in9_exp_pl8_25b.layout` | 8 |
-| 5.00 b/s | `search/suite/3in12_pl12.layout` | 12 |
-| 5.33 b/s | `search/suite/fm987_4in15_4in15_pl16.layout` | 16 |
-| 5.56 b/s | `search/suite/5in18_pl20.layout` | 20 |
+| 4.44 b/s | [2in9_exp_pl8_25b](https://dryhb.github.io/Slimestone-killer/#2in9_exp_pl8_25b) | 8 |
+| 5.00 b/s | [3in12_pl12](https://dryhb.github.io/Slimestone-killer/#3in12_pl12) | 12 |
+| 5.33 b/s | [fm987_4in15_4in15_pl16](https://dryhb.github.io/Slimestone-killer/#fm987_4in15_4in15_pl16) | 16 |
+| 5.56 b/s | [5in18_pl20](https://dryhb.github.io/Slimestone-killer/#5in18_pl20) | 20 |
 
 Nothing under PL 16 flies above 5 b/s yet. The best lead is a chain by Pingu that runs at 5.33 b/s with PL 12, but its two ends are open, so it is not yet an
 engine. State, ideas and next steps: [docs/README.md](docs/README.md).
@@ -23,30 +25,17 @@ All results are from the simulator here, not from the game.
 
 ## Look at the machines
 
+On the website: <https://dryhb.github.io/Slimestone-killer/>. **B** opens the bank of machines, **P** the chart of speed against push limit. A machine's name after `#` links straight to it.
+
+The layout files are in `search/suite/`. To run the website on your own computer:
+
 ```bash
 python3 -m http.server 8126 --bind 127.0.0.1 --directory web
 ```
 
-Then open http://localhost:8126. **B** opens the bank of machines (3D view, carry graph, timing table, `.litematic` export), **P** the chart of speed against push limit.
+Then open http://localhost:8126.
 
-## Put it on GitHub Pages
-
-The website is plain files, with nothing to build or test. `./publish.sh` pushes only `web/`, as last committed, to the branch `gh-pages`; the rest of the project stays on your computer. GitHub Pages is free for a public repository.
-
-1. Make an empty public repository on github.com.
-2. Tell git where it is (once):
-
-```bash
-git remote add pages git@github.com:YOUR-NAME/REPOSITORY.git
-```
-
-3. Publish, and again after every change you commit:
-
-```bash
-./publish.sh
-```
-
-4. Once: in the repository's *Settings → Pages*, choose *Deploy from a branch*, then `gh-pages` and `/ (root)`. The site is then at `https://YOUR-NAME.github.io/REPOSITORY/`.
+The website is the plain files in `web/`. Every push to `main` publishes it on GitHub Pages ([static.yml](.github/workflows/static.yml)).
 
 ## Build
 
