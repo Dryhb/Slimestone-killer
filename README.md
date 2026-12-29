@@ -95,7 +95,7 @@ cargo test --release --manifest-path jsim/Cargo.toml --target-dir target
 | `web/` | the website |
 | `cases/`, `py/` | test cases and scripts |
 | `docs/` | notes, ideas and findings |
-| `From_Pingu/` | files as Pingu sent them |
+| `From_Pingu/` | files as Pingu sent them (kept out of git) |
 
 More: [PROGRESS.md](PROGRESS.md) (history and rules of the model), [BLOCK_BUILDING_PLAN.md](BLOCK_BUILDING_PLAN.md) (plan for the builder).
 
@@ -103,6 +103,6 @@ The screenshots and texts of Discord talks that some notes mention are kept out 
 
 ## Credits
 
-- **Pingu:** the engine family in `search/pingu/` and the chains in `From_Pingu/`.
+- **Pingu:** the engine family in `search/pingu/` and the chains in `From_Pingu/` (kept out of git).
 - **[Flying Machine DB](https://github.com/KK-mp4/fmdb)** (AGPL-3.0): the machines in `catalog/`; each maker is named in `catalog/index.tsv`.
 - The builder is a port of a Bedrock Edition flying machine solver to Java.

@@ -15,7 +15,7 @@
 | [IDEAS.md](IDEAS.md) | **all ideas, sorted, with their state and next steps** |
 | [CHAINS.md](CHAINS.md) | Pingu's chains, how they work, the rule for closing a loop, the game rules for a search, how to run the search |
 | [RING.md](RING.md) | closed rings from our own builder, why it is stuck at PL 16 |
-| [DISCORD_IDEAS.md](DISCORD_IDEAS.md) | ideas from the two Discord talks and what became of them |
+| `DISCORD_IDEAS.md` (kept out of git) | ideas from the two Discord talks and what became of them |
 | [IMPORT_DIAGNOSIS.md](IMPORT_DIAGNOSIS.md) | older: why our rules refuse some machines that fly |
 | `../PROGRESS.md`, `../BLOCK_BUILDING_PLAN.md` | the project as a whole, and the plan for the builder |
 
