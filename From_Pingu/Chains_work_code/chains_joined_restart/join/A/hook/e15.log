@@ -1,0 +1,52 @@
+native 4: body [([0, 0, 0], 71), ([0, 0, 1], 71), ([0, 1, 0], 71), ([0, 2, -1], 82), ([0, 2, 0], 71), ([0, 3, 0], 71), ([0, 3, 1], 71), ([1, 2, 0], 82)] step [1, 0, -1] v [[1, 1, -1], [0, 0, 0], [0, 3, 0], [0, 1, 0]] sticky [false, false, false]
+   runs [Some((35, 35)), Some((35, 35)), Some((2, 35))] hangs true true clear true true masks [14, 1] held near 2 far 0; side contact at s1 [false, true, true, false]
+native yours: body [([-1, 1, -2], 82), ([0, 0, 0], 71), ([0, 1, -2], 71), ([0, 1, -1], 71), ([0, 1, 0], 71), ([1, 1, 0], 71), ([1, 2, 0], 82)] step [1, -1, -1] v [[1, 0, -1], [1, 1, 0], [0, 0, 0], [1, 1, 0]] sticky [false, false, false]
+   runs [Some((35, 35)), Some((35, 35)), Some((2, 35))] hangs true true clear true true masks [4, 9] held near 0 far 0; side contact at s1 [false, true, true, false, false]
+pure: shapes 27618 of 27618, candidates 41400, runs 137966, 15.652529454s, full 18, scores {2: 4, 3: 36, 4: 3976, 5: 752, 6: 1537, 7: 2857, 8: 97, 9: 420, 10: 360, 11: 191, 12: 313, 13: 146, 14: 170, 15: 104, 16: 55, 17: 107, 18: 91, 19: 120, 20: 6, 21: 23, 22: 61, 23: 124, 25: 10, 26: 12, 27: 5, 29: 8, 30: 7, 32: 2, 35: 18}
+native is family None
+native is family Some(15)
+  family 0: 4 step [-1, -1, -1] pushes [1, 0, 1] [0, 2, -1] [1, 1, 0] bodies 1
+     (Body { glue: [[0, 2, 0], [1, 0, 2], [1, 1, 1], [1, 1, 2], [1, 2, 0], [1, 2, 1]], red: [[0, 1, 1], [1, 2, -1]], fill: [], t: 0, v: [[0, 0, 1], [1, 0, 2], [0, 2, 0], [1, 1, 1]], d: [-1, -1, -1], sticky: [false, false, false] }, 0)
+  family 1: 4 step [-1, 0, -2] pushes [0, -1, 2] [1, 0, 0] [1, -1, 1] bodies 1
+     (Body { glue: [[0, 0, 2], [1, 0, 1], [1, 0, 2], [1, 1, 0], [1, 1, 1], [1, 1, 2]], red: [[0, 1, 2], [1, 2, 0]], fill: [], t: 0, v: [[0, 1, 0], [0, 0, 2], [1, 1, 0], [1, 0, 1]], d: [-1, 0, -2], sticky: [false, false, false] }, 0)
+  family 2: 4 step [-1, 1, -1] pushes [1, 0, 1] [-1, -1, 1] [0, -1, 1] bodies 2
+     (Body { glue: [[0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 1, 0], [2, 1, 0], [2, 2, 0]], red: [[0, 2, 0], [2, 1, -1]], fill: [], t: 0, v: [[1, 2, -1], [2, 2, 0], [0, 1, 0], [1, 1, 0]], d: [-1, 1, -1], sticky: [false, false, false] }, 0)
+  family 3: 4 step [-1, 1, -1] pushes [1, 0, 1] [1, -1, 0] [2, 0, 0] bodies 1
+     (Body { glue: [[0, 0, 1], [0, 1, 0], [0, 1, 1], [0, 2, 1], [1, 1, 0], [1, 2, 0]], red: [[0, 3, 1], [1, 1, -1]], fill: [], t: 0, v: [[-1, 2, 0], [0, 2, 1], [0, 1, 0], [1, 2, 0]], d: [-1, 1, -1], sticky: [false, false, false] }, 0)
+  family 4: 4 step [-1, 1, -1] pushes [1, 0, 1] [2, 0, 0] [1, -1, 0] bodies 1
+     (Body { glue: [[0, 0, 1], [0, 1, 0], [0, 1, 1], [0, 2, 1], [1, 1, 0], [1, 2, 0]], red: [[0, 3, 1], [1, 1, -1]], fill: [], t: 0, v: [[-1, 2, 0], [0, 2, 1], [1, 2, 0], [0, 1, 0]], d: [-1, 1, -1], sticky: [false, false, false] }, 0)
+  family 5: 4 step [-1, 1, -2] pushes [0, -1, 2] [1, -1, 1] [1, 0, 0] bodies 1
+     (Body { glue: [[0, 1, 2], [1, 0, 2], [1, 1, 1], [1, 1, 2], [1, 2, 0], [1, 2, 1]], red: [[0, 2, 2], [1, 3, 0]], fill: [], t: 0, v: [[0, 2, 0], [0, 1, 2], [1, 1, 1], [1, 2, 0]], d: [-1, 1, -2], sticky: [false, false, false] }, 0)
+  family 6: 4 step [-1, 1, -2] pushes [0, -1, 2] [1, 0, 0] [1, -1, 1] bodies 1
+     (Body { glue: [[0, 1, 2], [1, 0, 2], [1, 1, 1], [1, 1, 2], [1, 2, 0], [1, 2, 1]], red: [[0, 2, 2], [1, 3, 0]], fill: [], t: 0, v: [[0, 2, 0], [0, 1, 2], [1, 2, 0], [1, 1, 1]], d: [-1, 1, -2], sticky: [false, false, false] }, 0)
+  family 7: 4 step [1, -1, -1] pushes [-1, 0, 1] [0, 2, -1] [-1, 1, 0] bodies 1
+     (Body { glue: [[0, 0, 2], [0, 1, 1], [0, 1, 2], [0, 2, 0], [0, 2, 1], [1, 2, 0]], red: [[0, 2, -1], [1, 1, 1]], fill: [], t: 0, v: [[1, 0, 1], [0, 0, 2], [1, 2, 0], [0, 1, 1]], d: [1, -1, -1], sticky: [false, false, false] }, 0)
+  family 8: 4 step [1, 0, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1] bodies 1
+     (Body { glue: [[0, 0, 1], [0, 0, 2], [0, 1, 0], [0, 1, 1], [0, 1, 2], [1, 0, 2]], red: [[0, 2, 0], [1, 1, 2]], fill: [], t: 0, v: [[1, 1, 0], [1, 0, 2], [0, 1, 0], [0, 0, 1]], d: [1, 0, -2], sticky: [false, false, false] }, 0)
+  family 9: 4 step [1, 1, -1] pushes [-1, 0, 1] [-1, -1, 0] [-2, 0, 0] bodies 1
+     (Body { glue: [[0, 1, 0], [0, 2, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1], [1, 2, 1]], red: [[0, 1, -1], [1, 3, 1]], fill: [], t: 0, v: [[2, 2, 0], [1, 2, 1], [1, 1, 0], [0, 2, 0]], d: [1, 1, -1], sticky: [false, false, false] }, 0)
+  family 10: 4 step [1, 1, -1] pushes [-1, 0, 1] [-2, 0, 0] [-1, -1, 0] bodies 1
+     (Body { glue: [[0, 1, 0], [0, 2, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1], [1, 2, 1]], red: [[0, 1, -1], [1, 3, 1]], fill: [], t: 0, v: [[2, 2, 0], [1, 2, 1], [0, 2, 0], [1, 1, 0]], d: [1, 1, -1], sticky: [false, false, false] }, 0)
+  family 11: 4 step [1, 1, -1] pushes [-1, 0, 1] [1, -1, 1] [0, -1, 1] bodies 2
+     (Body { glue: [[0, 1, 0], [0, 2, 0], [1, 1, 0], [2, 0, 1], [2, 1, 0], [2, 1, 1]], red: [[0, 1, -1], [2, 2, 0]], fill: [], t: 0, v: [[1, 2, -1], [0, 2, 0], [2, 1, 0], [1, 1, 0]], d: [1, 1, -1], sticky: [false, false, false] }, 0)
+  family 12: 4 step [1, 1, -2] pushes [0, -1, 2] [-1, -1, 1] [-1, 0, 0] bodies 1
+     (Body { glue: [[0, 0, 2], [0, 1, 1], [0, 1, 2], [0, 2, 0], [0, 2, 1], [1, 1, 2]], red: [[0, 3, 0], [1, 2, 2]], fill: [], t: 0, v: [[1, 2, 0], [1, 1, 2], [0, 1, 1], [0, 2, 0]], d: [1, 1, -2], sticky: [false, false, false] }, 0)
+  family 13: 4 step [1, 1, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1] bodies 1
+     (Body { glue: [[0, 0, 2], [0, 1, 1], [0, 1, 2], [0, 2, 0], [0, 2, 1], [1, 1, 2]], red: [[0, 3, 0], [1, 2, 2]], fill: [], t: 0, v: [[1, 2, 0], [1, 1, 2], [0, 2, 0], [0, 1, 1]], d: [1, 1, -2], sticky: [false, false, false] }, 0)
+  family 14: yours step [-1, -1, -1] pushes [0, 1, 1] [1, 0, 1] [0, 1, 1] bodies 1
+     (Body { glue: [[0, 1, 2], [1, 0, 2], [1, 1, 0], [1, 1, 1], [1, 1, 2]], red: [[0, 2, 2], [2, 1, 0]], fill: [], t: 1, v: [[0, 0, 1], [0, 1, 2], [1, 0, 2], [0, 1, 2]], d: [-1, -1, -1], sticky: [false, false, false] }, 0)
+  family 15: yours step [1, -1, -1] pushes [0, 1, 1] [-1, 0, 1] [0, 1, 1] bodies 1
+     (Body { glue: [[0, 0, 2], [0, 1, 0], [0, 1, 1], [0, 1, 2], [1, 1, 2]], red: [[-1, 1, 0], [1, 2, 2]], fill: [], t: 1, v: [[1, 0, 1], [1, 1, 2], [0, 0, 2], [1, 1, 2]], d: [1, -1, -1], sticky: [false, false, false] }, 0)
+families 16, jobs 54
+jobs done 54, places with a set 35734, runs 219606, 14.987303008s
+first wrong (tick, 1 engine 2 chain): {(3, 1): 1650, (3, 2): 3, (6, 1): 1702, (6, 2): 77, (9, 1): 5329, (9, 2): 685, (12, 1): 840, (12, 2): 27}
+seeds 349
+after repair (1124 seeds run): {(3, 1): 3, (3, 2): 4, (6, 2): 79, (9, 1): 20, (9, 2): 118, (12, 1): 43, (12, 2): 326, (15, 2): 513, (18, 2): 3, (21, 2): 3, (24, 2): 12}
+HOOK 0 t 24 who 2 n 99 engine e48 rest 3 family 8 (4 step [1, 0, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [4, -1, 2] add [([5, 1, 3], Redstone)] par false order 1 first true mask 0 add1 [([4, -1, 1], Slime), ([7, -1, 1], Redstone), ([5, -1, 2], Honey), ([6, -1, 2], Honey)]
+HOOK 1 t 24 who 2 n 91 engine e48 rest 3 family 13 (4 step [1, 1, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [4, -1, -1] add [] par false order 1 first true mask 0 add1 [([5, 2, -2], Glass), ([4, 0, -2], Redstone), ([4, 1, -2], Glass)]
+HOOK 2 t 24 who 2 n 91 engine e48 rest 3 family 8 (4 step [1, 0, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [4, -1, -1] add [] par false order 0 first true mask 0 add1 [([6, 1, -3], Piston { sticky: true, face: 2, extended: false }), ([5, 1, -3], Honey), ([7, -1, -2], Honey)]
+HOOK 3 t 24 who 2 n 91 engine e48 rest 3 family 8 (4 step [1, 0, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [4, 0, -1] add [] par true order 0 first false mask 0 add1 [([4, 0, -3], Glass), ([5, 2, -3], Glass), ([4, 0, -2], Slime)]
+HOOK 4 t 24 who 2 n 91 engine e48 rest 3 family 13 (4 step [1, 1, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [4, -2, 1] add [([5, 1, 3], Redstone)] par false order 1 first true mask 0 add1 [([5, -1, -1], Redstone), ([4, -1, 0], Honey), ([5, -1, 1], Glass)]
+HOOK 5 t 24 who 2 n 91 engine e48 rest 3 family 13 (4 step [1, 1, -2] pushes [0, -1, 2] [-1, 0, 0] [-1, -1, 1]) size 8 off [5, -1, 2] add [([5, 1, 3], Redstone)] par true order 1 first true mask 0 add1 [([6, 2, 1], Honey), ([6, 0, 2], Piston { sticky: false, face: 2, extended: false }), ([6, -1, 1], Redstone)]
+HOOK 6 t 24 who 2 n 84 engine e48 rest 3 family 5 (4 step [-1, 1, -2] pushes [0, -1, 2] [1, -1, 1] [1, 0, 0]) size 8 off [5, -2, -1] add [] par false order 0 first false mask 1 add1 [([6, 0, -2], Honey), ([5, -1, -1], Honey)]
+HOOK 7 t 24 who 2 n 81 engine e48 rest 4 family 3 (4 step [-1, 1, -1] pushes [1, 0, 1] [1, -1, 0] [2, 0, 0]) size 8 off [8, -7, -3] add [] par false order 0 first false mask 2 add1 [([8, -5, -3], Redstone), ([8, -6, -3], Honey)]

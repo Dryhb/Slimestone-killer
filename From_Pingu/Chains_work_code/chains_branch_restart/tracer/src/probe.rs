@@ -1,0 +1,9 @@
+//! probe FILE KICKS LIMIT T : per tick, prints events queued after each tick, and cells near; then forces an update of each given piston at bigger limits
+use jsim::*;
+fn main(){ let a:Vec<String>=std::env::args().skip(1).collect(); let m=Machine::load(&a[0]).unwrap(); let lim:usize=a[2].parse().unwrap(); let n:i32=a[3].parse().unwrap(); let v:Vec<i32>=a[4].split(',').map(|x|x.parse().unwrap()).collect(); let at=[v[0],v[1],v[2]];
+ let mut sim=Sim::new(); sim.start(&m,lim).unwrap();
+ for l in std::fs::read_to_string(&a[1]).unwrap().split_whitespace(){ let v:Vec<i32>=l.split(',').map(|x|x.parse().unwrap()).collect(); let p=[v[0],v[1],v[2]]; let b=m.blocks.iter().find(|b|b.0==p).unwrap().1; if let Block::Piston{sticky,face,..}=b{ sim.push_event(Event{at:p,block:code(sticky),data:[0,face]}).unwrap(); } }
+ for t in 0..n { sim.tick().unwrap(); println!("after tick {t}: events {:?}",sim.events().iter().map(|e|(e.at,e.data)).collect::<Vec<_>>()); 
+  let cells=sim.cells(); println!("  near: {}",cells.iter().filter(|c|(0..3).all(|i|(c.at[i]-at[i]).abs()<=[3,1,3][i])).map(|c|format!("{:?}{}",c.at,match c.moving{Some(g)=>format!("moving {:?} p{} {}",g.block,g.progress,if g.source{"src"}else{""}),None=>format!("{:?}",c.block)})).collect::<Vec<_>>().join("\n    "));
+  if t==n-1 { let ticks=sim.ticks(); for l in [12,13,14,16,18,24,40]{ let mut s=Sim::new(); s.restore(&cells,&ticks,l).unwrap(); s.update(at).unwrap(); println!("limit {l}: queued {:?}",s.events().iter().map(|e|(e.at,e.data)).collect::<Vec<_>>()); if s.tick().is_ok(){ for k in s.strokes(){ if k.piston==at{ println!("   stroke {} {:?}",k.blocks.len(),k.blocks);} } } } } } }
+fn code(sticky:bool)->u8{ let mut s=Sim::new(); s.start(&Machine{blocks:vec![([0,0,0],Block::Piston{sticky,face:5,extended:false}),([-1,0,0],Block::Redstone)],..Machine::default()},12).unwrap(); s.update([0,0,0]).unwrap(); s.events()[0].block }

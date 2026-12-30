@@ -1,0 +1,2 @@
+ulimit -v 6500000
+for v in "MIX=1 GLASS=0 EFREE=0" "MIX=1 GLASS=0 EFREE=1" "MIX=0 GLASS=1 EFREE=0" "MIX=0 GLASS=1 EFREE=1" "MIX=1 GLASS=1 EFREE=0" "MIX=1 GLASS=1 EFREE=1"; do n=$(echo $v | tr -d ' '); mkdir -p o_$n; echo "### $v"; env $v MIR=0 FREE=1 PER=60 EMAX=600 SECS2=200 timeout 560 taskset -c 5-9 target/release/forke 340 5 17 6 6 4 12 6000 7 o_$n > r_$n.txt 2>r_$n.err; echo "exit $?"; grep -v "NEAR\|RES\|^arm\|^link" r_$n.txt | cut -c1-260; done; echo ALLDONE

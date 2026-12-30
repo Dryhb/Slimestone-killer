@@ -1,0 +1,56 @@
+#![allow(warnings)]
+use crate::{*,csp::*,hyb::*,norm::*,lk::*,join::*}; use std::collections::{HashSet,HashMap};
+/// first body of an arm, in the frame of F (slot 1); family z behind it with its native origin at ys
+#[derive(Clone,Debug)] pub struct Fb { pub glue:Vec<Pos>, pub red:Vec<Pos>, pub fill:Vec<Pos>, pub z:usize, pub ys:Pos, pub sticky:[bool;2], pub v:[Pos;2] }
+/// fork: m = timing of the fork seams, x = trunk chain, eh = origin of F seen from the body in front, u = lanes of the two pushers of F, own = arm (0/1) that holds each
+#[derive(Clone,Debug)] pub struct F5 { pub m:usize, pub ma:[usize;2], pub x:usize, pub eh:Pos, pub glue:Vec<Pos>, pub red:Vec<Pos>, pub fill:Vec<Pos>, pub u:[Pos;2], pub usticky:[bool;2], pub own:[usize;2], pub arm:[Fb;2], pub swap:bool, pub pre:Option<Pre> }
+/// special last trunk layer (k-1): in its own frame; eh0: its origin from the native body in front; v: its seam lanes (P1 P2: glue of F, U1 U2: own glue), F5.eh = origin of F from it
+#[derive(Clone,Debug)] pub struct Pre { pub glue:Vec<Pos>, pub red:Vec<Pos>, pub fill:Vec<Pos>, pub eh0:Pos, pub v:[Pos;4], pub sticky:[bool;2] }
+pub fn cells5(t:&[Tpl;2],cat:&[Chn],h:&F5,k:i32,n:[i32;2],lo:i32)->Option<Vec<(Cellx,u8)>>{ let mut out:Vec<(Cellx,u8)>=vec![]; let mut org=[0;3];
+ let gl=|l:i32,s:bool|if (l.rem_euclid(2)==0)!=s{Block::Honey}else{Block::Slime};
+ let body=|out:&mut Vec<(Cellx,u8)>,w:(&Vec<Pos>,&Vec<Pos>,&Vec<Pos>),l:i32,org:Pos,a:u8,sw:bool|{ for (m,&p) in w.0.iter().enumerate(){ out.push((Cellx{at:add(p,org),block:gl(l,sw),l,item:m,second:l>=k,anchor:m==0,role:Role::Body},a)); } for (m,&p) in w.1.iter().chain(w.2).enumerate(){ out.push((Cellx{at:add(p,org),block:if m<w.1.len(){Block::Redstone}else{Block::Glass},l,item:200+m,second:l>=k,anchor:false,role:Role::Body},a)); } };
+ let pist=|out:&mut Vec<(Cellx,u8)>,at:Pos,i:usize,st:bool,l:i32,a:u8|out.push((Cellx{at,block:Block::Piston{sticky:i<2||st,face:if i<2{2}else{3},extended:false},l,item:300+i,second:l>=k,anchor:false,role:ROLES[i]},a));
+ let seam=|out:&mut Vec<(Cellx,u8)>,c:&Chn,l:i32,o:Pos,a:u8,st:[bool;2]|{ let s=slot(l); let ps=behind(&t[c.two as usize],&c.w.b.v); for i in 0..4 { pist(out,add(ps[i][s],o),i,i<2||st[i-2],l,a); } };
+ let nxt=|o:Pos,d:Pos,l:i32|{let mut q=add(o,d); if slot(l)!=1{q[2]-=1;} q}; let x=&cat[if h.x>=998{0}else{h.x}];
+ for l in lo..k { if let (Some(e),true)=(&h.pre,l==k-1) { body(&mut out,(&e.glue,&e.red,&e.fill),l,org,0,false); let ps=behind(&t[h.m],&e.v); for i in 0..4 { pist(&mut out,add(ps[i][slot(l)],org),i,i<2||e.sticky[i-2],l,0); } org=nxt(org,h.eh,l); continue; } if let (Some(e),true)=(&h.pre,l==k-2) { body(&mut out,(&x.w.b.glue,&x.w.b.red,&x.w.fill),l,org,0,false); seam(&mut out,x,l,org,0,x.w.sticky); org=nxt(org,e.eh0,l); continue; } body(&mut out,(&x.w.b.glue,&x.w.b.red,&x.w.fill),l,org,0,false); seam(&mut out,x,l,org,0,x.w.sticky); org=nxt(org,if l==k-1{h.eh}else{x.w.d},l); }
+ body(&mut out,(&h.glue,&h.red,&h.fill),k,org,0,false); let s=slot(k); for i in 0..2 { pist(&mut out,add(at(&t[h.m].u_b[i],h.u[i])[s],org),2+i,h.usticky[i],k,h.own[i] as u8+1); }
+ for a in 0..2 { let b=&h.arm[a]; let sw=a==1&&h.swap; if n[a]==0 {continue;} for i in 0..2 { pist(&mut out,add(at(&t[h.ma[a]].p_b[i],b.v[i])[s],org),i,true,k,a as u8+1); } if n[a]<0{continue;} let q=nxt(org,[0;3],k); body(&mut out,(&b.glue,&b.red,&b.fill),k+1,q,a as u8+1,sw); let c=&cat[b.z]; let mut o=add(q,b.ys); seam(&mut out,c,k+1,o,a as u8+1,b.sticky); o=nxt(o,c.w.d,k+1);
+  for l in k+2..k+1+n[a] { body(&mut out,(&c.w.b.glue,&c.w.b.red,&c.w.fill),l,o,a as u8+1,sw); seam(&mut out,c,l,o,a as u8+1,c.w.sticky); o=nxt(o,c.w.d,l); } }
+ let mut used=HashSet::with_capacity(out.len()); out.iter().all(|c|used.insert(c.0.at)).then_some(out) }
+
+pub fn name(b:&Block)->String{ match b { Block::Honey=>"honey_block".into(),Block::Slime=>"slime_block".into(),Block::Redstone=>"redstone_block".into(),Block::Glass=>"glass".into(),Block::Piston{sticky,face,..}=>format!("piston sticky={} facing={} extended=0",*sticky as u8,if *face==2{"north"}else{"south"}),_=>panic!() } }
+/// F.txt machine, F.kicks start, F.lab: x y z kind arm layer(relative to F) item
+pub fn save(t:&[Tpl;2],cat:&[Chn],h:&F5,k:i32,n:[i32;2],lo:i32,f:&str){ let c=cells5(t,cat,h,k,n,lo).unwrap(); let two=[cat[h.x].two,cat[h.arm[0].z].two,cat[h.arm[1].z].two];
+ std::fs::write(format!("{f}.txt"),c.iter().map(|(c,_)|format!("{} {} {} {}\n",c.at[0],c.at[1],c.at[2],name(&c.block))).collect::<String>()).unwrap();
+ std::fs::write(format!("{f}.lab"),c.iter().map(|(c,a)|format!("{} {} {} {} {} {}\n",c.at[0],c.at[1],c.at[2],a,c.l-k,c.item)).collect::<String>()).unwrap();
+ std::fs::write(format!("{f}.kicks"),start5(&c,cat,h,k).iter().map(|p|format!("{},{},{}\n",p[0],p[1],p[2])).collect::<String>()).unwrap(); }
+/// blocks that a push from cell p in direction dir would move (200 = piston wall or more than 60). `at`: cell -> block
+pub fn weigh(at:&HashMap<Pos,Block>,pis:Pos,dir:u8)->usize{ let st=|p:Pos,d:u8|jsim::step(p,d); let mut list:Vec<Pos>=vec![]; let mut todo:Vec<Pos>=vec![st(pis,dir)]; let mut seen:HashSet<Pos>=HashSet::new();
+ while let Some(p)=todo.pop(){ if p==pis{return 200;} if seen.contains(&p){continue;} let Some(b)=at.get(&p) else{continue}; if matches!(b,Block::Terracotta(_))&&false{return 200;} seen.insert(p); list.push(p); if list.len()>40{return 99;} todo.push(st(p,dir)); if matches!(b,Block::Slime|Block::Honey){ for d in 0..6u8 { let q=st(p,d); if q==pis{ continue; } if let Some(c)=at.get(&q){ let bad=matches!((b,c),(Block::Slime,Block::Honey)|(Block::Honey,Block::Slime)); if !bad{todo.push(q);} } } } }
+ list.len() }
+/// Wrong pushes that would not be refused. body: 0 F, 1 A1, 2 B1; what: 0..3 = P1 P2 U1 U2; slot of the pushed body; weight. `lim` pushes pass.
+pub fn passes(t:&[Tpl;2],cat:&[Chn],h:&F5,k0:i32,lim:usize)->Option<Vec<(usize,usize,usize,usize)>>{ passes_n(t,cat,h,k0,lim,[3,3],[true,true,true,h.pre.is_some()]) }
+pub fn passes_n(t:&[Tpl;2],cat:&[Chn],h:&F5,k0:i32,lim:usize,n:[i32;2],wh:[bool;4])->Option<Vec<(usize,usize,usize,usize)>>{ let mut bad=vec![]; for k in k0..k0+5 { let c=cells5(t,cat,h,k,n,if h.x==999{k}else if h.x==998{k-1}else{k-4})?; let m:HashMap<Pos,Block>=c.iter().map(|x|(x.0.at,x.0.block)).collect(); let red=|r:Pos|m.get(&r)==Some(&Block::Redstone);
+  for (x,a) in &c { let Some(q)=ROLES.iter().position(|&r|r==x.role) else{continue}; let a=*a as usize; let (body,arm)=if q<2 {(x.l+1,a)} else {(x.l,a)}; let who=if q<2 { if x.l==k-2&&a==0{3} else if x.l==k-1&&a==0{0} else if x.l==k{a} else {continue} } else { if x.l==k-1&&a==0{3} else if x.l==k{0} else if x.l==k+1{a} else {continue} }; if !wh[who]{continue;} let s=slot(body);
+   let z=if who==0||who==3{0}else{h.arm[who-1].z}; let two=if q<2&&who==3{cat[h.x].two}else if q<2&&who>0&&who<3{h.ma[who-1]==1}else if q<2{h.m==1}else if who==0||who==3{h.m==1}else{cat[z].two};
+   let must=match (two,q,s){ (_,0..=1,0)=>true,(false,0,2|3)=>true,(false,1,3)=>true,(true,0,2)=>true,(true,1,4)=>true,(false,2..=3,1|2)=>true,(true,2..=3,1)=>true,(true,3,2)=>true,_=>false }; let most=match (two,q,s){ (false,3,4)=>12,(true,3,4)|(true,2,2)=>13,_=>0 }; if !must&&most==0{continue;}
+   let p=x.at; let face=if q<2{2u8}else{3}; let up=jsim::step(p,1); let pow=(0..6u8).any(|d|d!=face&&red(jsim::step(p,d)))||(0..6u8).any(|d|jsim::step(up,d)!=p&&red(jsim::step(up,d))); if !pow{ if most>0{bad.push((who,q,s+20,0));} continue;}
+   let w=weigh(&m,p,face); if most>0 { if w>most+lim-12 { bad.push((who,q,s+10,w)); } continue; } if w>0&&w<=lim { bad.push((who,q,s,w)); } } } Some(bad) }
+/// contacts of glue g with a seam piston lane, as a 5-bit mask over the slots
+pub fn mask(g:&[Pos],p:&Pat)->u8{ (0..5).map(|s|(near(g,p[s]) as u8)<<s).sum() }
+/// Arms must not touch: no glue of one arm next to a block of the other, from the first bodies on, in all five phases; pistons of the fork seam included for bodies.
+pub fn apart2(t:&[Tpl;2],cat:&[Chn],h:&F5,k0:i32,n:i32)->bool{ for k in k0..k0+5 { let Some(c)=cells5(t,cat,h,k,[n,n],k) else{return false}; let m:HashMap<Pos,u8>=c.iter().filter(|x|x.0.l>k).map(|x|(x.0.at,x.1)).collect(); for (x,a) in &c { if x.l>k&&matches!(x.block,Block::Slime|Block::Honey) { for d in 0..6u8 { if m.get(&jsim::step(x.at,d)).is_some_and(|b|b!=a){return false;} } } } } true }
+
+/// exact contact table read off the pure chains (ctab): seam piston i against the body in front / behind
+pub fn okb(m:usize,i:usize,g:&[Pos],p:&Pat)->bool{ if !ct() { return i>1||[[&[1usize][..],&[1,2][..]],[&[1][..],&[1,2,3][..]]][m][i].iter().all(|&s|near(g,p[s])); } mask(g,p)==[[0b00110,0b01110,0b01110,0b11110],[0b00110,0b11110,0b00110,0b11110]][m][i] }
+pub fn okf(m:usize,i:usize,g:&[Pos],p:&Pat)->bool{ if !ct() { return i<2||[[&[3usize,4][..],&[4][..]],[&[2,3,4][..],&[4][..]]][m][i-2].iter().all(|&s|near(g,p[s])); } let x=mask(g,p); match(m,i){(0,2)=>x==0b11001||x==31,(0,3)=>x==0b10001||x==31,(1,2)=>x==31,(1,3)=>x==0b10001,_=>true} }
+
+/// for each arm: the contacts through which its U2 push in slot 4 leaves the arm. returns labels
+pub fn link4(t:&[Tpl;2],cat:&[Chn],h:&F5,k0:i32)->Vec<String>{ let mut o=vec![]; for k in k0..k0+5 { if slot(k+1)!=4{continue;} let lo=if h.x==999{k}else if h.x==998{k-1}else{k-4}; let Some(c)=cells5(t,cat,h,k,[3,3],lo) else{return o}; let m:HashMap<Pos,usize>=c.iter().enumerate().map(|(i,x)|(x.0.at,i)).collect(); let nm=|i:usize|{let(x,a)=&c[i]; format!("{}{}{}",["T","A","B"][*a as usize],x.l-k,match x.block{Block::Slime|Block::Honey=>"g".to_string(),Block::Redstone=>"r".into(),Block::Glass=>"x".into(),_=>format!(".{:?}",x.role)})};
+  for a in 1..3u8 { let Some(p)=c.iter().find(|x|x.1==a&&x.0.l==k+1&&x.0.role==Role::U2) else{continue}; let p=p.0.at; let mut todo=vec![jsim::step(p,3)]; let mut seen=HashSet::new(); while let Some(q)=todo.pop(){ let Some(&i)=m.get(&q) else{continue}; if q==p||!seen.insert(q){continue;} let mine=c[i].1==a; let mut nx=vec![(jsim::step(q,3),"push")]; if matches!(c[i].0.block,Block::Slime|Block::Honey){ for d in 0..6u8{ nx.push((jsim::step(q,d),"glue")); } } for (z,w) in nx { if z==p{continue;} if let Some(&j)=m.get(&z){ let opp=matches!((&c[i].0.block,&c[j].0.block),(Block::Slime,Block::Honey)|(Block::Honey,Block::Slime)); if w=="glue"&&opp{continue;} if c[j].1==0&&c[j].0.l<k||c[j].1==0&&c[j].0.l==k&&c[j].0.role==Role::Body { o.push(format!("arm{a}: {} {w} {}",nm(i),nm(j))); if !(c[j].0.l==k){continue;} } todo.push(z); } } } } } o.sort(); o.dedup(); o }
+
+/// start list: every seam with its own timing
+pub fn start5(c:&[(Cellx,u8)],cat:&[Chn],h:&F5,k:i32)->Vec<Pos>{ let mut v:Vec<(usize,Pos)>=c.iter().filter_map(|(x,a)|{ let i=ROLES.iter().position(|&r|r==x.role)?; let a=*a as usize; let two=if x.l==k { if i>1{h.m==1}else{h.ma[a-1]==1} } else if a==0 { if x.l==k-1&&h.pre.is_some(){h.m==1}else{cat[if h.x>=998{0}else{h.x}].two} } else {cat[h.arm[a-1].z].two}; let (res,rank)=match(i,two){(0,_)=>(4,0),(1,false)=>(3,2),(1,true)=>(2,2),(2,false)=>(3,3),(2,true)=>(4,1),(_,false)=>(2,1),_=>(2,3)}; (x.l.rem_euclid(5)==res).then_some((rank,x.at)) }).collect(); v.sort_by_key(|x|x.0); v.into_iter().map(|x|x.1).collect() }
+
+/// CT=0: only the contacts a stroke needs, not the exact contact table
+pub fn ct()->bool{ static C:std::sync::OnceLock<bool>=std::sync::OnceLock::new(); *C.get_or_init(||std::env::var("CT").map_or(true,|x|x!="0")) }

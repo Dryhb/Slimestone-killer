@@ -1,0 +1,3 @@
+//! For each piston and slot of the body in front: D = redstone touches it, q = power only through the cell above (no update), . = none
+use sj::{csp::*, hyb::body, norm::*};
+fn main() { for n in ["0", "7", "9", "1", "2"] { let c = Norm::load(n); let (_, b) = duties(&c); let red = body(&c, true); println!("chain {n} red {red:?}"); for i in 0..4 { let f: String = (0..5).map(|s| { let p = b.at[i][s]; let face = if i < 2 { 2 } else { 3 }; let d = (0..6).any(|e| e != face && red.contains(&jsim::step(p, e as u8))); let mut all = [[[99; 3]; 5]; 4]; all[i][s] = p; let any = red.iter().any(|&r| power(r, &all) >> (5 * i + s) & 1 == 1); if d { 'D' } else if any { 'q' } else { '.' } }).collect(); println!("   {} {:?} {f}", ["P1", "P2", "U1", "U2"][i], b.at[i][1]); } } }

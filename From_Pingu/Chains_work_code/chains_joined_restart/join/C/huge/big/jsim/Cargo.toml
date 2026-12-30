@@ -1,0 +1,9 @@
+# The java game: the C engine of ../engine (Minecraft 26.3) behind a small safe interface.
+[package]
+name = "jsim"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[profile.release]
+debug = 1

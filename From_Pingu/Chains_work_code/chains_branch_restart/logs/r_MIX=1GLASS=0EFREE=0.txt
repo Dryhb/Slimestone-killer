@@ -1,0 +1,31 @@
+phase 1: 4992 fork+arms, 183.964757672s
+fork layers 304 front kinds 376 183.985022308s
+last trunk layers: kinds 268 entries 20644 184.761668526s
+phase 3: groups 304 of 304 trunk layers tried 139504 good 64 forks with trunk 16 engine runs 0
+together x512: [(1, 3, 14, 99)]
+together x512: [(1, 3, 14, 39)]
+together x512: [(1, 3, 14, 99), (2, 3, 14, 99)]
+together x512: [(1, 3, 14, 39), (2, 3, 14, 39)]
+link x1024 1 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm1: A1g glue T-1.U2", "arm1: A1g push T-1.U2"]
+link x1024 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+near/efree 4
+trunk layer x64: []
+trunk layer x192: [(0, 0, 2, 12)]
+trunk layer x128: [(0, 1, 3, 12)]
+fork layers 401664 of 401664 with bodies 57296 cand 118831 runs 4992 186.915344378s
+arm bodies tested 11609849 forks with both arms 3220
+arm 0 x147776: []
+arm 0 x76274: [(1, 2, 12, 22)]
+arm 0 x64677: [(1, 0, 2, 12)]
+arm 0 x20064: [(1, 2, 12, 23)]
+arm 0 x19596: [(1, 3, 14, 13)]
+arm 0 x8624: [(1, 1, 3, 12)]
+arm 1 x56383: []
+arm 1 x34925: [(2, 2, 12, 22)]
+arm 1 x33332: [(2, 0, 2, 12)]
+arm 1 x8008: [(2, 2, 12, 23)]
+arm 1 x4457: [(2, 3, 14, 13)]
+arm 1 x3392: [(2, 1, 4, 12)]
+violations {1: 1024, 2: 1024}
+ of those run {}
+best per part [None, None, None] of None

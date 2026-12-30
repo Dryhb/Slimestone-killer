@@ -1,0 +1,44 @@
+phase 1: 6080 fork+arms, 132.004975713s
+fork layers 336 front kinds 408 132.027651606s
+last trunk layers: kinds 292 entries 20984 132.945917901s
+phase 3: groups 336 of 336 trunk layers tried 567232 good 1024 forks with trunk 104 engine runs 0
+together x1024: [(2, 3, 14, 99)]
+together x1024: [(2, 3, 14, 39)]
+together x1024: [(1, 3, 14, 99)]
+together x1024: [(1, 3, 14, 39)]
+together x5120: [(1, 3, 14, 39), (2, 3, 14, 39)]
+together x3584: [(1, 3, 14, 99), (2, 3, 14, 99)]
+together x1536: [(1, 3, 14, 38), (2, 3, 14, 38)]
+link x2048 1 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm1: A1g glue T-1.U2", "arm1: A1g push T-1.U2"]
+link x2048 1 viol ["arm2: B0.P1 push T-1.U1", "arm2: B0.P2 push T-1r", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+link x2048 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+link x2048 2 viol ["arm1: A1g glue T-1.U2", "arm1: A1g push T-1.U2", "arm2: B0.P1 push T-1.U1", "arm2: B0.P2 push T-1r"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm2: B0.P1 push T-1.U2"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm2: B0.P2 push T-1.U2"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U1", "arm2: B0.P1 push T-1.U2", "arm2: B0.P2 push T-1r"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U1", "arm2: B0.P1 push T-1r", "arm2: B0.P2 push T-1.U2"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U2", "arm1: A0.P2 push T-1r", "arm2: B0.P1 push T-1.U1"]
+link x768 2 viol ["arm1: A0.P1 push T-1.U2", "arm2: B0.P1 push T-1.U1", "arm2: B0.P2 push T-1r"]
+link x768 2 viol ["arm1: A0.P1 push T-1r", "arm1: A0.P2 push T-1.U2", "arm2: B0.P1 push T-1.U1"]
+link x768 2 viol ["arm1: A0.P2 push T-1.U2", "arm2: B0.P1 push T-1.U1", "arm2: B0.P2 push T-1r"]
+near/efree 4
+trunk layer x1024: []
+trunk layer x1792: [(0, 0, 2, 12)]
+trunk layer x512: [(0, 1, 3, 12)]
+fork layers 200832 of 200832 with bodies 28648 cand 124599 runs 6080 142.545992753s
+arm bodies tested 11048926 forks with both arms 1812
+arm 0 x69965: []
+arm 0 x67838: [(1, 2, 12, 22)]
+arm 0 x60158: [(1, 0, 2, 12)]
+arm 0 x24738: [(1, 3, 14, 13)]
+arm 0 x15138: [(1, 2, 12, 23)]
+arm 0 x968: [(1, 3, 14, 18)]
+arm 1 x50095: []
+arm 1 x39572: [(2, 2, 12, 22)]
+arm 1 x36040: [(2, 0, 2, 12)]
+arm 1 x18208: [(2, 2, 12, 23)]
+arm 1 x2736: [(2, 1, 3, 12)]
+arm 1 x1624: [(2, 1, 4, 12)]
+violations {1: 4096, 2: 10240}
+ of those run {}
+best per part [None, None, None] of None

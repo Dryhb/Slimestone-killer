@@ -1,0 +1,9 @@
+[package]
+name="sj"
+version="0.1.0"
+edition="2021"
+[workspace]
+[dependencies]
+jsim={path="../small/jsim"}
+[profile.release]
+debug=0

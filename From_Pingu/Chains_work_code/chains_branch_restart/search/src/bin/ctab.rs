@@ -1,0 +1,3 @@
+#![allow(warnings)]
+use sj::{*,csp::*,hyb::*,norm::*,lk::*,join::*,f5::*}; use std::collections::BTreeSet;
+fn main(){ let cat=catalog(); let t=[tpl(&Norm::load("1"),&Norm::load("1")),tpl(&Norm::load("2"),&Norm::load("2"))]; for m in 0..2 { println!("mode {} hang_p {:?} hang_u {:?}",m+1,t[m].hang_p,t[m].hang_u); for i in 0..4 { let (mut b,mut f)=(BTreeSet::new(),BTreeSet::new()); for c in cat.iter().filter(|c|c.two as usize==m) { let v=c.w.b.v; let g=&c.w.b.glue; b.insert(format!("{:05b}",mask(g,&behind(&t[m],&v)[i]).reverse_bits()>>3)); f.insert(format!("{:05b}",mask(g,&before(&t[m],&v.map(|p|sub(p,c.w.d)))[i]).reverse_bits()>>3)); } println!("  {} touched by the body in front (slots 0..4) {:?} | by the body behind {:?}",["P1","P2","U1","U2"][i],b,f); } } }

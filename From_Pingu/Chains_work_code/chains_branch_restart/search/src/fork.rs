@@ -1,0 +1,41 @@
+#![allow(warnings)]
+use crate::{*,csp::*,hyb::*,norm::*,lk::*,join::*}; use std::collections::{HashSet,HashMap};
+#[derive(Clone,Debug)] pub struct Arm { pub c:usize, pub e:Pos, pub ps:[Pat;4], pub u:[bool;2] }
+/// Fork layer: glue, red, fill; eh = its origin seen from the body in front; arms with their seam origin; from_b: which U pistons belong to arm B's seam.
+#[derive(Clone,Debug)] pub struct Fork { pub x:usize, pub glue:Vec<Pos>, pub red:Vec<Pos>, pub fill:Vec<Pos>, pub eh:Pos, pub arm:[(usize,Pos);2], pub us:[[bool;2];2], pub sticky:[bool;2], pub b1:Option<B1> }
+/// special first body of arm B: cells in the frame of F (slot 1); ys: origin of the native body z seen from that frame.
+#[derive(Clone,Debug)] pub struct B1 { pub glue:Vec<Pos>, pub red:Vec<Pos>, pub fill:Vec<Pos>, pub ys:Pos, pub sticky:[bool;2], pub m:usize, pub v:[Pos;2] }
+impl Fork { pub fn mode(&self,cat:&[Chn])->usize { cat[self.x].two as usize } }
+pub fn pw(r:Pos,p:&Pat,back:bool,s:usize)->bool{ let mut z=[[[999;3];5];4]; let i=if back{0}else{2}; z[i]=*p; power(r,&z)>>(5*i+s)&1==1 }
+/// arm index: 0 trunk and F, 1 arm A, 2 arm B
+pub fn cells3(t:&[Tpl;2],cat:&[Chn],h:&Fork,k:i32,n:[i32;2],lo:i32)->Option<Vec<(Cellx,u8)>>{ let mut out:Vec<(Cellx,u8)>=vec![]; let mut org=[0;3];
+ let gl=|l:i32|if l.rem_euclid(2)==0{Block::Honey}else{Block::Slime};
+ let body=|out:&mut Vec<(Cellx,u8)>,w:(&Vec<Pos>,&Vec<Pos>,&Vec<Pos>),l:i32,org:Pos,a:u8|{ for (m,&p) in w.0.iter().enumerate(){ out.push((Cellx{at:add(p,org),block:gl(l),l,item:m,second:l>=k,anchor:m==0,role:Role::Body},a)); } for (m,&p) in w.1.iter().chain(w.2).enumerate(){ out.push((Cellx{at:add(p,org),block:if m<w.1.len(){Block::Redstone}else{Block::Glass},l,item:200+m,second:l>=k,anchor:false,role:Role::Body},a)); } };
+ let seam=|out:&mut Vec<(Cellx,u8)>,c:&Chn,l:i32,o:Pos,a:u8,st:[bool;2],us:[bool;2]|{ let s=slot(l); let ps=behind(&t[c.two as usize],&c.w.b.v); for i in 0..4 { if i>1&&!us[i-2]{continue;} out.push((Cellx{at:add(ps[i][s],o),block:Block::Piston{sticky:i<2||st[i-2],face:if i<2{2}else{3},extended:false},l,item:300+i,second:l>=k,anchor:false,role:ROLES[i]},a)); } };
+ let x=&cat[h.x]; let nxt=|o:Pos,d:Pos,l:i32|{let mut q=add(o,d); if slot(l)!=1{q[2]-=1;} q};
+ for l in lo..k { body(&mut out,(&x.w.b.glue,&x.w.b.red,&x.w.fill),l,org,0); seam(&mut out,x,l,org,0,x.w.sticky,[true;2]); org=nxt(org,if l==k-1{h.eh}else{x.w.d},l); }
+ body(&mut out,(&h.glue,&h.red,&h.fill),k,org,0);
+ for a in 0..2 { let c=&cat[h.arm[a].0]; let o=add(org,h.arm[a].1); if let (1,Some(b))=(a,&h.b1) { let s=slot(k); for i in 0..2 { out.push((Cellx{at:add(at(&t[b.m].p_b[i],b.v[i])[s],org),block:Block::Piston{sticky:true,face:2,extended:false},l:k,item:300+i,second:true,anchor:false,role:ROLES[i]},if b.m==h.mode(cat){0}else{0})); } } else { seam(&mut out,c,k,o,a as u8+1,if h.us[a]==[true;2]{c.w.sticky}else{h.sticky},h.us[a]); } let mut o=nxt(o,c.w.d,k); let mut from=k+1; if let (1,Some(b))=(a,&h.b1) { let q=nxt(org,[0;3],k); body(&mut out,(&b.glue,&b.red,&b.fill),k+1,q,2); o=add(q,b.ys); seam(&mut out,c,k+1,o,2,b.sticky,[true;2]); o=nxt(o,c.w.d,k+1); from=k+2; } for l in from..k+1+n[a] { body(&mut out,(&c.w.b.glue,&c.w.b.red,&c.w.fill),l,o,a as u8+1); seam(&mut out,c,l,o,a as u8+1,c.w.sticky,[true;2]); o=nxt(o,c.w.d,l); } }
+ let mut used=HashSet::with_capacity(out.len()); out.iter().all(|c|used.insert(c.0.at)).then_some(out) }
+/// first clash
+pub fn cells4x(t:&[Tpl;2],cat:&[Chn],h:&Fork,k:i32,n:[i32;2],lo:i32)->Option<String>{ let mut out:Vec<(Cellx,u8)>=vec![]; let mut org=[0;3];
+ let gl=|l:i32|if l.rem_euclid(2)==0{Block::Honey}else{Block::Slime};
+ let body=|out:&mut Vec<(Cellx,u8)>,w:(&Vec<Pos>,&Vec<Pos>,&Vec<Pos>),l:i32,org:Pos,a:u8|{ for (m,&p) in w.0.iter().enumerate(){ out.push((Cellx{at:add(p,org),block:gl(l),l,item:m,second:l>=k,anchor:m==0,role:Role::Body},a)); } for (m,&p) in w.1.iter().chain(w.2).enumerate(){ out.push((Cellx{at:add(p,org),block:if m<w.1.len(){Block::Redstone}else{Block::Glass},l,item:200+m,second:l>=k,anchor:false,role:Role::Body},a)); } };
+ let seam=|out:&mut Vec<(Cellx,u8)>,c:&Chn,l:i32,o:Pos,a:u8,st:[bool;2],us:[bool;2]|{ let s=slot(l); let ps=behind(&t[c.two as usize],&c.w.b.v); for i in 0..4 { if i>1&&!us[i-2]{continue;} out.push((Cellx{at:add(ps[i][s],o),block:Block::Piston{sticky:i<2||st[i-2],face:if i<2{2}else{3},extended:false},l,item:300+i,second:l>=k,anchor:false,role:ROLES[i]},a)); } };
+ let x=&cat[h.x]; let nxt=|o:Pos,d:Pos,l:i32|{let mut q=add(o,d); if slot(l)!=1{q[2]-=1;} q};
+ for l in lo..k { body(&mut out,(&x.w.b.glue,&x.w.b.red,&x.w.fill),l,org,0); seam(&mut out,x,l,org,0,x.w.sticky,[true;2]); org=nxt(org,if l==k-1{h.eh}else{x.w.d},l); }
+ body(&mut out,(&h.glue,&h.red,&h.fill),k,org,0);
+ for a in 0..2 { let c=&cat[h.arm[a].0]; let o=add(org,h.arm[a].1); if let (1,Some(b))=(a,&h.b1) { let s=slot(k); for i in 0..2 { out.push((Cellx{at:add(at(&t[b.m].p_b[i],b.v[i])[s],org),block:Block::Piston{sticky:true,face:2,extended:false},l:k,item:300+i,second:true,anchor:false,role:ROLES[i]},if b.m==h.mode(cat){0}else{0})); } } else { seam(&mut out,c,k,o,a as u8+1,if h.us[a]==[true;2]{c.w.sticky}else{h.sticky},h.us[a]); } let mut o=nxt(o,c.w.d,k); let mut from=k+1; if let (1,Some(b))=(a,&h.b1) { let q=nxt(org,[0;3],k); body(&mut out,(&b.glue,&b.red,&b.fill),k+1,q,2); o=add(q,b.ys); seam(&mut out,c,k+1,o,2,b.sticky,[true;2]); o=nxt(o,c.w.d,k+1); from=k+2; } for l in from..k+1+n[a] { body(&mut out,(&c.w.b.glue,&c.w.b.red,&c.w.fill),l,o,a as u8+1); seam(&mut out,c,l,o,a as u8+1,c.w.sticky,[true;2]); o=nxt(o,c.w.d,l); } }
+ let mut used:HashMap<Pos,usize>=HashMap::new(); for (i,x) in out.iter().enumerate(){ if let Some(j)=used.insert(x.0.at,i){ let y=&out[j]; return Some(format!("arm{} l{:+} {:?}/{} vs arm{} l{:+} {:?}/{}",y.1,y.0.l-k,y.0.role,y.0.item,x.1,x.0.l-k,x.0.role,x.0.item)); } } None }
+pub fn cells4(t:&[Tpl;2],cat:&[Chn],h:&Fork,k:i32)->Option<String>{cells4x(t,cat,h,k,[8,8],0)}
+pub fn start3(c:&[(Cellx,u8)],two:[bool;3])->Vec<Pos>{ let mut v:Vec<(usize,Pos)>=c.iter().filter_map(|(x,a)|{ let i=ROLES.iter().position(|&r|r==x.role)?; let (res,rank)=match(i,two[*a as usize]){(0,_)=>(4,0),(1,false)=>(3,2),(1,true)=>(2,2),(2,false)=>(3,3),(2,true)=>(4,1),(_,false)=>(2,1),_=>(2,3)}; (x.l.rem_euclid(5)==res).then_some((rank,x.at)) }).collect(); v.sort_by_key(|x|x.0); v.into_iter().map(|x|x.1).collect() }
+/// good moves per part until the first wrong one of that part: trunk k-3..=k, arm A k+1..k+4, arm B k+1..k+4. Wrong = extra, early or late.
+pub fn test3(sim:&mut Sim,codes:[u8;2],c:&[(Cellx,u8)],two:[bool;3],k:i32,lo:i32,until:i32,lim:usize,stop:bool)->([usize;3],[usize;3],usize){ test3k(sim,codes,c,&start3(c,two),k,lo,until,lim,stop) }
+pub fn test3k(sim:&mut Sim,codes:[u8;2],c:&[(Cellx,u8)],kk:&[Pos],k:i32,lo:i32,until:i32,lim:usize,stop:bool)->([usize;3],[usize;3],usize){
+ let m=Machine{blocks:c.iter().map(|c|(c.0.at,c.0.block)).collect(),..Machine::default()}; if sim.start(&m,lim).is_err(){return([0;3],[1;3],0);} let mut at:HashMap<Pos,usize>=m.blocks.iter().enumerate().map(|(i,b)|(b.0,i)).collect();
+ for p in kk{ if let Block::Piston{sticky,face,..}=m.blocks[at[p]].1 { let _=sim.push_event(Event{at:*p,block:codes[sticky as usize],data:[0,face]}); } }
+ let ex:[Vec<Vec<i32>>;2]=[(k-3..=k).map(|l|expected(l,lo,until.min(3*(l-lo)-9))).collect(),(k+1..k+5).map(|l|expected(l,lo,until.min(3*(l-lo)-9))).collect()];
+ let ea=|a:usize|&ex[a.min(1)]; let all=[0,1,2].map(|a|ea(a).iter().map(|e|e.len()).sum::<usize>()); let mut n=[[0usize;4];3]; let mut dead=[false;3]; let mut big=0;
+ for t in 0..until { if sim.tick().is_err(){break;} for s in sim.strokes(){ big=big.max(s.blocks.len()); let way=if s.extends{s.face}else{s.face^1}; let ids:Vec<(Pos,usize)>=s.blocks.iter().filter_map(|p|at.remove(p).map(|i|(jsim::step(*p,way),i))).collect(); for (p,i) in ids { at.insert(p,i); let (x,a)=(&c[i].0,c[i].1 as usize); let b=if a==0{k-3}else{k+1}; if x.anchor&&(b..b+4).contains(&x.l)&&!dead[a]{ let l=(x.l-b) as usize; if t<3*(x.l-lo)-9 { if way==3&&ea(a)[l].get(n[a][l])==Some(&t){n[a][l]+=1;}else{dead[a]=true;} } } } }
+  for a in 0..3 { if !dead[a] { for l in 0..4 { if ea(a)[l].get(n[a][l]).is_some_and(|&x|x<=t){dead[a]=true;} } } } if dead==[true;3]||(stop&&dead.contains(&true)){break;} }
+ (n.map(|v|v.iter().sum()),all,big) }

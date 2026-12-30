@@ -1,0 +1,67 @@
+phase 1: 19715 fork+arms, 66.012942458s
+fork layers 704 front kinds 408 66.05619728s
+last trunk layers: kinds 292 entries 20984 66.605307878s
+phase 3: groups 704 of 704 trunk layers tried 1134464 good 6656 forks with trunk 288 engine runs 112192
+together x19396: [(1, 3, 14, 99), (2, 3, 14, 99)]
+together x6542: [(1, 3, 14, 39), (2, 3, 14, 39)]
+together x4656: [(1, 3, 14, 99), (2, 3, 14, 39)]
+together x3590: [(1, 3, 14, 39), (2, 3, 14, 99)]
+together x2106: [(0, 0, 2, 12), (2, 3, 14, 39)]
+together x2106: [(0, 0, 2, 12), (2, 3, 14, 99)]
+together x1536: [(1, 3, 14, 38), (2, 3, 14, 38)]
+together x1536: [(2, 2, 12, 38), (2, 3, 14, 40)]
+together x1536: [(2, 2, 12, 38), (2, 3, 14, 99)]
+together x1362: [(0, 0, 2, 12), (1, 3, 14, 99)]
+together x1362: [(0, 0, 2, 12), (1, 3, 14, 39)]
+together x1106: [(1, 2, 12, 38), (2, 3, 14, 39)]
+link x2926 2 viol ["arm2: B0.P1 push T-1.U1", "arm2: B0.P2 push T-1r", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+link x1852 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm1: A1g glue T-1.U2", "arm1: A1g push T-1.U2"]
+link x1000 2 viol ["arm2: B0.P1 push T-1r", "arm2: B0.P2 push T-1.U2", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x968 2 viol ["arm1: A0.P1 push T-1r", "arm1: A0.P2 push T-1.U2", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x944 2 viol ["arm1: A1g glue T0r", "arm1: T0g glue T-1.P1", "arm1: T0g glue T-1.P2", "arm1: T0g glue T-1.U1", "arm1: T0g glue T-1.U2", "arm1: T0g glue T-1r", "arm1: T0g glue T0g", "arm1: T0g glue T0r", "arm1: T0g push T-1.P1", "arm1: T0g push T-1.P2", "arm1: T0g push T-1r", "arm1: T0r push T-1g", "arm1: T0r push T0g", "arm2: B0.P1 push T-1r", "arm2: B0.P2 push T-1.U2", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x940 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm1: A1g glue T0r", "arm1: T0g glue T-1.P1", "arm1: T0g glue T-1.P2", "arm1: T0g glue T-1.U1", "arm1: T0g glue T-1.U2", "arm1: T0g glue T-1r", "arm1: T0g glue T0g", "arm1: T0g glue T0r", "arm1: T0g push T-1.P1", "arm1: T0g push T-1.P2", "arm1: T0g push T-1r", "arm1: T0r push T-1g", "arm1: T0r push T0g", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+link x940 2 viol ["arm1: A0.P1 push T-1.U2", "arm1: A0.P2 push T-1r", "arm1: A1g glue T0r", "arm1: T0g glue T-1.P1", "arm1: T0g glue T-1.P2", "arm1: T0g glue T-1.U1", "arm1: T0g glue T-1.U2", "arm1: T0g glue T-1r", "arm1: T0g glue T0g", "arm1: T0g glue T0r", "arm1: T0g push T-1.P1", "arm1: T0g push T-1.P2", "arm1: T0g push T-1r", "arm1: T0r push T-1g", "arm1: T0r push T0g", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x876 2 viol ["arm2: B0.P1 push T-1.U2", "arm2: B0.P2 push T-1r", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x826 1 viol ["arm2: B0.P1 push T-1r", "arm2: B0.P2 push T-1.U2", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x760 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm1: A1g glue T-1.U2", "arm1: A1g push T-1.U2", "arm2: B1g glue T0r", "arm2: T0g glue T-1.P1", "arm2: T0g glue T-1.P2", "arm2: T0g glue T-1.U1", "arm2: T0g glue T-1.U2", "arm2: T0g glue T-1r", "arm2: T0g glue T0g", "arm2: T0g glue T0r", "arm2: T0g push T-1.P1", "arm2: T0g push T-1.P2", "arm2: T0g push T-1r", "arm2: T0r push T-1g", "arm2: T0r push T0g"]
+link x760 2 viol ["arm1: A0.P1 push T-1.U2", "arm1: A0.P2 push T-1r", "arm1: A1g glue T-1.U1", "arm1: A1g push T-1.U1", "arm2: B1g glue T0r", "arm2: T0g glue T-1.P1", "arm2: T0g glue T-1.P2", "arm2: T0g glue T-1.U1", "arm2: T0g glue T-1.U2", "arm2: T0g glue T-1r", "arm2: T0g glue T0g", "arm2: T0g glue T0r", "arm2: T0g push T-1.P1", "arm2: T0g push T-1.P2", "arm2: T0g push T-1r", "arm2: T0r push T-1g", "arm2: T0r push T0g"]
+link x756 2 viol ["arm1: A0.P1 push T-1r", "arm1: A0.P2 push T-1.U2", "arm1: A1g glue T0r", "arm1: T0g glue T-1.P1", "arm1: T0g glue T-1.P2", "arm1: T0g glue T-1.U1", "arm1: T0g glue T-1.U2", "arm1: T0g glue T-1r", "arm1: T0g glue T0g", "arm1: T0g glue T0r", "arm1: T0g push T-1.P1", "arm1: T0g push T-1.P2", "arm1: T0g push T-1r", "arm1: T0r push T-1g", "arm1: T0r push T0g", "arm2: B1g glue T-1.U1", "arm2: B1g push T-1.U1"]
+link x712 2 viol ["arm1: A0.P1 push T-1.U1", "arm1: A0.P2 push T-1r", "arm2: B1g glue T-1.U2", "arm2: B1g push T-1.U2"]
+link x688 2 viol ["arm1: A1g glue T-1.U1", "arm1: A1g push T-1.U1", "arm2: B0.P1 push T-1r", "arm2: B0.P2 push T-1.U2", "arm2: B1g glue T0r", "arm2: T0g glue T-1.P1", "arm2: T0g glue T-1.P2", "arm2: T0g glue T-1.U1", "arm2: T0g glue T-1.U2", "arm2: T0g glue T-1r", "arm2: T0g glue T0g", "arm2: T0g glue T0r", "arm2: T0g push T-1.P1", "arm2: T0g push T-1.P2", "arm2: T0g push T-1r", "arm2: T0r push T-1g", "arm2: T0r push T0g"]
+near/efree 4
+trunk layer x2048: []
+trunk layer x3584: [(0, 0, 2, 12)]
+trunk layer x1024: [(0, 1, 3, 12)]
+fork layers 200832 of 200832 with bodies 28648 cand 420761 runs 19715 108.691746223s
+arm bodies tested 4941879 forks with both arms 2532
+arm 0 x50234: []
+arm 0 x28631: [(1, 0, 2, 12)]
+arm 0 x24763: [(1, 2, 12, 22)]
+arm 0 x10653: [(1, 3, 14, 13)]
+arm 0 x4962: [(1, 2, 12, 23)]
+arm 0 x968: [(1, 3, 14, 18)]
+arm 1 x37416: []
+arm 1 x17632: [(2, 0, 2, 12)]
+arm 1 x14678: [(2, 2, 12, 22)]
+arm 1 x5915: [(2, 2, 12, 23)]
+arm 1 x1480: [(2, 1, 3, 12)]
+arm 1 x1384: [(2, 1, 4, 12)]
+violations {1: 7012, 2: 51064, 3: 71372, 4: 28088, 5: 4096}
+ of those run {}
+fams x 6 A 15 B 6: 17 best [5, 6, 12]
+fams x 11 A 10 B 11: 16 best [5, 6, 12]
+fams x 6 A 6 B 11: 16 best [9, 12, 3]
+fams x 6 A 6 B 15: 8 best [9, 12, 3]
+fams x 11 A 11 B 6: 15 best [9, 12, 3]
+fams x 11 A 11 B 10: 9 best [9, 12, 3]
+fams x 6 A 11 B 6: 4 best [12, 3, 7]
+fams x 6 A 11 B 10: 2 best [12, 3, 7]
+fams x 6 A 15 B 10: 1 best [12, 3, 7]
+fams x 11 A 6 B 15: 1 best [12, 3, 7]
+fams x 11 A 10 B 15: 3 best [12, 3, 7]
+best per part [Some(12), Some(12), Some(12)] of Some([35, 35, 35])
+RES [5, 6, 12] of [35, 35, 35] fam [6, 15, 6] F5 { m: 0, ma: [0, 0], x: 18, eh: [0, 1, -1], glue: [[0, 0, 0], [0, 1, 0], [0, 2, 0]], red: [[1, 2, 0], [0, 1, -1], [-1, 1, 0]], fill: [], u: [[0, 2, 0], [0, 0, 0]], usticky: [false, false], own: [0, 0], arm: [Fb { glue: [[0, -1, -1], [0, -1, 0], [1, -1, -1], [1, 0, -1], [1, 1, -1], [1, 2, -1]], red: [[1, 2, -2], [2, 1, -1]], fill: [], z: 7, ys: [1, -2, -1], sticky: [true, false], v: [[1, 0, -1], [1, 1, -1]] }, Fb { glue: [[-1, 0, -1], [-1, 1, -1], [-1, 2, -1], [-1, 3, -1], [-1, 3, 0], [0, 3, 0]], red: [[-2, 2, -1], [-1, 2, -2]], fill: [], z: 18, ys: [-1, 0, -1], sticky: [false, false], v: [[-1, 2, -1], [-1, 0, -1]] }], swap: false, pre: Some(Pre
+RES [5, 6, 12] of [35, 35, 35] fam [6, 15, 6] F5 { m: 0, ma: [0, 0], x: 18, eh: [0, 1, -1], glue: [[0, 0, 0], [0, 1, 0], [0, 2, 0]], red: [[1, 2, 0], [0, 1, -1], [-1, 2, 0]], fill: [], u: [[0, 2, 0], [0, 0, 0]], usticky: [false, false], own: [0, 1], arm: [Fb { glue: [[0, -1, -1], [0, -1, 0], [1, -1, -1], [1, 0, -1], [1, 1, -1], [1, 2, -1]], red: [[1, 2, -2], [2, 1, -1]], fill: [], z: 7, ys: [1, -2, -1], sticky: [true, false], v: [[1, 0, -1], [1, 1, -1]] }, Fb { glue: [[-1, 0, -1], [-1, 1, -1], [-1, 2, -1], [-1, 3, -1], [-1, 3, 0], [0, 3, 0]], red: [[-2, 2, -1], [-1, 2, -2]], fill: [], z: 18, ys: [-1, 0, -1], sticky: [false, false], v: [[-1, 1, -1], [-1, 0, -1]] }], swap: false, pre: Some(Pre
+RES [5, 6, 12] of [35, 35, 35] fam [11, 10, 11] F5 { m: 0, ma: [0, 0], x: 19, eh: [1, 1, -1], glue: [[0, 0, 0], [0, 1, 0], [0, 2, 0]], red: [[1, 2, 0], [0, 1, -1], [-1, 2, 0]], fill: [], u: [[0, 2, 0], [0, 0, 0]], usticky: [false, false], own: [0, 1], arm: [Fb { glue: [[-1, -1, -1], [-1, -1, 0], [-1, 0, -1], [-1, 1, -1], [-1, 2, -1], [0, -1, 0]], red: [[-2, 1, -1], [-1, 2, -2]], fill: [], z: 6, ys: [-1, -2, -1], sticky: [true, false], v: [[-1, 0, -1], [-1, 1, -1]] }, Fb { glue: [[0, 3, -1], [0, 3, 0], [1, 0, -1], [1, 1, -1], [1, 2, -1], [1, 3, -1]], red: [[1, 2, -2], [2, 2, -1]], fill: [], z: 19, ys: [1, 0, -1], sticky: [false, false], v: [[1, 0, -1], [1, 1, -1]] }], swap: false, pre: Some(P
+RES [5, 6, 12] of [35, 35, 35] fam [6, 15, 6] F5 { m: 0, ma: [0, 0], x: 18, eh: [0, 1, -1], glue: [[0, 0, 0], [0, 1, 0], [0, 2, 0]], red: [[1, 2, 0], [0, 1, -1], [-1, 1, 0]], fill: [], u: [[0, 2, 0], [0, 0, 0]], usticky: [false, false], own: [0, 1], arm: [Fb { glue: [[0, -1, -1], [0, -1, 0], [1, -1, -1], [1, 0, -1], [1, 1, -1], [1, 2, -1]], red: [[1, 2, -2], [2, 1, -1]], fill: [], z: 7, ys: [1, -2, -1], sticky: [true, false], v: [[1, 0, -1], [1, 1, -1]] }, Fb { glue: [[-1, 0, -1], [-1, 1, -1], [-1, 2, -1], [-1, 3, -1], [-1, 3, 0], [0, 3, 0]], red: [[-2, 2, -1], [-1, 2, -2]], fill: [], z: 18, ys: [-1, 0, -1], sticky: [false, false], v: [[-1, 2, -1], [-1, 0, -1]] }], swap: false, pre: Some(Pre
+RES [5, 6, 12] of [35, 35, 35] fam [11, 10, 11] F5 { m: 0, ma: [0, 0], x: 19, eh: [1, 1, -1], glue: [[0, 0, 0], [0, 1, 0], [0, 2, 0]], red: [[1, 1, 0], [0, 1, -1], [-1, 2, 0]], fill: [], u: [[0, 2, 0], [0, 0, 0]], usticky: [false, false], own: [0, 1], arm: [Fb { glue: [[-1, -1, -1], [-1, -1, 0], [-1, 0, -1], [-1, 1, -1], [-1, 2, -1], [0, -1, 0]], red: [[-2, 1, -1], [-1, 2, -2]], fill: [], z: 6, ys: [-1, -2, -1], sticky: [true, false], v: [[-1, 1, -1], [-1, 0, -1]] }, Fb { glue: [[0, 3, -1], [0, 3, 0], [1, 0, -1], [1, 1, -1], [1, 2, -1], [1, 3, -1]], red: [[1, 2, -2], [2, 2, -1]], fill: [], z: 19, ys: [1, 0, -1], sticky: [false, false], v: [[1, 0, -1], [1, 2, -1]] }], swap: false, pre: Some(P

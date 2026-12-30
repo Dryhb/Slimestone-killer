@@ -1,0 +1,18 @@
+front weak/w0 layers 3: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w0 layers 4: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w0 layers 5: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w1 layers 3: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w1 layers 4: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w1 layers 5: lanes free for pulls 2 3 4: [(8, 1), (8, 1), (8, 1)]
+front weak/w2 layers 3: lanes free for pulls 2 3 4: [(11, 3), (11, 3), (11, 3)]
+front weak/w2 layers 4: lanes free for pulls 2 3 4: [(11, 3), (11, 3), (11, 3)]
+front weak/w2 layers 5: lanes free for pulls 2 3 4: [(11, 3), (11, 3), (11, 3)]
+designs 179
+tested 179: first wrong {(0, 2): 45, (3, 2): 18, (6, 2): 91, (9, 2): 17, (12, 2): 8}
+after repair (1081 seeds): {(0, 2): 197, (3, 2): 26, (6, 2): 394, (9, 2): 382, (12, 2): 65, (18, 2): 11, (21, 2): 6}
+CAP 0 t 21 who 2 front weak/w2 layers 3+1 lanes [[4, 4, -10], [4, 6, -9], [5, 3, -11]] add [(5, [5, 3, -11], Slime), (5, [4, 6, -9], Slime), (4, [4, 2, -9], Honey), (4, [5, 2, -9], Redstone), (4, [3, 5, -7], Honey), (4, [4, 5, -7], Honey), (4, [3, 6, -7], Redstone), (3, [4, 2, -7], Slime), (3, [4, 3, -7], Redstone), (5, [5, 3, -12], Glass), (4, [4, 2, -10], Redstone), (3, [4, 1, -7], Slime)] nored 1 mix 189
+CAP 1 t 21 who 2 front weak/w2 layers 3+1 lanes [[4, 6, -9], [4, 4, -10], [5, 3, -11]] add [(5, [4, 6, -9], Slime), (5, [5, 3, -11], Slime), (4, [3, 5, -7], Honey), (4, [4, 5, -7], Honey), (4, [3, 6, -7], Redstone), (4, [4, 2, -9], Honey), (4, [5, 2, -9], Redstone), (3, [4, 2, -7], Slime), (3, [4, 3, -7], Redstone), (4, [4, 2, -10], Redstone), (5, [5, 3, -12], Slime), (5, [3, 5, -11], Glass)] nored 1 mix 173
+CAP 2 t 9 who 2 front weak/w2 layers 4+1 lanes [[5, 5, -11], [6, 5, -12], [5, 7, -10]] add [(6, [5, 7, -10], Honey), (5, [6, 4, -11], Slime), (5, [6, 4, -10], Honey), (5, [6, 5, -10], Redstone), (5, [4, 6, -9], Slime), (5, [5, 6, -9], Slime), (5, [5, 5, -9], Slime), (4, [5, 3, -9], Glass), (4, [5, 4, -9], Redstone), (5, [6, 4, -12], Redstone), (4, [5, 3, -8], Glass), (4, [3, 3, -7], Glass)] nored 0 mix 173
+CAP 3 t 9 who 2 front weak/w2 layers 4+1 lanes [[5, 7, -11], [6, 5, -12], [5, 5, -11]] add [(4, [3, 3, -7], Glass), (5, [6, 4, -11], Slime), (5, [6, 4, -10], Slime), (5, [6, 5, -10], Redstone), (5, [7, 4, -11], Slime), (5, [8, 4, -11], Slime), (5, [8, 4, -10], Slime), (4, [5, 3, -9], Honey), (4, [5, 4, -9], Glass), (5, [8, 5, -11], Redstone), (5, [6, 4, -12], Redstone), (5, [7, 4, -10], Glass)] nored 2 mix 102
+CAP 4 t 9 who 2 front weak/w2 layers 5+1 lanes [[7, 6, -14], [5, 8, -13], [6, 6, -13]] add [(5, [7, 4, -10], Redstone), (5, [4, 6, -8], Honey), (5, [5, 2, -12], Slime), (5, [6, 4, -11], Slime), (5, [6, 5, -11], Redstone), (5, [6, 4, -10], Honey), (5, [4, 6, -9], Glass), (5, [5, 2, -11], Slime), (5, [5, 3, -11], Slime), (5, [6, 3, -11], Redstone), (6, [5, 7, -10], Honey), (5, [7, 4, -11], Slime)] nored 3 mix 42
+CAP 5 t 9 who 2 front weak/w2 layers 5+1 lanes [[8, 6, -14], [7, 6, -14], [6, 6, -13]] add [(5, [6, 4, -9], Redstone), (5, [5, 4, -10], Glass), (5, [5, 4, -9], Slime), (5, [4, 4, -9], Glass), (5, [6, 5, -11], Redstone), (5, [6, 4, -11], Slime), (5, [5, 5, -10], Slime), (7, [6, 8, -12], Glass), (5, [5, 3, -11], Slime), (5, [6, 4, -12], Slime), (5, [5, 3, -12], Glass), (5, [5, 3, -9], Glass)] nored 2 mix 49
