@@ -32,6 +32,8 @@ struct Seen {
     /// Whether it (a piston) fires or retracts then.
     fired: Vec<bool>,
     back: Vec<bool>,
+    /// How far it was moved in that tick before it fired or retracted (a piston that is brought and told in one tick).
+    early: Vec<[i32; 2]>,
 }
 
 /// What was watched: the layout, the machine turned to +x, and after how many ticks of it tick 0 of the layout is.
@@ -154,23 +156,25 @@ fn watch(sim: &mut Sim, machine: &Machine, limit: usize, warm: usize, ticks: usi
     let (mut seen, mut at) = (Vec::new(), BTreeMap::<Pos, usize>::new());
     for (p, block) in blocks_at(sim) {
         at.insert(p, seen.len());
-        seen.push(Seen { block: still(block), lane: (p[1], p[2]), x: vec![p[0]], moved: vec![], step: vec![], by: vec![], fired: vec![], back: vec![] });
+        seen.push(Seen { block: still(block), lane: (p[1], p[2]), x: vec![p[0]], moved: vec![], step: vec![], by: vec![], fired: vec![], back: vec![], early: vec![] });
     }
     for _ in 0..ticks {
         sim.tick().map_err(engine)?;
         let n = seen.len();
         let (mut by, mut step_now, mut fired, mut back) = (vec![usize::MAX; n], vec![0i8; n], vec![false; n], vec![false; n]);
         let strokes = sim.strokes();
-        let mut moves = vec![];
+        let mut early = vec![[0; 2]; n];
         for stroke in strokes {
             let piston = *at.get(&stroke.piston).ok_or("lost a piston")?;
             if stroke.extends { fired[piston] = true } else { back[piston] = true }
+            early[piston][usize::from(!stroke.extends)] = i32::from(step_now[piston]);
             let dir = if stroke.extends { stroke.face } else { stroke.face ^ 1 };
             let d = STEP[dir as usize];
             if !stroke.blocks.is_empty() && (d[1] != 0 || d[2] != 0) {
                 return Err(format!("a piston that faces sideways moves blocks at {:?} x {}", seen[piston].lane, seen[piston].x[0]));
             }
             let dx = d[0] as i8;
+            let mut moves = vec![];
             for p in stroke.blocks {
                 let id = at.remove(&p).ok_or("lost a block")?;
                 if by[id] != usize::MAX {
@@ -180,10 +184,11 @@ fn watch(sim: &mut Sim, machine: &Machine, limit: usize, warm: usize, ticks: usi
                 step_now[id] = dx;
                 moves.push(([p[0] + d[0], p[1] + d[1], p[2] + d[2]], id));
             }
-        }
-        for (to, id) in moves {
-            if at.insert(to, id).is_some() {
-                return Err("a block moves into another one".into());
+            // At once: a later stroke of this tick may be of a piston that this one brought.
+            for (to, id) in moves {
+                if at.insert(to, id).is_some() {
+                    return Err("a block moves into another one".into());
+                }
             }
         }
         let now = blocks_at(sim);
@@ -198,6 +203,7 @@ fn watch(sim: &mut Sim, machine: &Machine, limit: usize, warm: usize, ticks: usi
             s.by.push(by[id]);
             s.fired.push(fired[id]);
             s.back.push(back[id]);
+            s.early.push(early[id]);
         }
     }
     Ok(seen)
@@ -336,8 +342,10 @@ fn name(block: Block) -> String {
 fn piston_arrows(s: &Seen, seen: &[Seen], segment: &mut [usize], segments: &mut Vec<Track>, slime: &mut Vec<bool>, c: usize) -> Result<Vec<Piston>, String> {
     let Block::Piston { sticky, face, .. } = s.block else { unreachable!("only for pistons") };
     let (face, at) = (if face == EAST { 1 } else { -1 }, format!("at {:?} x {}", s.lane, s.x[0]));
-    let find_hit = |t: usize, ahead: i32| {
-        seen.iter().position(|b| b.lane == s.lane && b.x[t] == s.x[t] + ahead && b.moved[t] && std::ptr::eq(&seen[b.by[t]], s))
+    // Where it is when it fires (0) or retracts (1).
+    let now = |t: usize, which: usize| s.x[t] + s.early[t][which];
+    let find_hit = |t: usize, from: i32, ahead: i32| {
+        seen.iter().position(|b| b.lane == s.lane && b.x[t] == from + ahead && b.moved[t] && std::ptr::eq(&seen[b.by[t]], s))
     };
     let ensure_seg = |hit: usize, segment: &mut [usize], segments: &mut Vec<Track>, slime: &mut Vec<bool>| {
         if segment[hit] == usize::MAX {
@@ -355,14 +363,14 @@ fn piston_arrows(s: &Seen, seen: &[Seen], segment: &mut [usize], segments: &mut 
     for fire in (0..c).filter(|&t| s.fired[t]) {
         let back = (fire..fire + c).find(|&t| s.back[t]).ok_or_else(|| format!("a piston stays out {at}"))?;
         let shot = Shot { fire: fire as i32, hold: (back - fire) as i32 - OUT };
-        let pushed = find_hit(fire, face);
-        let pulled = sticky.then(|| find_hit(back, 2 * face)).flatten();
+        let pushed = find_hit(fire, now(fire, 0), face);
+        let pulled = sticky.then(|| find_hit(back, now(back, 1), 2 * face)).flatten();
         if pushed.is_none() && pulled.is_none() {
             return Err(format!("a piston fires at nothing {at}"));
         }
         if let Some(hit) = pushed {
             let of = ensure_seg(hit, segment, segments, slime);
-            let contact = s.x[fire] + face - (seen[hit].x[fire] - seen[hit].x[0]);
+            let contact = now(fire, 0) + face - (seen[hit].x[fire] - seen[hit].x[0]);
             debug_assert_eq!(seen[hit].x[fire] - seen[hit].x[0], segments[of].made(fire as i32));
             if push_victim.replace((of, contact)).is_some_and(|v| v != (of, contact)) {
                 return Err(format!("a piston has several victims {at}"));
@@ -371,7 +379,7 @@ fn piston_arrows(s: &Seen, seen: &[Seen], segment: &mut [usize], segments: &mut 
         }
         if let Some(hit) = pulled {
             let of = ensure_seg(hit, segment, segments, slime);
-            let contact = s.x[back] + 2 * face - (seen[hit].x[back] - seen[hit].x[0]);
+            let contact = now(back, 1) + 2 * face - (seen[hit].x[back] - seen[hit].x[0]);
             debug_assert_eq!(seen[hit].x[back] - seen[hit].x[0], segments[of].made(back as i32));
             if pull_victim.replace((of, contact)).is_some_and(|v| v != (of, contact)) {
                 return Err(format!("a piston has several victims {at}"));

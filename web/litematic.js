@@ -249,7 +249,7 @@ export function buildLitematicNbt(machine, preferTick = 0, versionId = DEFAULT_L
 
   const now = BigInt(Date.now());
   const spd = (20 * machine.steps / machine.c).toFixed(2);
-  const desc = `${machine.note} · ${spd} b/s (${machine.steps} in ${machine.c} gt) · PL ${machine.limit} · flies +X (gt ${gt}, MC ${spec.id})`;
+  const desc = `${machine.note} · ${spd} b/s (${machine.steps} in ${machine.c} gt) · ${machine.pl || `PL${machine.limit}?`} · flies +X (gt ${gt}, MC ${spec.id})`;
 
   const w = new NbtWriter();
   w.tCompound('', () => {

@@ -10,12 +10,12 @@ const TICKS: i32 = 6000;
 /// The lightest known machine that is as fast, in words.
 pub fn record(speed: f64) -> String {
     catalog::record(speed).map_or(format!("the catalog has nothing that flies {speed:.2} blocks per second straight ahead"), |known| {
-        format!("the lightest in the catalog from {speed:.2} blocks per second on: {} with PL {} and {:.2} blocks per second, by {}", known.title(), known.limit, known.speed(), known.who)
+        format!("the lightest in the catalog from {speed:.2} blocks per second on: {} with PL{} and {:.2} blocks per second, by {}", known.title(), known.limit, known.speed(), known.who)
     })
 }
 
 fn line(known: &Known) -> String {
-    format!("{:10} PL {:3} {:6.3} b/s {:3} gt {:>12} {:5} blocks  {} {}  {}", known.title(), known.limit, known.speed(), known.cycle, format!("{:?}", known.by).replace(' ', ""), known.blocks, known.date, known.who,
+    format!("{:10} PL{:<3} {:6.3} b/s {:3} gt {:>12} {:5} blocks  {} {}  {}", known.title(), known.limit, known.speed(), known.cycle, format!("{:?}", known.by).replace(' ', ""), known.blocks, known.date, known.who,
         if known.note == "-" { "" } else { &known.note })
 }
 
@@ -52,7 +52,7 @@ pub fn catalog(options: &Options) {
             Ok(Seen::Same { limit, ways: 8 }) if limit == known.limit => ("the same", String::new()),
             Ok(Seen::Same { limit, ways }) if limit == known.limit => ("the same, but not in all of the 8 ways to turn and mirror it", format!("{ways}")),
             Ok(Seen::Same { limit, .. }) => ("the same, but another push limit", format!("{limit}")),
-            Ok(Seen::Other { limit, ways, start }) => ("the same with another start", format!("PL {limit}, {ways} of 8 ways, {start:?}")),
+            Ok(Seen::Other { limit, ways, start }) => ("the same with another start", format!("PL{limit}, {ways} of 8 ways, {start:?}")),
             Ok(Seen::Differs(Fate::Gone(stop))) => ("too much for the engine here", stop.to_string()),
             Ok(Seen::Differs(fate)) if !known.in26 => ("not as in the catalog, but fmdb did not see that in 26.3 either", format!("{fate:?}")),
             Ok(Seen::Differs(fate)) if known.note.contains("walls") => ("not the same, but walls are only glass here", format!("{fate:?}")),

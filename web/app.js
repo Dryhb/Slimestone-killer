@@ -66,6 +66,20 @@ const blockCount = x => x.cells.length + x.pistons.length + x.updaters.length;
 const IMPORT_KEY = 'slimestone_imports_v1';
 let imported = [];
 try { imported = JSON.parse(localStorage.getItem(IMPORT_KEY) || '[]'); } catch {}
+// Push limits as written (tools/src/pl.rs): PL12 is 12 or more, PL12# exactly 12, PL13-30 a range, dots make a list, 17+ ends a list that has no end.
+// An import saved before this was written has no `pl`: only its lowest limit is known then.
+const plOf = x => x.pl || `PL${x.limit}?`;
+const runsAt = (x, n) => {
+  const s = plOf(x);
+  if (/^PL\d+\??$/.test(s)) return n >= x.limit;
+  return s.slice(2).split('.').some(part => {
+    const [a, b] = part.split('-').map(v => parseInt(v, 10));
+    return part.endsWith('+') ? n >= a : b ? n >= a && n <= b : n === a;
+  });
+};
+// A point of the chart holds machines with the same lowest limit, which need not work with the same higher ones.
+const groupPl = g => new Set(g.items.map(plOf)).size === 1 ? plOf(g.rep) : `PL from ${g.pl}`;
+
 MACHINES.push(...imported);
 const PARETO_SET = new Set();
 function computeGlobalPareto() {
@@ -206,13 +220,13 @@ function pick(x) {
   $('scrub').max = m.c;
   $('scrub').value = 0;
   $('run-title').textContent = m.name;
-  $('pl-fact').innerHTML = `PL <strong>${m.limit}</strong>`;
+  $('pl-fact').innerHTML = `<strong>${plOf(m)}</strong>`;
   $('speed-fact').innerHTML = `<strong>${speed(m).toFixed(2)}</strong> b/s`;
   const bestAtSpeed = Math.min(...MACHINES.filter(o => speed(o) >= speed(m) - 0.005).map(o => o.limit));
   const onPareto = isPareto(m);
   const bpl = $('bank-pl-fact');
   bpl.hidden = onPareto;
-  bpl.innerHTML = bestAtSpeed < m.limit ? `best <strong>${bestAtSpeed}</strong>` : `lightest`;
+  bpl.innerHTML = bestAtSpeed < m.limit ? `best <strong>${plOf(MACHINES.find(o => speed(o) >= speed(m) - 0.005 && o.limit === bestAtSpeed))}</strong>` : `lightest`;
   const pbtn = $('open-pareto');
   pbtn.classList.toggle('pareto-gold', onPareto);
   pbtn.textContent = onPareto ? '★ Pareto' : 'Pareto';
@@ -226,7 +240,7 @@ function pick(x) {
     ['Cycle', `${m.c} gt`],
     ['Steps', `${m.steps} block${m.steps === 1 ? '' : 's'}`],
     ['Speed', `${speed(m).toFixed(3)} b/s`],
-    ['Push limit', `${m.limit}`],
+    ['Push limit', plOf(m)],
     ['Segments', `${m.words.length}`],
     ['Blocks', `${blockCount(m)}`],
     ['Pistons', `${m.pistons.length}`],
@@ -404,7 +418,7 @@ function renderGraph() {
     o += `<g class="${cls}" data-seg="${i}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)})">`;
     o += `<circle class="node" r="28" style="fill:${fill}"/>`;
     o += `<text class="name" y="${prefs.showMoves ? -4 : 1}" style="fill:${ink}">${nodeName(i)}</text>`;
-    o += `<text class="load" y="${prefs.showMoves ? 10 : 15}" style="fill:${ink};opacity:.85">PL ${loads[i]}</text>`;
+    o += `<text class="load" y="${prefs.showMoves ? 10 : 15}" style="fill:${ink};opacity:.85">PL${loads[i]}</text>`;
     if (prefs.showMoves) {
       const c = m.c, bw = 42, bh = 5, x0 = -bw / 2, y0 = 15, cw = bw / c;
       o += `<rect class="behind" x="${x0 - 1}" y="${y0 - 1}" width="${bw + 2}" height="${bh + 2}" rx="2"/>`;
@@ -857,7 +871,7 @@ function renderParetoSelection(groups, frontier) {
     listEl.innerHTML = '<div class="note">No machines match this filter.</div>';
     return null;
   }
-  title.innerHTML = `PL ${sel.pl} · ${sel.spd.toFixed(2)} b/s ${sel.pareto ? '<span class="badge zero">Pareto</span>' : ''}`;
+  title.innerHTML = `${groupPl(sel)} · ${sel.spd.toFixed(2)} b/s ${sel.pareto ? '<span class="badge zero">Pareto</span>' : ''}`;
   listEl.replaceChildren(...sel.items.map(x => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -881,7 +895,7 @@ function renderParetoLadder(frontier) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pareto-step' + (g.key === paretoSelectedKey ? ' active' : '');
-    btn.innerHTML = `<span class="st-pl">PL ${g.pl}</span>`
+    btn.innerHTML = `<span class="st-pl">${groupPl(g)}</span>`
       + `<span style="min-width:0"><div class="st-spd">${g.spd.toFixed(2)} b/s <span style="color:var(--soft);font-weight:400">(${g.rep.steps}/${g.rep.c})</span></div><div class="st-nm">${g.rep.name}</div></span>`
       + `<span class="st-cnt">${g.items.length > 1 ? `×${g.items.length}` : `${blockCount(g.rep)}b`}</span>`;
     btn.onclick = () => {
@@ -901,10 +915,11 @@ function renderPareto() {
   const { groups, frontier } = buildParetoData(all);
   const showDom = $('pareto-dominated').checked;
   const showLabels = $('pareto-labels').checked;
-  const best12 = frontier.filter(g => g.pl <= 12).at(-1);
+  // The fastest that really works with the game's push limit: one that needs exactly 9 or 10 does not.
+  const best12 = all.filter(x => runsAt(x, 12)).sort((a, b) => speed(b) - speed(a))[0];
   const fastest = frontier.at(-1);
   $('pareto-summary').textContent = all.length
-    ? `${all.length} engines · ${frontier.length} frontier steps` + (best12 ? ` · PL≤12 max ${best12.spd.toFixed(2)} b/s` : '') + (fastest ? ` · overall max ${fastest.spd.toFixed(2)} b/s (PL ${fastest.pl})` : '')
+    ? `${all.length} engines · ${frontier.length} frontier steps` + (best12 ? ` · at push limit 12: ${speed(best12).toFixed(2)} b/s` : '') + (fastest ? ` · overall max ${fastest.spd.toFixed(2)} b/s (${groupPl(fastest)})` : '')
     : 'No matching engines';
 
   const sel = renderParetoSelection(groups, frontier);
@@ -965,16 +980,16 @@ function renderPareto() {
   o += `<text x="${((pad.l + W - pad.r) / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="#cfe2e5">${paretoSwap ? 'Speed (blocks / second)' : 'Push Limit (blocks)'}</text>`;
   o += `<text x="16" y="${((pad.t + H - pad.b) / 2).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="#cfe2e5" transform="rotate(-90 16 ${(pad.t + H - pad.b) / 2})">${paretoSwap ? 'Push Limit (blocks)' : 'Speed (blocks / second)'}</text>`;
 
-  // Reference lines: Vanilla PL 12 & 5.0 b/s
+  // Reference lines: Game: push limit 12 & 5.0 b/s
   if (maxPL >= 12) {
     if (!paretoSwap) {
       const x12 = xOf(12, 0);
       o += `<line x1="${x12.toFixed(1)}" y1="${pad.t}" x2="${x12.toFixed(1)}" y2="${H - pad.b}" stroke="#f2c06388" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-      o += `<text x="${(x12 + 5).toFixed(1)}" y="${pad.t + 13}" font-size="10.5" font-weight="600" fill="#f2c063">Vanilla PL 12</text>`;
+      o += `<text x="${(x12 + 5).toFixed(1)}" y="${pad.t + 13}" font-size="10.5" font-weight="600" fill="#f2c063">Game: push limit 12</text>`;
     } else {
       const y12 = yOf(12, 0);
       o += `<line x1="${pad.l}" y1="${y12.toFixed(1)}" x2="${W - pad.r}" y2="${y12.toFixed(1)}" stroke="#f2c06388" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-      o += `<text x="${W - pad.r - 4}" y="${(y12 - 5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#f2c063">Vanilla PL 12</text>`;
+      o += `<text x="${W - pad.r - 4}" y="${(y12 - 5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#f2c063">Game: push limit 12</text>`;
     }
   }
   if (maxSpd >= 5) {
@@ -1067,7 +1082,7 @@ function renderPareto() {
     el.onpointerenter = e => {
       const extra = g.items.length > 1 ? `<div class="tt-more">+${g.items.length - 1} more engine${g.items.length > 2 ? 's' : ''} at this point (click to list)</div>` : '';
       tip.innerHTML = `<div class="tt-head">${g.rep.name}${g.pareto ? ' ★' : ''}</div>`
-        + `<div class="tt-meta">PL ${g.pl} · ${g.spd.toFixed(3)} b/s (${g.rep.steps} in ${g.rep.c} gt)</div>`
+        + `<div class="tt-meta">${groupPl(g)} · ${g.spd.toFixed(3)} b/s (${g.rep.steps} in ${g.rep.c} gt)</div>`
         + `<div class="tt-more">${blockCount(g.rep)} blk · ${g.rep.pistons.length} pistons · ${g.rep.words.length} seg</div>${extra}`;
       tip.hidden = false;
       placeTip(e);
@@ -1160,7 +1175,7 @@ function renderBankChart() {
   svg.innerHTML = o;
   svg.querySelectorAll('circle').forEach(c => {
     const x = MACHINES.find(o => o.name === c.dataset.name);
-    c.onpointerenter = () => { $('chart-hover').textContent = `${x.name} · PL ${x.limit} · ${speed(x).toFixed(2)} b/s`; };
+    c.onpointerenter = () => { $('chart-hover').textContent = `${x.name} · ${plOf(x)} · ${speed(x).toFixed(2)} b/s`; };
     c.onpointerleave = () => { $('chart-hover').textContent = ''; };
     c.onclick = () => { pick(x); $('bank-dialog').close(); };
   });
@@ -1177,7 +1192,7 @@ function renderBankList() {
       const cls = tag === 'updaters' ? 'upd' : tag === 'backward' ? 'back' : tag === '0-tick' ? 'zero' : tag === 'sticky-push' ? 'leaf' : '';
       return `<span class="badge ${cls}">${tag}</span>`;
     }).join('');
-    btn.innerHTML = `<div class="top-row"><span class="nm">${x.name}</span><span class="pl">PL ${x.limit}</span></div>`
+    btn.innerHTML = `<div class="top-row"><span class="nm">${x.name}</span><span class="pl">${plOf(x)}</span></div>`
       + `<div class="meta">${speed(x).toFixed(2)} b/s · ${x.steps} in ${x.c} gt · ${blockCount(x)} blk</div>`
       + `<div class="tags">${tags}</div>`;
     btn.onclick = () => { pick(x); $('bank-dialog').close(); };

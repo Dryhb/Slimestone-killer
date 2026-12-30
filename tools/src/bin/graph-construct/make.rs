@@ -27,7 +27,7 @@ pub fn graph(options: &Options) {
         graph.cycle = next;
         made = graph::construct(&graph, None, &build);
     }
-    println!("{}, every {} gt: estimate PL {:.1}", graph::write(&graph, &names), graph.cycle, made.estimate.sizes.pl());
+    println!("{}, every {} gt: estimate PL{:.1}", graph::write(&graph, &names), graph.cycle, made.estimate.sizes.pl());
     if let Some(timing) = &made.timing { print!("{}", timing.write()); }
     match made.layout {
         None => println!("nothing built: {}", made.why.unwrap_or_default()),
@@ -37,7 +37,7 @@ pub fn graph(options: &Options) {
 
 fn tell(layout: &Layout, began: Instant, out: Option<&str>) {
     let problems = layout.problems();
-    println!("built: PL {}, loads {:?}, {} ({} problems), {} ms", layout.limit(), layout.loads(), verdict(layout), problems.len(), began.elapsed().as_millis());
+    println!("built: PL{}, loads {:?}, {} ({} problems), {} ms", layout.limit(), layout.loads(), verdict(layout), problems.len(), began.elapsed().as_millis());
     problems.iter().take(5).for_each(|p| println!("   {p}"));
     println!("{}", super::known::record(20.0 * f64::from(layout.world.steps()) / f64::from(layout.world.c)));
     if let Some(out) = out { save(layout, out); }
@@ -62,7 +62,7 @@ pub fn evolve(options: &Options) {
         std::io::Write::write_all(&mut *log.lock().unwrap(), line.as_bytes()).unwrap();
     };
     let (best, count) = graph::evolve(&rules, &start, &|found| {
-        println!("{:6.1} s: PL {} {:?}  {}", began.elapsed().as_secs_f64(), found.loads[0], found.loads, graph::write(&found.graph, &[]));
+        println!("{:6.1} s: PL{} {:?}  {}", began.elapsed().as_secs_f64(), found.loads[0], found.loads, graph::write(&found.graph, &[]));
         if let Some(dir) = options.get("--save") {
             std::fs::create_dir_all(dir).unwrap();
             save(&found.layout, &format!("{dir}/{}.layout", name(found)));
@@ -109,7 +109,7 @@ pub fn build(options: &Options) {
     }
     let Some(layout) = layout else { return println!("nothing found") };
     let (loads, problems) = (layout.loads(), layout.problems());
-    println!("built: PL {}, loads {loads:?}, {} ({} problems), {} ms, {} ms for the plan", layout.limit(), verdict(&layout), problems.len(), took.as_millis(), planned.as_millis());
+    println!("built: PL{}, loads {loads:?}, {} ({} problems), {} ms, {} ms for the plan", layout.limit(), verdict(&layout), problems.len(), took.as_millis(), planned.as_millis());
     problems.iter().take(5).for_each(|p| println!("   {p}"));
     if let Some(out) = options.get("-o") {
         save(&layout, out);
@@ -146,7 +146,7 @@ pub fn explore(options: &Options) {
         let done = build::explore::explore(&start, without, &rules, seconds, seed, &|loads, layout| {
             let mut least = least.lock().unwrap();
             if loads < &least[..] {
-                if loads[0] < least[0] { println!("{:6.2} s: PL {}, {} segments", began.elapsed().as_secs_f64(), loads[0], loads.len()); }
+                if loads[0] < least[0] { println!("{:6.2} s: PL{}, {} segments", began.elapsed().as_secs_f64(), loads[0], loads.len()); }
                 *least = loads.to_vec();
                 let _ = send.send((layout(), None));
             }
@@ -169,6 +169,6 @@ pub fn explore(options: &Options) {
     let mut loads = best.loads();
     loads.sort_by(|a, b| b.cmp(a));
     let words: Vec<String> = best.world.segments.iter().map(|w| (0..w.c).map(|t| if w.goes(t) { '1' } else { '0' }).collect()).collect();
-    println!("PL {} {} loads {loads:?} {} problems {words:?}", loads[0], verdict(&best), best.problems().len());
+    println!("PL{} {} loads {loads:?} {} problems {words:?}", loads[0], verdict(&best), best.problems().len());
     if let Some(out) = options.maybe(3) { save(&best, out); }
 }

@@ -483,7 +483,7 @@ pub fn explore(start: &Layout, without: Without, rules: &Rules, seconds: f64, se
         }
     });
     let pls = |sites: &[Site]| sites.iter().map(|s| s.loads[0].to_string()).collect::<Vec<_>>().join(" ");
-    let mut did: String = all[0].pool.0.iter().map(|(n, sites)| format!("{n} segments: PL {}\n", pls(sites))).collect();
+    let mut did: String = all[0].pool.0.iter().map(|(n, sites)| format!("{n} segments: PL{}\n", pls(sites))).collect();
     for (e, name) in EDITS.iter().map(|e| e.name).enumerate() {
         did += &format!("{name:6} {:?}\n", [0, 1, 2].map(|i| all.iter().map(|a| a.used[e][i]).sum::<usize>()));
     }

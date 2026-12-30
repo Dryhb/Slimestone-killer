@@ -119,10 +119,10 @@ fn main() {
     let mut sim = Sim::new();
     let first = run(&mut sim, &m, 14.max(get("--at", 14.0) as usize), 2);
     let Some(o) = first else { println!("the wave does not run"); return; };
-    println!("wave: PL {}, {} cells, energy {:.2}", o.peak, m.cells.len(), energy(&o));
+    println!("wave: PL{}, {} cells, energy {:.2}", o.peak, m.cells.len(), energy(&o));
     let (limit, jobs, start) = (get("--limit", o.peak as f64 - 1.0) as usize, get("--jobs", 11.0) as usize, Instant::now());
     let (tried, ran, stop, found) = (AtomicUsize::new(0), AtomicUsize::new(0), AtomicBool::new(false), Mutex::new(BTreeMap::<String, usize>::new()));
-    let keep = |m: &Motif, o: &Out| { let mut m = m.clone(); m.cells.sort_by_key(|c| c.0); let text = write(&m); let mut f = found.lock().unwrap(); if f.insert(text.clone(), o.peak).is_none() && f.len() < 400 { std::fs::write(format!("{dir}/pl{:02}_{}.txt", o.peak, f.len()), text).unwrap(); if f.len() < 9 { println!("FOUND PL {} with {} cells after {:.0} s", o.peak, m.cells.len(), start.elapsed().as_secs_f64()); } } };
+    let keep = |m: &Motif, o: &Out| { let mut m = m.clone(); m.cells.sort_by_key(|c| c.0); let text = write(&m); let mut f = found.lock().unwrap(); if f.insert(text.clone(), o.peak).is_none() && f.len() < 400 { std::fs::write(format!("{dir}/pl{:02}_{}.txt", o.peak, f.len()), text).unwrap(); if f.len() < 9 { println!("FOUND PL{} with {} cells after {:.0} s", o.peak, m.cells.len(), start.elapsed().as_secs_f64()); } } };
     if a.iter().any(|x| x == "--pairs") {
         let s = singles(&m); let next = AtomicUsize::new(0); println!("{} single changes", s.len());
         // A list in steps, so that what was not reached is spread out.
@@ -165,8 +165,8 @@ fn main() {
             if new > e && (rnd(1 << 20) as f64 / (1 << 20) as f64) >= ((e - new) / heat).exp() { continue; }
             let Some(o) = run(&mut sim, &n, lim, 2) else { continue }; ran.fetch_add(1, Relaxed);
             here = n; e = new; all = singles(&here); if o.peak <= limit { keep(&here, &o); }
-            let mut b = best.lock().unwrap(); if energy(&o) < b.0 { if o.peak < b.2 { println!("PL {} with {} cells after {:.0} s", o.peak, here.cells.len(), start.elapsed().as_secs_f64()); } *b = (energy(&o), here.clone(), o.peak); }
+            let mut b = best.lock().unwrap(); if energy(&o) < b.0 { if o.peak < b.2 { println!("PL{} with {} cells after {:.0} s", o.peak, here.cells.len(), start.elapsed().as_secs_f64()); } *b = (energy(&o), here.clone(), o.peak); }
         }
     }); } });
-    let b = best.lock().unwrap(); println!("best PL {}, energy {:.2}, {} cells; tried {}, taken {}", b.2, b.0, b.1.cells.len(), tried.load(Relaxed), ran.load(Relaxed)); std::fs::write(format!("{dir}/best.txt"), write(&b.1)).unwrap();
+    let b = best.lock().unwrap(); println!("best PL{}, energy {:.2}, {} cells; tried {}, taken {}", b.2, b.0, b.1.cells.len(), tried.load(Relaxed), ran.load(Relaxed)); std::fs::write(format!("{dir}/best.txt"), write(&b.1)).unwrap();
 }

@@ -30,7 +30,7 @@ jobs:
           failed=0
           check() {
             if result=$(timeout 120 ./target/release/import "$1" machine check 2>&1); then
-              line=$(printf '%s' "$result" | python3 -I -c 'import json,sys; m=json.load(sys.stdin); print("flies %d blocks in %d gt (%.2f b/s), push limit %d" % (m["steps"], m["c"], 20*m["steps"]/m["c"], m["limit"]))')
+              line=$(printf '%s' "$result" | python3 -I -c 'import json,sys; m=json.load(sys.stdin); print("flies %d blocks in %d gt (%.2f b/s), %s" % (m["steps"], m["c"], 20*m["steps"]/m["c"], m.get("pl", "push limit %d" % m["limit"])))')
             else
               line="REFUSED: $(printf '%s' "$result" | tail -c 300 | tr '\n`' '  ')"
               failed=1

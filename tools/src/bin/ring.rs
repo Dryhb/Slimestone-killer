@@ -33,7 +33,7 @@ fn run(args: &[String]) -> Result<(), String> {
     let most = riders(ring.slots(), &ring.rests(), &ring.strokes()).ok_or("its neighbours cannot carry all pistons")?.into_iter().flatten().max().unwrap_or(0);
     println!("every segment carries {most} pistons, so {} blocks are left for glue and power at push limit 12", 12usize.saturating_sub(most));
     println!("{} rungs, {} pistons without one; the glue has to climb {} blocks along x in all", ring.rungs().len(), ring.alone(), ring.climb());
-    if let Some(tight) = ring.tight() { println!("push limit {tight} if every row of rungs finds room (not built, not flown)"); }
+    if let Some(tight) = ring.tight() { println!("PL{tight} if every row of rungs finds room (not built, not flown)"); }
     if let Some(dir) = out {
         std::fs::create_dir_all(dir).map_err(|e| format!("{dir}: {e}"))?;
         for (pinned, end) in [(false, "free"), (true, "pinned")] {

@@ -129,7 +129,7 @@ def main():
                     keep(pathlib.Path(folder), moves, cycle, seed)
                 best = report().get((moves, cycle), [])
                 tally = next((l for l in run.stdout.splitlines() if " graphs, " in l), "")
-                print(f"{time.strftime('%H:%M')}  {moves} in {cycle:2}  best PL {best[0]['pl'] if best else '-':>2}  {'from ' + str(len(start)) + ' good' if start else 'anew':11}  {tally}", flush=True)
+                print(f"{time.strftime('%H:%M')}  {moves} in {cycle:2}  best PL{best[0]['pl'] if best else '-':>2}  {'from ' + str(len(start)) + ' good' if start else 'anew':11}  {tally}", flush=True)
     except KeyboardInterrupt:
         print("\nstopped")
     report()

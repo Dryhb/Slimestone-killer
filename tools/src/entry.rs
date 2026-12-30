@@ -1,9 +1,9 @@
 //! A machine as an entry of the website's `MACHINES`, and machines from files that anyone brings.
-use crate::construct::{import::watched, layout::{Kind, Layout}};
+use crate::{construct::{import::watched, layout::{Kind, Layout}}, pl::Measured};
 use jsim::{Block, Machine, Trigger};
 
-/// One machine as the page reads it. `limit`: the PL that the engine needs, if it was measured.
-pub fn entry(name: &str, note: &str, kind: &str, layout: &Layout, limit: Option<usize>) -> String {
+/// One machine as the page reads it. `measured`: what the engine says of its push limit (`pl.rs`), the lowest and all of them as written.
+pub fn entry(name: &str, note: &str, kind: &str, layout: &Layout, measured: &Measured) -> String {
     // The words of an imported file are a stranger's, and the page puts them in as HTML.
     let (name, note) = if kind == "imported" { (clean(name, 60), clean(note, 120)) } else { (name.into(), note.into()) };
     let w = &layout.world;
@@ -47,8 +47,12 @@ pub fn entry(name: &str, note: &str, kind: &str, layout: &Layout, limit: Option<
     if backward { tags.push("backward"); }
     let probs = layout.problems();
     let slime: Vec<bool> = w.slime.clone();
-    format!(r#"{{"name":{name:?},"note":{note:?},"kind":{kind:?},"tags":{tags:?},"c":{},"steps":{},"limit":{},"loads":{loads:?},"lengths":{lengths:?},"slime":{slime:?},"flies":{},"problems":{},"words":{words:?},"cells":[{}],"pistons":[{}],"updaters":[{}]}}"#,
-        w.c, w.steps(), limit.unwrap_or_else(|| layout.limit()), layout.broken().is_none(), probs.len(), cells.join(","), pistons.join(","), updaters.join(","))
+    // Without an engine result there is only what the graph says, which is marked as unsure.
+    let (limit, pl) = measured.clone().unwrap_or_else(|| (layout.limit(), format!("PL{}?", layout.limit())));
+    format!(r#"{{"name":{name:?},"note":{note:?},"kind":{kind:?},"tags":{tags:?},"c":{},"steps":{},"limit":{},"pl":{pl:?},"loads":{loads:?},"lengths":{lengths:?},"slime":{slime:?},"flies":{},"problems":{},"words":{words:?},"cells":[{}],"pistons":[{}],"updaters":[{}]}}"#,
+        w.c, w.steps(), limit,
+        // An imported machine was flown in the engine, which decides. The model's own check does not know all that it does.
+        kind == "imported" || layout.broken().is_none(), probs.len(), cells.join(","), pistons.join(","), updaters.join(","))
 }
 
 /// Only characters that are harmless in the page.
@@ -102,6 +106,9 @@ pub fn parts(name: &str, ending: &str, text: &str) -> Result<Vec<(String, bool, 
     Ok(out)
 }
 
+/// The push limit of the game.
+const GAME: usize = 12;
+
 /// The highest push limit that is tried.
 const MOST: usize = 64;
 
@@ -121,6 +128,23 @@ fn starts(machine: &Machine) -> Vec<(Vec<Trigger>, Vec<(i32, Trigger)>)> {
     out
 }
 
+/// What has to be said besides the push limit: some machines only fly because a stroke is too heavy, and so not with the game's push limit.
+pub fn remark(machine: &Machine, limit: usize, note: &str) -> String {
+    if limit < GAME && watched(machine, GAME).is_err() {
+        // In front, as a note is cut off at its end.
+        format!("The start found does not work at push limit {GAME}. {note}")
+    } else {
+        note.into()
+    }
+}
+
+/// Keeps the first error that says more than that it did not fly.
+fn tell(told: &mut Option<String>, e: String) {
+    if !e.starts_with("it stops at") && !e.contains("loops") {
+        told.get_or_insert(e);
+    }
+}
+
 /// Starts a machine in the engine, and finds the lowest push limit that it flies with. Returns it with that limit and its layout.
 pub fn measure(machine: &Machine) -> Result<(Machine, usize, Layout), String> {
     let machine = if machine.start.is_empty() {
@@ -130,8 +154,13 @@ pub fn measure(machine: &Machine) -> Result<(Machine, usize, Layout), String> {
             let tried = Machine { blocks: machine.blocks.clone(), start, later };
             match watched(&tried, MOST) {
                 Ok(_) => Some(tried),
-                Err(e) => { if !e.starts_with("it stops at") && !e.contains("loops") { told.get_or_insert(e); } None }
+                Err(e) => { tell(&mut told, e); None }
             }
+        });
+        // Nothing simple did it: look further (`starting.rs`).
+        let found = found.or_else(|| {
+            let simple = starts(machine).into_iter().map(|(start, later)| start.into_iter().map(|t| (0, t)).chain(later).collect()).collect();
+            crate::starting::search(machine, simple, |tried, limit| watched(tried, limit).map_err(|e| tell(&mut told, e)).ok().map(|_| tried.clone()))
         });
         found.ok_or_else(|| told.unwrap_or_else(|| "none of the starts that were tried makes it fly: if you know one, add a line like \"update X Y Z\" to a .txt of its blocks".into()))?
     } else {

@@ -271,14 +271,14 @@ fn speed_sweep() {
 
         if let Some((pl, ref loads, pistons, updaters, probs, ref gstr)) = built {
             println!(
-                "  OK   {:2} in {:2} ({:5.2} b/s) | PL {:2} loads={} pistons={:2} up={} probs={} | {:5.1}s | {}",
+                "  OK   {:2} in {:2} ({:5.2} b/s) | PL{:2} loads={} pistons={:2} up={} probs={} | {:5.1}s | {}",
                 case.moves, case.cycle, bps, pl, loads, pistons, updaters, probs, elapsed, gstr
             );
             if bps > 5.0 + 1e-9 {
                 faster_than_5.push((case.moves, case.cycle, bps, pl, loads.clone(), gstr.clone()));
                 println!("=========================================================================");
                 println!("WARNING WARNING IT'S VERY IMPORTANT TRY NOT TO MISS IT");
-                println!("BUILT > 5 b/s ENGINE: {} in {} ({:.3} b/s), PL {}, loads={}, graph={}",
+                println!("BUILT > 5 b/s ENGINE: {} in {} ({:.3} b/s), PL{}, loads={}, graph={}",
                     case.moves, case.cycle, bps, pl, loads, gstr);
                 println!("=========================================================================");
             }
@@ -319,7 +319,7 @@ fn speed_sweep() {
     if !faster_than_5.is_empty() {
         println!("\nWARNING WARNING IT'S VERY IMPORTANT TRY NOT TO MISS IT");
         for (m, c, bps, pl, loads, g) in &faster_than_5 {
-            println!("  >5 b/s FLYER: {m} in {c} ({bps:.3} b/s) PL {pl} loads={loads} graph={g}");
+            println!("  >5 b/s FLYER: {m} in {c} ({bps:.3} b/s) PL{pl} loads={loads} graph={g}");
         }
     }
 }

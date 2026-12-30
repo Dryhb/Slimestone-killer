@@ -264,7 +264,7 @@ fn pairs(m: &Machine, limit: usize, parts: usize, below: usize, reach: i32, over
     }); });
     let mut found = found.into_inner().unwrap();
     found.sort_by(|a, b| a.0.total_cmp(&b.0));
-    println!("{} single changes, first ones done {}, tried {}, {} fly with PL {below}, {:.0} s", all.len(), next.load(order).min(all.len()), tried.load(order), found.len(), clock.elapsed().as_secs_f64());
+    println!("{} single changes, first ones done {}, tried {}, {} fly with push limit {below}, {:.0} s", all.len(), next.load(order).min(all.len()), tried.load(order), found.len(), clock.elapsed().as_secs_f64());
     for (k, (_, r, new)) in found.iter().take(5).enumerate() {
         println!("  {:.3} b/s, peak {}, {} blocks, {} shared, strokes {:?}", r.speed(), r.peak, new.blocks.len(), shared(&mut Sim::new(), new, below, r), r.sizes);
         std::fs::write(format!("{out}/pair_pl{:02}_{k}.txt", r.peak), new.write()).expect("written");
@@ -333,7 +333,7 @@ fn main() {
                         let mut b = best.lock().unwrap();
                         if e < b.energy {
                             if r.peak < b.peak {
-                                println!("{:6.1} s: PL {} at {:.3} b/s ({} in {}), {} blocks, strokes {:?}", clock.elapsed().as_secs_f64(), r.peak, r.speed(), r.x, r.period, here.blocks.len(), r.sizes);
+                                println!("{:6.1} s: PL{} at {:.3} b/s ({} in {}), {} blocks, strokes {:?}", clock.elapsed().as_secs_f64(), r.peak, r.speed(), r.x, r.period, here.blocks.len(), r.sizes);
                             }
                             *b = Best { energy: e, peak: r.peak, limit: r.peak.max(GAME), machine: here.clone() };
                             std::fs::write(format!("{out}/pl{:02}_s{seed}.txt", r.peak), here.write()).expect("written");
@@ -348,5 +348,5 @@ fn main() {
     let b = best.lock().unwrap();
     let r = run(&mut sim, &b.machine, b.limit, 150, over).expect("it flew");
     let c = counts.lock().unwrap();
-    println!("best: PL {} at {:.3} b/s ({} in {}), {} blocks, {} shared, strokes {:?}; tried {}, {} flew, {} taken, {} better before the last check", r.peak, r.speed(), r.x, r.period, b.machine.blocks.len(), shared(&mut Sim::new(), &b.machine, b.limit, &r), r.sizes, c[0], c[1], c[2], c[3]);
+    println!("best: PL{} at {:.3} b/s ({} in {}), {} blocks, {} shared, strokes {:?}; tried {}, {} flew, {} taken, {} better before the last check", r.peak, r.speed(), r.x, r.period, b.machine.blocks.len(), shared(&mut Sim::new(), &b.machine, b.limit, &r), r.sizes, c[0], c[1], c[2], c[3]);
 }
