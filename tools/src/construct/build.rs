@@ -260,8 +260,8 @@ impl<'a> Builder<'a> {
                 [rest[0], power, more]
             }
             Kind::Redstone => [Some((Atom::Power(s, On::Still), source.at)), Some((Atom::Quasi(s, On::Still), below(source.at))), None],
-            Kind::Terracotta | Kind::Stone | Kind::Lamp => [Some((Atom::Wire(s), source.at)), None, None],
-            Kind::Glass | Kind::Glue | Kind::Idle(..) => [None; 3],
+            Kind::Terracotta | Kind::Stone | Kind::Lamp | Kind::NoteBlock => [Some((Atom::Wire(s), source.at)), None, None],
+            Kind::Glass | Kind::Trapdoor | Kind::Glue | Kind::Idle(..) => [None; 3],
         };
         let block = if source.kind == Kind::Terracotta { Atom::Slick(s) } else { Atom::Solid(s) };
         [Some((block, source.at))].into_iter().chain(all).flatten()

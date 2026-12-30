@@ -40,7 +40,9 @@ fn is_head(c: &jsim::Cell) -> bool {
 fn unpowered(b: Block) -> Block {
     match b {
         Block::Observer { looks, .. } => Block::Observer { looks, powered: false },
+        Block::Other(c) if c & 31 == 8 => Block::Other(8),
         Block::Other(c) if c & 31 == 9 => Block::Other(9),
+        Block::Other(c) if c & 31 == 13 => Block::Other(13 | (c & (7 << 5))),
         other => other,
     }
 }
@@ -55,6 +57,8 @@ impl Layout {
             Kind::Observer(d) => Block::Observer { looks: TURNED[d as usize] ^ 1, powered },
             Kind::Stone => Block::Sandstone,
             Kind::Lamp => Block::Other(9 | u32::from(powered) << 8),
+            Kind::NoteBlock => Block::Other(8 | u32::from(powered) << 8),
+            Kind::Trapdoor => Block::Other(13 | u32::from(NORTH) << 5 | u32::from(powered) << 8 | u32::from(powered) << 10),
             Kind::Glass => Block::Glass,
             Kind::Terracotta => Block::Terracotta(NORTH),
             Kind::Idle(d, sticky) => Block::Piston { sticky, face: TURNED[d as usize], extended: false },

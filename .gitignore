@@ -14,5 +14,6 @@ __pycache__/
 /docs/discord_ideas2.txt
 /docs/DISCORD_IDEAS.md
 
-# build folders inside From_Pingu
+# build folders inside From_Pingu and two_way_6_7
 /From_Pingu/**/target/
+/two_way_6_7/target/

@@ -192,6 +192,8 @@ impl Pack for Kind {
             Kind::Glass => (5, 0),
             Kind::Terracotta => (6, 0),
             Kind::Idle(d, sticky) => (7 + u8::from(sticky), d),
+            Kind::NoteBlock => (9, 0),
+            Kind::Trapdoor => (10, 0),
         }.pack(to);
     }
     fn unpack(from: &mut &[u8]) -> Self {
@@ -203,6 +205,8 @@ impl Pack for Kind {
             (4, _) => Kind::Stone,
             (5, _) => Kind::Glass,
             (6, _) => Kind::Terracotta,
+            (9, _) => Kind::NoteBlock,
+            (10, _) => Kind::Trapdoor,
             (k, d) => Kind::Idle(d, k == 8),
         }
     }

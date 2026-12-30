@@ -20,6 +20,10 @@ pub enum Kind {
     Stone,
     /// Redstone lamp: solid and conductive like stone, imported from real flyers.
     Lamp,
+    /// Note block: solid and conductive, toggles powered without delay, imported from real flyers.
+    NoteBlock,
+    /// Iron trapdoor: non-conductive, toggles open/powered without delay, imported from real flyers.
+    Trapdoor,
     /// Does nothing.
     Glass,
     /// Glazed terracotta: passes power on too, and glue does not stick to it, so only what is behind it takes it along.
@@ -89,15 +93,15 @@ impl Layout {
         // What passes on the power of an observer. Honey does not.
         let wires: BTreeSet<_> = self.cells.iter().filter(|c| match c.kind {
             Kind::Glue => self.world.slime[c.segment],
-            kind => matches!(kind, Kind::Stone | Kind::Lamp | Kind::Terracotta),
+            kind => matches!(kind, Kind::Stone | Kind::Lamp | Kind::NoteBlock | Kind::Terracotta),
         }).map(|c| (c.segment, c.lane, c.x)).collect();
         let mut out = Vec::new();
         for cell in &self.cells {
             let (s, lane, x) = (cell.segment, cell.lane, cell.x);
             match cell.kind {
                 Kind::Glue => out.push((Atom::Glue(s), lane, x)),
-                Kind::Stone | Kind::Lamp => out.extend([(Atom::Solid(s), lane, x), (Atom::Wire(s), lane, x)]),
-                Kind::Glass | Kind::Idle(..) => out.push((Atom::Solid(s), lane, x)),
+                Kind::Stone | Kind::Lamp | Kind::NoteBlock => out.extend([(Atom::Solid(s), lane, x), (Atom::Wire(s), lane, x)]),
+                Kind::Glass | Kind::Trapdoor | Kind::Idle(..) => out.push((Atom::Solid(s), lane, x)),
                 Kind::Terracotta => out.extend([(Atom::Slick(s), lane, x), (Atom::Wire(s), lane, x)]),
                 Kind::Redstone => out.extend([(Atom::Solid(s), lane, x), (Atom::Power(s, On::Still), lane, x), (Atom::Quasi(s, On::Still), below(lane), x)]),
                 Kind::Observer(direction) => {

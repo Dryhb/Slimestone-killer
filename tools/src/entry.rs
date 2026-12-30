@@ -21,6 +21,8 @@ pub fn entry(name: &str, note: &str, kind: &str, layout: &Layout, measured: &Mea
             Kind::Redstone => ("redstone", 0),
             Kind::Stone => ("sandstone", 0),
             Kind::Lamp => ("redstone_lamp", 0),
+            Kind::NoteBlock => ("note_block", 0),
+            Kind::Trapdoor => ("iron_trapdoor", 0),
             Kind::Glass => ("glass", 0),
             Kind::Terracotta => ("terracotta", 0),
         };

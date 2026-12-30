@@ -263,7 +263,9 @@ fn blocks(seen: &[Seen], place: &Places, segment: &mut [usize], segments: &mut V
             // The engine says where it looks, the output is on the other side.
             Block::Observer { looks, .. } => Kind::Observer(direction(looks) ^ 1),
             Block::Sandstone => Kind::Stone,
+            Block::Other(code) if code & 31 == 8 => Kind::NoteBlock,
             Block::Other(code) if code & 31 == 9 => Kind::Lamp,
+            Block::Other(code) if code & 31 == 13 => Kind::Trapdoor,
             Block::Glass => Kind::Glass,
             Block::Terracotta(_) => Kind::Terracotta,
             Block::Piston { sticky, face, .. } if !s.fired.contains(&true) => Kind::Idle(direction(face), sticky),

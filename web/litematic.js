@@ -120,6 +120,14 @@ function cellState(kind, face, spec) {
       return preFlattening
         ? { Name: 'minecraft:redstone_lamp' }
         : { Name: 'minecraft:redstone_lamp', Properties: { lit: 'false' } };
+    case 'note_block':
+      return preFlattening
+        ? { Name: 'minecraft:noteblock' }
+        : { Name: 'minecraft:note_block', Properties: { instrument: 'harp', note: '0', powered: 'false' } };
+    case 'iron_trapdoor':
+      return preFlattening
+        ? { Name: 'minecraft:iron_trapdoor', Properties: { facing: 'north', half: 'bottom', open: 'false' } }
+        : { Name: 'minecraft:iron_trapdoor', Properties: { facing: 'north', half: 'bottom', open: 'false', powered: 'false', waterlogged: 'false' } };
     case 'terracotta':
       return { Name: 'minecraft:cyan_glazed_terracotta', Properties: { facing: 'north' } };
     case 'observer':

@@ -68,6 +68,8 @@ impl Layout {
                         "Redstone" => Kind::Redstone,
                         "Stone" => Kind::Stone,
                         "Lamp" => Kind::Lamp,
+                        "NoteBlock" => Kind::NoteBlock,
+                        "Trapdoor" => Kind::Trapdoor,
                         "Glass" => Kind::Glass,
                         "Terracotta" => Kind::Terracotta,
                         _ if kind.starts_with("Idle:") => {
