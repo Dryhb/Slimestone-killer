@@ -1,4 +1,4 @@
-# Block Building Improvement Plan — Path to `> 5.000 b/s` at Vanilla PL 12
+# Block Building Improvement Plan — Path to `> 5.000 b/s` at Vanilla push limit 12
 
 *Saved 2026-12-28. Workspace: `/home/dryhb/Documents/MC/AI/Slimestone-killer`. Always prefix Cargo commands with `. ./env.sh &&`. External folders (`../BedrockSimu/`, `../Lean-MineCraft-Model/`, `../fmdb/`) are READ ONLY.*
 
@@ -10,16 +10,16 @@ All tests pass (`jsim` 14/14, `slimestone-tools` 17/17). Website runs at `http:/
 
 | Speed | Best Verified Build | Push Limit | Loads | Blocks / Pistons / Updaters | File |
 |---|---|---|---|---|---|
-| **5.000 b/s** (`3 in 12`) | Lighter than catalog `FM-987` (40 blk) | **PL 12** | `[10, 12, 11, 9]` | 34 blk, 12 pist, 0 up | `search/suite/3in12_pl12.layout` |
-| **5.333 b/s** (`4 in 15`) | `FM-987` topology generalized to `m=4` | **PL 16** | `[13, 16, 16, 12]` | 45 blk, 16 pist, 0 up | `search/suite/fm987_4in15_4in15_pl16.layout` |
-| **5.333 b/s** (`4 in 15`) | `seg 0` steals `p8` (`t=12`), `seg 1 -> 14` | **PL 16** | `[15, 14, 16, 13]` | 46 blk, 16 pist, 0 up | `search/suite/4in15_pat7.layout` |
-| **5.556 b/s** (`5 in 18`) | `FM-987` topology generalized to `m=5` | **PL 20** | `[18, 20, 19, 15]` | 56 blk, 20 pist, 0 up | `search/suite/5in18_pl20.layout` |
+| **5.000 b/s** (`3 in 12`) | Lighter than catalog `FM-987` (40 blk) | **PL12** | `[10, 12, 11, 9]` | 34 blk, 12 pist, 0 up | `search/suite/3in12_pl12.layout` |
+| **5.333 b/s** (`4 in 15`) | `FM-987` topology generalized to `m=4` | **PL16** | `[13, 16, 16, 12]` | 45 blk, 16 pist, 0 up | `search/suite/fm987_4in15_4in15_pl16.layout` |
+| **5.333 b/s** (`4 in 15`) | `seg 0` steals `p8` (`t=12`), `seg 1 -> 14` | **PL16** | `[15, 14, 16, 13]` | 46 blk, 16 pist, 0 up | `search/suite/4in15_pat7.layout` |
+| **5.556 b/s** (`5 in 18`) | `FM-987` topology generalized to `m=5` | **PL20** | `[18, 20, 19, 15]` | 56 blk, 20 pist, 0 up | `search/suite/5in18_pl20.layout` |
 
-*(Catalog world record in `fmdb` for horizontal PL 12 is 5.000 b/s: `FM-987`, `FM-2019`, `FM-1754`, `FM-1753`.)*
+*(Catalog world record in `fmdb` for horizontal push limit 12 is 5.000 b/s: `FM-987`, `FM-2019`, `FM-1754`, `FM-1753`.)*
 
 ---
 
-## 2. Exact Diagnosis: Why `> 5.000 b/s` Currently Plateaus at PL 16
+## 2. Exact Diagnosis: Why `> 5.000 b/s` Currently Plateaus at push limit 16
 
 ### A. The `MOVE = 3` Piston-Count Conservation Law (Standard Model)
 In Java 26.3 (`jsim/tests/timing.rs`), every normal move and every 0-tick shot takes `3 gt` before the block/piston can act again (`MOVE = 3`, `BUSY + ZERO = 3`).
@@ -32,7 +32,7 @@ In Java 26.3 (`jsim/tests/timing.rs`), every normal move and every 0-tick shot t
   - `seg 1`: `6 glue + 3 RS + 7 riders = 16`
   - `seg 2`: `6 glue + 4 RS + 6 riders = 16`
   - `seg 3`: `4 glue + 0 RS + 8 riders = 12`
-  - Sum = `57` across 4 segments (average `14.25`). Reaching PL 12 requires shaving **9 total load units** (`<= 48` total, `<= 12` max).
+  - Sum = `57` across 4 segments (average `14.25`). Reaching push limit 12 requires shaving **9 total load units** (`<= 48` total, `<= 12` max).
 
 ### B. Concrete Builder Bottlenecks Found in `tools/src/construct/build/`
 1. **Greedy per-piston Redstone placement (`place.rs::options`)**:
@@ -57,15 +57,15 @@ In Java 26.3 (`jsim/tests/timing.rs`), every normal move and every 0-tick shot t
 **Findings & Kept Changes:**
 1. **Kept — Preserve flying teams across rounds (`tools/src/construct/build/search.rs`)**: `work()` now keeps up to `half` surviving flying teams (`rank != [usize::MAX]`) when any exist, filling remaining slots with the lowest-energy non-flying teams.
 2. **Kept — Multi-piston-aware `attach_updaters()` (`tools/src/construct/build/place.rs`)**: evaluates single moving-block updaters across all uncovered 0-tick pistons simultaneously, picking highest coverage then lowest `loads[s]` before falling back to sideways pistons.
-3. **Reverted after benchmark**: `1.28^weights.2` energy penalty, `weights.2 > 3` reject in `real()`, and `tries.max(8)` froze `fm987_4in15` at `0/6` (10.5s/seed); keeping linear `1.0 + 0.35 * weights.2` with `tries = 4` improved `fm987_4in15` (words `w0, w0, w2, w3`) from `PL 19` (`[17,19,14,16]`, 1 updater) in control to **`PL 16` (`[13,16,16,12]`, 0 updaters)** in 8.3s/seed (`1/6` flying at 100k steps). `bip4_0213` / `bip4_0314` still get `0/6` (loads ~21–28 with 1–2 uncovered 0-tick pistons).
-4. **Verified**: `graphs` 5/5 passing (including `FM-987` PL 12), 0 compiler warnings in `slimestone-tools`.
+3. **Reverted after benchmark**: `1.28^weights.2` energy penalty, `weights.2 > 3` reject in `real()`, and `tries.max(8)` froze `fm987_4in15` at `0/6` (10.5s/seed); keeping linear `1.0 + 0.35 * weights.2` with `tries = 4` improved `fm987_4in15` (words `w0, w0, w2, w3`) from `PL19` (`[17,19,14,16]`, 1 updater) in control to **`PL16` (`[13,16,16,12]`, 0 updaters)** in 8.3s/seed (`1/6` flying at 100k steps). `bip4_0213` / `bip4_0314` still get `0/6` (loads ~21–28 with 1–2 uncovered 0-tick pistons).
+4. **Verified**: `graphs` 5/5 passing (including `FM-987` PL12), 0 compiler warnings in `slimestone-tools`.
 
 ---
 
 ### Phase 2: Shared-Redstone & `plate = 1` Multi-Piston Squeezer (`tools/src/construct/build/squeeze.rs` & `place.rs`) — **DONE (2026-12-28)**
 **Implemented:**
 - Added 4th squeezer `"repower"` (`weight = 6`, `"replace"` trimmed `49 -> 43`) in `tools/src/construct/build/squeeze.rs`: finds the segment carrying the most (`>= 2`) Redstone blocks, removes all pistons powered by those Redstone blocks together so old scattered sources prune away, and re-inserts them jointly.
-- **Benchmark (`fm987_4in15`, 140k steps + 15s `explore`)**: still plateaus at **`PL 16`** (`[13, 16, 16, 12]` / `[15, 14, 16, 13]`, `rs = 8`, `actual_limit = Some(16)`), confirming the `MOVE = 3` standard-model ceiling on `fm987_4in15`.
+- **Benchmark (`fm987_4in15`, 140k steps + 15s `explore`)**: still plateaus at **`push limit 16`** (`[13, 16, 16, 12]` / `[15, 14, 16, 13]`, `rs = 8`, `actual_limit = Some(16)`), confirming the `MOVE = 3` standard-model ceiling on `fm987_4in15`.
 - *Remaining optional idea from Phase 2*: explicit `plate = 1` victim-rider credit in `around.rs` and same-word offload squeezer.
 
 ---
@@ -83,7 +83,7 @@ In Java 26.3 (`jsim/tests/timing.rs`), every normal move and every 0-tick shot t
 - `t=9`: `P_back` (`sticky`, EAST at `[1,0,0]`) 0-tick teleports `P_front` (`[2,0,0] -> [3,0,0]`), `P_front` pushes `seg 1` (`4->5`), updater (`[3,1,0]`) 0-tick retracts `P_front` (6 piston block-events all inside tick 9!).
 - `t=12`: `seg 2` carries `P_front` (`3->4`, `2` blocks moved — confirming `P_front` is solid & movable 3 gt later).
 - `t=15 (=0)`: `P_front` at `[4,0,0]` automatically fires **Shot #2**, pushing `seg 1` (`5->6`).
-- **Next step**: integrate tandem `{P_back, P_front}` teleport role into `physics.rs` / `behaviours.rs` / `column.rs` / `build/place.rs` (or hand-assemble a full 4-segment `4 in 15` machine in `jsim` using this verified unit to hit **PL 12**).
+- **Next step**: integrate tandem `{P_back, P_front}` teleport role into `physics.rs` / `behaviours.rs` / `column.rs` / `build/place.rs` (or hand-assemble a full 4-segment `4 in 15` machine in `jsim` using this verified unit to hit **push limit 12**).
 
 #### Verified `4 in 15` Surgical Findings (2026-12-28)
 - Exact per-tick breakdown of `fm987_4in15_4in15_pl16.layout` (`loads = [13, 16, 16, 12]`, sum `57`):
@@ -94,7 +94,7 @@ In Java 26.3 (`jsim/tests/timing.rs`), every normal move and every 0-tick shot t
 - Exact per-tick breakdown of `4in15_pat7.layout` (`loads = [15, 14, 16, 13]`, sum `58`): `seg 1` dropped `16 -> 14` by offloading `p8` to `seg 0`.
 - Shared-RS surgery confirmed `seg 2` swaps (`loads = [12, 16, 14, 12]`) leave `p11/p13` unpowered because each `RS(1)`/`RS(2)` already powers 2–3 pistons (`(pusher, puller)` mutual-update pairs).
 - Verified `seg 2`-driven `{P_back1, P_front1}` unit in `jsim`: `P_back1` moves on `seg 2`'s exact word (`0,3,6,12`, rests `9`); `t=9` teleports `P_front1` + fires Shot #1 + 0t retracts; `t=12` carries both; `t=15 (=0)` fires Shot #2 automatically.
-**Goal:** If standard `MOVE = 3` block-building cannot break below PL 13–14 on `4 in 15`, exploit the Java 26.3 instant-teleportation mechanic already verified in `jsim`.
+**Goal:** If standard `MOVE = 3` block-building cannot break below push limit 13 to 14 on `4 in 15`, exploit the Java 26.3 instant-teleportation mechanic already verified in `jsim`.
 
 #### Verified `jsim` Tick-0 Cascade (Already Tested & Passing)
 - `P_back` (`sticky`, EAST) at `[0,0,0]` + `P_front` (`pusher`, EAST) at `[1,0,0]` + Victim Slime at `[3,0,0]` + Victim Redstone at `[2,1,1]` + Updater at `[2,1,0]`:
@@ -119,7 +119,7 @@ For victim `seg 1` (`0, 3, 6, 9`, rests `12`):
 #### Implementation Steps for Phase 4
 1. **Direct `jsim` prototype first (fastest validation)**:
    - Write a standalone Rust test in `tools/tests/` that starts from `search/suite/fm987_4in15_4in15_pl16.layout`, surgically replaces `(p0, p2)` on `seg 1` with `{P_back1, P_front1}` and `(p9, p10)` on `seg 2` with `{P_back2, P_front2}`, and verifies `jsim::fate(&mut sim, &machine, 12, 300, 3)`!
-   - If it flies at PL 12, run `import::layout(&machine, 12)` (or save directly to `flyers/` + `web/data.js`).
+   - If it flies at push limit 12, run `import::layout(&machine, 12)` (or save directly to `flyers/` + `web/data.js`).
 2. **Integrate into solver (`tools/src/construct/`)**:
    - Add `Teleport` carrier / tandem sticky-pusher role to `physics.rs` (`MOVE = 0` on the specific tick a piston is 0-tick sticky-pushed from behind while touching no glue) and `behaviours.rs::Job::volleys()` (allowing 2-shot volleys in `c = 15` when one move is teleported).
    - Add tandem `{P_back, P_front}` placement in `column.rs` and `build/place.rs`.

@@ -13,13 +13,16 @@ flies every result in a simulator.
 
 | speed | lightest engine here (click to view it) | push limit (PL) |
 |---|---|---|
-| 4.44 b/s | [2in9_exp_pl8_25b](https://dryhb.github.io/Slimestone-killer/#2in9_exp_pl8_25b) | 8 |
-| 5.00 b/s | [3in12_pl12](https://dryhb.github.io/Slimestone-killer/#3in12_pl12) | 12 |
-| 5.33 b/s | [fm987_4in15_4in15_pl16](https://dryhb.github.io/Slimestone-killer/#fm987_4in15_4in15_pl16) | 16 |
-| 5.56 b/s | [5in18_pl20](https://dryhb.github.io/Slimestone-killer/#5in18_pl20) | 20 |
+| 4.44 b/s | [2in9_exp_pl8_25b](https://dryhb.github.io/Slimestone-killer/#2in9_exp_pl8_25b) | PL8 |
+| 5.00 b/s | [3in12_pl12](https://dryhb.github.io/Slimestone-killer/#3in12_pl12) | PL12 |
+| 5.33 b/s | [fm987_4in15_4in15_pl16](https://dryhb.github.io/Slimestone-killer/#fm987_4in15_4in15_pl16) | PL16 |
+| 5.56 b/s | [5in18_pl20](https://dryhb.github.io/Slimestone-killer/#5in18_pl20) | PL20 |
 
-Nothing under PL 16 flies above 5 b/s yet. The best lead is a chain by Pingu that runs at 5.33 b/s with PL 12, but its two ends are open, so it is not yet an
+Nothing under push limit 16 flies above 5 b/s yet. The best lead is a chain by Pingu that runs at 5.33 b/s with PL12-37, but its two ends are open, so it is not yet an
 engine. State, ideas and next steps: [docs/README.md](docs/README.md).
+
+Push limits are written like this: `PL12` needs 12 or more, `PL12#` exactly 12, `PL13-30` from 13 to 30, `PL9.12.15` one of these, `PL9-10.13-15` one of these ranges
+(`17+` ends a list that has no end). A limit that is set, for the game or a search, is written "push limit 12".
 
 All results are from the simulator here, not from the game.
 

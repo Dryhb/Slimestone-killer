@@ -5,8 +5,8 @@ Read this first when resuming. Source folders are READ ONLY:
 - engine: `../Lean-MineCraft-Model/ai/engines/MC26.3/Core_tnt` (formerly `Core_slimestone`; never run its `build.sh` there)
 
 ## START HERE after a break (state of 2026-12-28)
-**For the `> 5 b/s` at PL 12 block-building roadmap, read [BLOCK_BUILDING_PLAN.md](./BLOCK_BUILDING_PLAN.md).**
-**For faster than 5 b/s under PL 16 (halted 2026-12-28), start at [docs/README.md](./docs/README.md): state, all ideas, next steps.**
+**For the `> 5 b/s` at push limit 12 block-building roadmap, read [BLOCK_BUILDING_PLAN.md](./BLOCK_BUILDING_PLAN.md).**
+**For faster than 5 b/s under push limit 16 (halted 2026-12-28), start at [docs/README.md](./docs/README.md): state, all ideas, next steps.**
 All tests pass (`jsim` 14/14, `slimestone-tools` 17/17), nothing is half done in the code. First: `. ./env.sh`, build (see "How to use it"), look at `search/summary.md` if the user ran `./search.py`.
 
 **What still needs fixing**
@@ -16,7 +16,7 @@ All tests pass (`jsim` 14/14, `slimestone-tools` 17/17), nothing is half done in
 4. 4 newly-runnable `Core_tnt` catalog machines differ from fmdb (`FM-863`, `FM-903`, `FM-1789`, `FM-1998`): codecs match `Core_tnt` bit-for-bit; all 4 use `detector_rail`, which `Core_tnt`'s `detectorCheckPressed` turns off on landing when no minecart is present.
 
 **What still has to be built (Java only)**
-- `FM-1379` (7 gt, PL 4): uses 2 pistons hitting segment 0 on tick 2 (`hold: -1` + `hold: 0`), outside the 1-piston-per-move graph model.
+- `FM-1379` (7 gt, PL4): uses 2 pistons hitting segment 0 on tick 2 (`hold: -1` + `hold: 0`), outside the 1-piston-per-move graph model.
 - Website Edit mode (WASM workers / local backend) if ever wanted; `.flyer` open/save/share and multiplayer are not ported.
 
 **Wishes of the user**: sideways pistons are updaters, a part of how the builder makes a graph, never nodes or arrows. Other folders are read only. Short, simple answers.
@@ -102,10 +102,10 @@ The full Bedrock-style viewer is ported into `web/` (vanilla ES module, offline)
 | 2 in 12 | 3.33 | 8 | 5 (FM-1786, sideways piston) |
 | 2 in 11 | 3.64 | 12 | 10 (FM-1774, 4.00) |
 
-1 in 8 or less: nothing. 3 moves: PL 15 at best, too heavy for the game. All of about 400 machines that were built in this run fly in the engine.
+1 in 8 or less: nothing. 3 moves: push limit 15 at best, too heavy for the game. All of about 400 machines that were built in this run fly in the engine.
 
 ## What is still open
-1. `FM-1379` (7 gt, PL 4) cannot be rebuilt by the 1-piston-per-move graph builder because it uses 2 pistons hitting segment 0 on tick 2 (`hold: -1` + `hold: 0`).
+1. `FM-1379` (7 gt, PL4) cannot be rebuilt by the 1-piston-per-move graph builder because it uses 2 pistons hitting segment 0 on tick 2 (`hold: -1` + `hold: 0`).
 2. Importing: 160 of the 221 known straight flyers (`< 200` blocks) become layouts (8 before updaters), all move as predicted, **156** fly from a snapshot (0 predictions or speeds wrong).
    - Remaining 61 not imported (0 `"strokes do not explain"`, 0 `"block moves into another one"`, 0 `"redstone lamp"` after adding `Kind::Lamp`):
      - 44 sideways pistons that actually move blocks along `y`/`z` (out of scope for 1D `+x` `Layout`).
@@ -131,14 +131,14 @@ The full Bedrock-style viewer is ported into `web/` (vanilla ES module, offline)
   whose observer waits for themselves (`circular`), and those that wait through a segment that is taken along (`together`).
 - 2026-12-28: checked for wrong noes. `fuzz` (1733 changed flyers): nothing accepted that fails, 33 refused that fly (31 loose glue). Rebuilding known machines from
   their timing found a real one: `Arrow::fit` tried only one lane beside a piston, "as they are all alike", which quasi connectivity makes wrong. Now FM-1738 is
-  rebuilt with PL 3, as the original (4 before). Test: `known_machines_are_built_as_light`.
+  rebuilt with PL3, as the original (4 before). Test: `known_machines_are_built_as_light`.
 - 2026-12-28: the estimator against 52 graphs that were built: `expected` is 1.1 off on average, 0.2 too high. Its numbers are still those of bedrock.
 - 2026-12-28: updaters. The user: sideways pistons are only updaters, so not part of the graph. Checked: true for the straight machines that matter, and removing one makes
   its piston 3 gt late. The earlier note here that one sticky piston pushes AND pulls in FM-1743 / FM-1379 was wrong: no piston there does both.
 - 2026-12-28: halted by the user (low usage) before "steps back"; all tests passed at that point. Next came the local page.
 - 2026-12-28: `web/index.html` and `tools/src/bin/site.rs`: 103 machines (6 own, 97 of the catalog). Halted here.
 - 2026-12-28: `search.py`, `evolve --log`, notes for a restart at the top. The user runs the search on their own.
-- 2026-12-28: completed builder updaters (`FM-1388`, `FM-1787` rebuilt at PL 8), steps back (`-1`, import 97/82 -> 108/93), 0-tick estimator (`schedule.rs`), full Bedrock-style viewer in `web/` (toggleable node colors + bottom timing table).
+- 2026-12-28: completed builder updaters (`FM-1388`, `FM-1787` rebuilt at PL8), steps back (`-1`, import 97/82 -> 108/93), 0-tick estimator (`schedule.rs`), full Bedrock-style viewer in `web/` (toggleable node colors + bottom timing table).
 - 2026-12-28: added independent updater roles (`Updater::role: Option<Role>`, import 108/93 -> 126/111), replaced `Core_slimestone` with `Core_tnt` + block codecs + entity-aware `fate()` + regenerated catalog (`302 -> 329` matching, 0 walls-as-glass), added observer-watching-piston/moving-block in `export.rs::snapshot()` (`111 -> 116` flying: `FM-1786`, `FM-2016`, `FM-1756`, `FM-1757`, `FM-1763`). Regenerated `web/data.js` (137 machines). All tests pass (`jsim` 14/14, `slimestone-tools` 17/17).
 - 2026-12-28: non-FM pass — confirmed `FM-863`/`903`/`1789`/`1998` codecs are exact (`detector_rail` unpresses on landing in `Core_tnt`); analyzed `estimate.rs::expected()` on `search/graphs.tsv` (bedrock MAE 0.861 vs refit 0.860, real gap is `moves=2` bias `-1.79` in `pl()`); added shared `raw_ways` cache in `schedule.rs` (~2x speedup on `A>B 3, B<A 3`); confirmed `2in11_pl12_5s` fails `helped(t)` too.
 - 2026-12-28: added lone-block segments and virtual segments for pistons moving other pistons in `import.rs` (`126/116 -> 156/144`, 0 wrong; `web/data.js` regenerated to 167 machines).
