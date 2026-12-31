@@ -1,4 +1,4 @@
-# Docs: where to start (updated 2026-12-30)
+# Docs: where to start (updated 2026-12-31)
 
 Push limits of machines: `PL12` needs 12 or more, `PL12#` exactly 12, `PL13-30` a range, `PL9.12.15` a set, `PL9-10.13-15` several ranges (`17+`: a last part with no end).
 "Push limit 12" is a limit that was set, for the game or a search.
@@ -6,18 +6,27 @@ Push limits of machines: `PL12` needs 12 or more, `PL12#` exactly 12, `PL13-30` 
 **Where we stand (simulator only; nothing tested in the game)**
 - Best real engine above 5 b/s: 5.333 b/s at **PL15**, 48 blocks (`engine_PL15_48` in `search/imported/`). Ours is `fm987_4in15` / `v2` at **PL16** (45 blocks, standalone `PL16.17.20.25.30`, 15 breaks).
 - Best lead: samnrad's / Pingu's backward chain `backward4` (`yours`), 5.333 b/s with **PL12-37** (all-slime, 3+1).
-- **2026-12-30 chain work** (export bundle in `From_Pingu/Chains_work/`, code in `From_Pingu/Chains_work_code/`, gitignored):
+- **2026-12-31 chain-starting engines, PL15/16 chain adaptation & `PL16` closed record** (in `From_Pingu/chain_starting_engines/`, with 35 round-trip verified `.litematic` files in `showcase/`):
+  - **1-update engine starts:** every 4-in-15 engine family — including PL15 `e48` (underneath & side) and PL16 `fm987`/`v2`/`pat7`/`pingu46/987` (side, top, front) — has a quiet rest pose starting from a single block update.
+  - **Chain-starts-engine (0 engine kicks, 0 adapters):** verified at `PL18-24` (900 gt, including 40-block sweep-by, 3-engine sequential cascades, 5-high vertical towers, cross-family cascades, and 1-block side adapters), `PL17-26` / `PL17#`, `PL16-28` (closed) & `PL16-25` (open), and `PL15-20` (open `yours` launching PL15 engine / 3-high tower into free flight). Passive launching of a full closed `N=3` machine fails (needs 4 updates on the exact same tick).
+  - **All 10 `PL12#` chains adapted to PL15/16:** 1-block gate-widening (`13 b/l`) widened 6 of 10 chains into `PL14-40` (flat 2+2), `PL13-26`/`PL14-23`/`PL14-27`/`PL14-38` (diag-down 2+2), and `PL14-18` (flat 3+1); remaining 4 adapted to `PL15#`/`PL16#` via ballast. 15 zero-adapter engine starts verified on these chains (`PL15-40`, `PL15-38`, `PL16-38`, `PL15#`, `PL16#`).
+  - **New closed `engine + chain + engine` records (900 gt, 4 in 15):**
+    - **`PL16-28`** (`e48` front + 3+1 chain + `v2`/`fm987` rear) across `N = 4` (154b), `9` (224b), `14` (294b), `19` (364b); other `N mod 5` not found.
+    - **`PL17-28`** (`271b` / `411b`) and zero-transient **`PL17#`** (`239b` / `384b`).
+    - First closed **2+2** machines at **`PL22-38`** (flat) and **`PL22-27`** (diag-down), with **`PL16-26+`** 2+2 rear hooks; `3+1 -> 2+2` hybrid transition reached 1 block shy of cycle 0 at PL16 and full cycle 0 at PL17.
+  - **PL15 hooks & closed search:** **`PL15-28`** front hook works (`e48m` pulling 24L 3+1 chain, breaking the old 24 gt limit); no closed `PL15` machine or tail cap found across all 27,618 3+1 shapes or split-segment 2+2 (`90/91` cycle 0, weight-feasible).
+- **2026-12-30 chain work** (`From_Pingu/Chains_work/`, code in `From_Pingu/Chains_work_code/`):
   - **6 `PL12#` chain-to-chain joins** + **4 standalone new `PL12#` 2+2 repeating chains** (`15` diag up, `3` diag down, `11` diag down, `13` straight).
   - **Hooked backward chain**: `fm987`/`pat7` pulls 24 layers (`PL16-18.20.22`, tail stalls 12 gt/layer).
-  - **Closed `engine + N-layer backward chain + engine`** (`chain_tracted/`): **18/18 lengths for `N = 3..20`** pass 900 gt at 4 in 15 (5.333 b/s). Best PL is **`PL18`** (`b1`/`diet_b`, `N ≡ 4 mod 5`: `4,9,14,19`); all others are **`PL20`** (`a2`/`diet_a`, `a0`, `b0`). Nothing found below `PL18` or with a small non-engine tail cap.
+  - **Closed `engine + N-layer backward chain + engine`** (`chain_tracted/`): **18/18 lengths for `N = 3..20`** pass 900 gt at 4 in 15 (`PL18` for `N ≡ 4 mod 5`, `PL20` others).
   - **3+1 forks (finished)**: `branch_{32,85}` and separating `fork_apart_{416,long}`, all **`PL17-19`**.
-  - **2+2 forks (`PL12#`, negative)**: 0 working forks found across `forkit`, `forkb..e`, `CT=0`, `MIX=1`, `GLASS=1`, `EFREE=1`, `once`, and `once_fixed` (2 bugs found and fixed in `once.rs`; `once_fixed` with `FILL=1` not yet run).
+  - **2+2 forks (`PL12#`, negative)**: 0 working forks found across `forkit`, `forkb..e`, `once`, and `once_fixed`.
 - No forward or sideways chain at 5.333 b/s found yet. Not ruled out.
 
 **First things to do when picking it up**
-1. Lower the closed `engine + chain + engine` rear hook from `PL18` toward `PL17`/`PL16` (bigger bodies, fewer contact blocks, or 2-pull/2-push tail).
-2. Run `once_fixed` with `FILL=1`, or try 3+1 `yours` arms with a redesigned fork layer `F`.
-3. Longer search for a forward chain with side step (0,1) or (-1,0) (`IDEAS.md`, B).
+1. Solve a `PL15` split-segment 2+2 rear hook + `3+1 -> 2+2` transition (or find a `PL15` engine with a `<= 12` rear segment) to close `engine + chain + engine` at `PL15`.
+2. Longer search for a 4-in-15 forward (`+2`) or sideways (`+1`) chain at push limits 16 down to 12 (`IDEAS.md`, B).
+3. Test the exported Version 7 `.litematic` showcase files in Minecraft Java 26.3.
 
 | file | what is in it |
 |---|---|

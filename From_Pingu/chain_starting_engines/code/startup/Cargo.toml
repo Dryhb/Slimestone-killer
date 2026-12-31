@@ -1,0 +1,24 @@
+[package]
+name = "startup"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[profile.release]
+debug = 1
+
+[dependencies]
+jsim = { path = "../../../Chains_work_code/chains_joined_restart/join/C/huge/big/jsim" }
+
+[[bin]]
+name = "census"
+path = "src/census.rs"
+
+[[bin]]
+name = "search"
+path = "src/search.rs"
+
+[[bin]]
+name = "verify"
+path = "src/verify.rs"

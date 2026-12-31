@@ -1,0 +1,375 @@
+0 24 45 glass
+0 25 44 piston sticky=0 facing=south extended=0
+0 25 45 slime_block
+0 26 45 slime_block
+0 26 47 piston sticky=1 facing=north extended=0
+0 27 44 redstone_block
+0 27 45 slime_block
+0 27 46 piston sticky=1 facing=north extended=0
+0 28 43 piston sticky=0 facing=south extended=0
+0 28 45 slime_block
+0 28 47 redstone_block
+0 29 45 slime_block
+0 29 46 slime_block
+0 29 47 redstone_block
+0 30 45 glass
+1 23 43 glass
+1 24 42 piston sticky=0 facing=south extended=0
+1 24 43 honey_block
+1 25 43 honey_block
+1 25 45 piston sticky=1 facing=north extended=0
+1 26 42 redstone_block
+1 26 43 honey_block
+1 26 44 piston sticky=1 facing=north extended=0
+1 27 42 piston sticky=0 facing=south extended=0
+1 27 43 honey_block
+1 27 45 redstone_block
+1 28 43 honey_block
+1 28 44 honey_block
+1 28 45 redstone_block
+1 29 43 glass
+2 22 41 glass
+2 23 40 piston sticky=0 facing=south extended=0
+2 23 41 slime_block
+2 24 41 slime_block
+2 24 43 piston sticky=1 facing=north extended=0
+2 25 40 redstone_block
+2 25 41 slime_block
+2 25 43 piston sticky=1 facing=north extended=0
+2 26 40 piston sticky=0 facing=south extended=0
+2 26 41 slime_block
+2 26 43 redstone_block
+2 27 41 slime_block
+2 27 42 slime_block
+2 27 43 redstone_block
+2 28 41 glass
+3 21 40 glass
+3 22 38 piston sticky=0 facing=south extended=0
+3 22 40 honey_block
+3 23 40 honey_block
+3 23 41 piston sticky=1 facing=north extended=0
+3 24 39 redstone_block
+3 24 40 honey_block
+3 24 41 piston sticky=1 facing=north extended=0
+3 25 38 piston sticky=0 facing=south extended=0
+3 25 40 honey_block
+3 25 41 redstone_block
+3 26 40 honey_block
+3 26 41 honey_block
+3 26 42 redstone_block
+3 27 40 glass
+4 20 38 glass
+4 21 37 piston sticky=0 facing=south extended=0
+4 21 38 slime_block
+4 22 38 slime_block
+4 22 39 piston sticky=1 facing=north extended=0
+4 23 37 redstone_block
+4 23 38 slime_block
+4 23 39 piston sticky=1 facing=north extended=0
+4 24 36 piston sticky=0 facing=south extended=0
+4 24 38 slime_block
+4 24 40 redstone_block
+4 25 38 slime_block
+4 25 39 slime_block
+4 25 40 redstone_block
+4 26 38 glass
+5 19 36 glass
+5 20 35 piston sticky=0 facing=south extended=0
+5 20 36 honey_block
+5 21 36 honey_block
+5 21 38 piston sticky=1 facing=north extended=0
+5 22 35 redstone_block
+5 22 36 honey_block
+5 22 37 piston sticky=1 facing=north extended=0
+5 23 34 piston sticky=0 facing=south extended=0
+5 23 36 honey_block
+5 23 38 redstone_block
+5 24 36 honey_block
+5 24 37 honey_block
+5 24 38 redstone_block
+5 25 36 glass
+6 18 34 glass
+6 19 33 piston sticky=0 facing=south extended=0
+6 19 34 slime_block
+6 20 34 slime_block
+6 20 36 piston sticky=1 facing=north extended=0
+6 21 33 redstone_block
+6 21 34 slime_block
+6 21 35 piston sticky=1 facing=north extended=0
+6 22 33 piston sticky=0 facing=south extended=0
+6 22 34 slime_block
+6 22 36 redstone_block
+6 23 34 slime_block
+6 23 35 slime_block
+6 23 36 redstone_block
+6 24 34 glass
+7 17 32 glass
+7 18 31 piston sticky=0 facing=south extended=0
+7 18 32 honey_block
+7 19 32 honey_block
+7 19 34 piston sticky=1 facing=north extended=0
+7 20 31 redstone_block
+7 20 32 honey_block
+7 20 34 piston sticky=1 facing=north extended=0
+7 21 31 piston sticky=0 facing=south extended=0
+7 21 32 honey_block
+7 21 34 redstone_block
+7 22 32 honey_block
+7 22 33 honey_block
+7 22 34 redstone_block
+7 23 32 glass
+8 16 31 glass
+8 17 29 piston sticky=0 facing=south extended=0
+8 17 31 slime_block
+8 18 31 slime_block
+8 18 32 piston sticky=1 facing=north extended=0
+8 19 30 redstone_block
+8 19 31 slime_block
+8 19 32 piston sticky=1 facing=north extended=0
+8 20 29 piston sticky=0 facing=south extended=0
+8 20 31 slime_block
+8 20 32 redstone_block
+8 21 31 slime_block
+8 21 32 slime_block
+8 21 33 redstone_block
+8 22 31 glass
+9 15 29 glass
+9 16 28 piston sticky=0 facing=south extended=0
+9 16 29 honey_block
+9 17 29 honey_block
+9 17 30 piston sticky=1 facing=north extended=0
+9 18 28 redstone_block
+9 18 29 honey_block
+9 18 30 piston sticky=1 facing=north extended=0
+9 19 27 piston sticky=0 facing=south extended=0
+9 19 29 honey_block
+9 19 31 redstone_block
+9 20 29 honey_block
+9 20 30 honey_block
+9 20 31 redstone_block
+9 21 29 glass
+10 14 27 glass
+10 15 26 piston sticky=0 facing=south extended=0
+10 15 27 slime_block
+10 16 27 slime_block
+10 16 29 piston sticky=1 facing=north extended=0
+10 17 26 redstone_block
+10 17 27 slime_block
+10 17 28 piston sticky=1 facing=north extended=0
+10 18 25 piston sticky=0 facing=south extended=0
+10 18 27 slime_block
+10 18 29 redstone_block
+10 19 27 slime_block
+10 19 28 slime_block
+10 19 29 redstone_block
+10 20 27 glass
+11 13 25 glass
+11 14 24 piston sticky=0 facing=south extended=0
+11 14 25 honey_block
+11 15 25 honey_block
+11 15 27 piston sticky=1 facing=north extended=0
+11 16 24 redstone_block
+11 16 25 honey_block
+11 16 26 piston sticky=1 facing=north extended=0
+11 17 24 piston sticky=0 facing=south extended=0
+11 17 25 honey_block
+11 17 27 redstone_block
+11 18 25 honey_block
+11 18 26 honey_block
+11 18 27 redstone_block
+11 19 25 glass
+12 12 23 glass
+12 13 22 piston sticky=0 facing=south extended=0
+12 13 23 slime_block
+12 14 23 slime_block
+12 14 25 piston sticky=1 facing=north extended=0
+12 15 22 redstone_block
+12 15 23 slime_block
+12 15 25 piston sticky=1 facing=north extended=0
+12 16 22 piston sticky=0 facing=south extended=0
+12 16 23 slime_block
+12 16 25 redstone_block
+12 17 23 slime_block
+12 17 24 slime_block
+12 17 25 redstone_block
+12 18 23 glass
+13 11 22 glass
+13 12 20 piston sticky=0 facing=south extended=0
+13 12 22 honey_block
+13 13 22 honey_block
+13 13 23 piston sticky=1 facing=north extended=0
+13 14 21 redstone_block
+13 14 22 honey_block
+13 14 23 piston sticky=1 facing=north extended=0
+13 15 20 piston sticky=0 facing=south extended=0
+13 15 22 honey_block
+13 15 23 redstone_block
+13 16 22 honey_block
+13 16 23 honey_block
+13 16 24 redstone_block
+13 17 22 glass
+14 10 20 glass
+14 11 19 piston sticky=0 facing=south extended=0
+14 11 20 slime_block
+14 12 20 slime_block
+14 12 21 piston sticky=1 facing=north extended=0
+14 13 19 redstone_block
+14 13 20 slime_block
+14 13 21 piston sticky=1 facing=north extended=0
+14 14 18 piston sticky=0 facing=south extended=0
+14 14 20 slime_block
+14 14 22 redstone_block
+14 15 20 slime_block
+14 15 21 slime_block
+14 15 22 redstone_block
+14 16 20 glass
+15 9 18 glass
+15 10 17 piston sticky=0 facing=south extended=0
+15 10 18 honey_block
+15 11 18 honey_block
+15 11 20 piston sticky=1 facing=north extended=0
+15 12 17 redstone_block
+15 12 18 honey_block
+15 12 19 piston sticky=1 facing=north extended=0
+15 13 16 piston sticky=0 facing=south extended=0
+15 13 18 honey_block
+15 13 20 redstone_block
+15 14 18 honey_block
+15 14 19 honey_block
+15 14 20 redstone_block
+15 15 18 glass
+16 8 16 glass
+16 9 15 piston sticky=0 facing=south extended=0
+16 9 16 slime_block
+16 10 16 slime_block
+16 10 18 piston sticky=1 facing=north extended=0
+16 11 15 redstone_block
+16 11 16 slime_block
+16 11 17 piston sticky=1 facing=north extended=0
+16 12 15 piston sticky=0 facing=south extended=0
+16 12 16 slime_block
+16 12 18 redstone_block
+16 13 16 slime_block
+16 13 17 slime_block
+16 13 18 redstone_block
+16 14 16 glass
+17 7 14 glass
+17 8 13 piston sticky=0 facing=south extended=0
+17 8 14 honey_block
+17 9 14 honey_block
+17 9 16 piston sticky=1 facing=north extended=0
+17 10 13 redstone_block
+17 10 14 honey_block
+17 10 16 piston sticky=1 facing=north extended=0
+17 11 13 piston sticky=0 facing=south extended=0
+17 11 14 honey_block
+17 11 16 redstone_block
+17 12 14 honey_block
+17 12 15 honey_block
+17 12 16 redstone_block
+17 13 14 glass
+18 6 13 glass
+18 7 11 piston sticky=0 facing=south extended=0
+18 7 13 slime_block
+18 8 13 slime_block
+18 8 14 piston sticky=1 facing=north extended=0
+18 9 12 redstone_block
+18 9 13 slime_block
+18 9 14 piston sticky=1 facing=north extended=0
+18 10 11 piston sticky=0 facing=south extended=0
+18 10 13 slime_block
+18 10 14 redstone_block
+18 11 13 slime_block
+18 11 14 slime_block
+18 11 15 redstone_block
+18 12 13 glass
+19 5 11 glass
+19 6 10 piston sticky=0 facing=south extended=0
+19 6 11 honey_block
+19 7 11 honey_block
+19 7 12 piston sticky=1 facing=north extended=0
+19 8 10 redstone_block
+19 8 11 honey_block
+19 8 12 piston sticky=1 facing=north extended=0
+19 9 9 piston sticky=0 facing=south extended=0
+19 9 11 honey_block
+19 9 13 redstone_block
+19 10 11 honey_block
+19 10 12 honey_block
+19 10 13 redstone_block
+19 11 11 glass
+20 4 9 glass
+20 5 8 piston sticky=0 facing=south extended=0
+20 5 9 slime_block
+20 6 9 slime_block
+20 6 11 piston sticky=1 facing=north extended=0
+20 7 8 redstone_block
+20 7 9 slime_block
+20 7 10 piston sticky=1 facing=north extended=0
+20 8 7 piston sticky=0 facing=south extended=0
+20 8 9 slime_block
+20 8 11 redstone_block
+20 9 9 slime_block
+20 9 10 slime_block
+20 9 11 redstone_block
+20 10 9 glass
+21 3 7 glass
+21 4 6 piston sticky=0 facing=south extended=0
+21 4 7 honey_block
+21 5 7 honey_block
+21 5 9 piston sticky=1 facing=north extended=0
+21 6 6 redstone_block
+21 6 7 honey_block
+21 6 8 piston sticky=1 facing=north extended=0
+21 7 6 piston sticky=0 facing=south extended=0
+21 7 7 honey_block
+21 7 9 redstone_block
+21 8 7 honey_block
+21 8 8 honey_block
+21 8 9 redstone_block
+21 9 7 glass
+22 2 5 glass
+22 3 4 piston sticky=0 facing=south extended=0
+22 3 5 slime_block
+22 4 5 slime_block
+22 4 7 piston sticky=1 facing=north extended=0
+22 5 4 redstone_block
+22 5 5 slime_block
+22 5 7 piston sticky=1 facing=north extended=0
+22 6 4 piston sticky=0 facing=south extended=0
+22 6 5 slime_block
+22 6 7 redstone_block
+22 7 5 slime_block
+22 7 6 slime_block
+22 7 7 redstone_block
+22 8 5 glass
+23 1 4 glass
+23 2 2 piston sticky=0 facing=south extended=0
+23 2 4 honey_block
+23 3 4 honey_block
+23 3 5 piston sticky=1 facing=north extended=0
+23 4 3 redstone_block
+23 4 4 honey_block
+23 4 5 piston sticky=1 facing=north extended=0
+23 5 2 piston sticky=0 facing=south extended=0
+23 5 4 honey_block
+23 5 5 redstone_block
+23 6 4 honey_block
+23 6 5 honey_block
+23 6 6 redstone_block
+23 7 4 glass
+24 0 2 glass
+24 1 1 piston sticky=0 facing=south extended=0
+24 1 2 slime_block
+24 2 2 slime_block
+24 2 3 piston sticky=1 facing=north extended=0
+24 3 1 redstone_block
+24 3 2 slime_block
+24 3 3 piston sticky=1 facing=north extended=0
+24 4 0 piston sticky=0 facing=south extended=0
+24 4 2 slime_block
+24 4 4 redstone_block
+24 5 2 slime_block
+24 5 3 slime_block
+24 5 4 redstone_block
+24 6 2 glass

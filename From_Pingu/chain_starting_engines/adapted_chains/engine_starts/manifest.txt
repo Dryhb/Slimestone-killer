@@ -1,0 +1,15 @@
+new13_w1_e48_q3_M_PL15-30_35_40|new13_w1|e48_q3|M|PL15-30.35.40|0|30|16
+new11_w1_e48_q4_I_PL15-30_35|new11_w1|e48_q4|I|PL15-30.35|0|28|16
+new11_w1_e48_q4_M_PL15-30_35|new11_w1|e48_q4|M|PL15-30.35|15|28|4
+new11_w1_e48_bundle_I_PL15-30_35|new11_w1|e48_bundle|I|PL15-30.35|15|28|6
+new11_w1_fm987_q4_I_PL16-30_35|new11_w1|fm987_q4|I|PL16-30.35|15|28|1
+new11_w1_v2_q4_I_PL16-30_35|new11_w1|v2_q4|I|PL16-30.35|15|28|1
+new11_w1_pat7_q0_I_PL16-30_35|new11_w1|pat7_q0|I|PL16-30.35|15|28|1
+new11_w1_pingu987_I_PL16-30_35|new11_w1|pingu987|I|PL16-30.35|15|28|1
+new11_w1_pingu46_I_PL16-30_35|new11_w1|pingu46|I|PL16-30.35|15|28|1
+new11_w1_fm987_os46_M_PL16-30_35|new11_w1|fm987_os46|M|PL16-30.35|15|28|1
+new15_b15_e48_q3_I_PL15#|new15_b15|e48_q3|I|PL15#|15|15|14
+new15_b15_e48_q3_M_PL15#|new15_b15|e48_q3|M|PL15#|0|15|33
+new15_b16_e48_q3_I_PL16#|new15_b16|e48_q3|I|PL16#|15|16|14
+new15_b16_e48_q3_M_PL16#|new15_b16|e48_q3|M|PL16#|0|16|23
+new15_b16_e48_q4_M_PL16#|new15_b16|e48_q4|M|PL16#|15|16|1

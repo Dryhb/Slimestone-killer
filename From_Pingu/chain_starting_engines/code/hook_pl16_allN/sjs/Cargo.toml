@@ -1,0 +1,12 @@
+[package]
+name="sj"
+version="0.1.0"
+edition="2021"
+[workspace]
+[dependencies]
+jsim={path="../../hook_pl17/join/A/small/jsim"}
+[profile.release]
+debug=0
+[[bin]]
+name="rear_n"
+path="src/bin/rear_n.rs"

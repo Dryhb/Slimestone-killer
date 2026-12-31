@@ -1,0 +1,25 @@
+[package]
+name = "adapt"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+debug = 1
+
+[dependencies]
+jsim = { path = "/home/dryhb/Documents/MC/AI/Slimestone-killer/From_Pingu/Chains_work_code/chains_joined_restart/join/C/huge/big/jsim" }
+
+[[bin]]
+name = "pilot"
+path = "src/bin/pilot.rs"
+
+[[bin]]
+name = "phase2"
+path = "src/bin/phase2.rs"
+
+[[bin]]
+name = "phase2b"
+path = "src/bin/phase2b.rs"

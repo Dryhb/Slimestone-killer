@@ -1,0 +1,68 @@
+[package]
+name = "hook_2plus2"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+debug = 1
+
+[dependencies]
+jsim = { path = "/home/dryhb/Documents/MC/AI/Slimestone-killer/From_Pingu/Chains_work_code/chains_joined_restart/join/C/huge/big/jsim" }
+
+[[bin]]
+name = "front"
+path = "src/bin/front.rs"
+
+[[bin]]
+name = "rear"
+path = "src/bin/rear.rs"
+
+[[bin]]
+name = "close"
+path = "src/bin/close.rs"
+
+[[bin]]
+name = "verify"
+path = "src/bin/verify.rs"
+
+[[bin]]
+name = "polish"
+path = "src/bin/polish.rs"
+
+[[bin]]
+name = "exact_front"
+path = "src/bin/exact_front.rs"
+
+[[bin]]
+name = "try_bridge"
+path = "src/bin/try_bridge.rs"
+
+[[bin]]
+name = "pattern_front"
+path = "src/bin/pattern_front.rs"
+
+[[bin]]
+name = "hybrid"
+path = "src/bin/hybrid.rs"
+
+[[bin]]
+name = "trans"
+path = "src/bin/trans.rs"
+
+[[bin]]
+name = "hyb_polish"
+path = "src/bin/hyb_polish.rs"
+
+[[bin]]
+name = "pl15_split"
+path = "src/bin/pl15_split.rs"
+
+
+
+
+
+
+

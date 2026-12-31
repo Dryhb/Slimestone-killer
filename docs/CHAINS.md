@@ -102,3 +102,20 @@ Shareable litematics, `.txt`/`.kicks`, and docs are archived in `From_Pingu/Chai
   - `w0` and `w1` (`pat7` hooks, standalone `PL16-26`) yielded 0 direct hits with existing `closed/*` rear templates. No closed machine below `PL18` or small non-engine tail cap found.
 - **3+1 forks** (`chains_branch/`, finished): `branch_{32,85}` (`PL17-19`, side-by-side) and `fork_apart_{416,long}` (`PL17-19`, arms separate; cut B ok, cut A ≥5L behind turn leaves B running).
 - **2+2 forks (`PL12#`, negative)**: 0 working forks across `forkit`, `forkb..e`, `CT=0`, `MIX=1`, `GLASS=1`, `EFREE=1` (slot-4 blocker: 24–26/39/99 blocks). Found and fixed 2 bugs in `once.rs` (`must` filter missing, `most` hardcoded to 12); `once_fixed.rs` passes 16/16 control and gives 0 passing arms without filler (`FILL=1` on `once_fixed` not yet run).
+
+## Session update (2026-12-31, simulator only)
+All files, reports, code, and 35 round-trip verified `.litematic` showcase exports are in `From_Pingu/chain_starting_engines/` (see `REPORT.md` and `showcase/README.md`).
+
+- **1-update engine rest starts (`engines/CENSUS.md`)**: every 4-in-15 engine family has a quiet rest pose starting from 1 single block update — including PL15 `e48` (underneath & side), PL16 `fm987`/`v2`/`pingu46/987` (side), and `pat7` (side/top & front). Only identity and X-mirror fly under D4 around `+z`.
+- **Chain-starts-engine (`chain_starts_engine/`)**:
+  - Closed `chain_tracted` machines (`PL18-24`, 900 gt) start resting engines with 0 engine kicks and 0 adapters: single start (`259b`/`319b`), sweep-by up to `dz=+40`, 3× sequential cascade along `N=19`, 5-high vertical engine-to-engine tower (`511b`), cross-family cascade (`e48` → 45b `fm987`), plus 1-block direct riding adapters for `fm987`/`v2`/`pat7`.
+  - Open chains: `yours` launches `e48` (or a 3-high tower of them) into free flight at `PL15-20`; `engine_pulls_24_c` starts `e48` from chain layer 5 at `PL16-25`.
+  - Passive launching of a closed `N=3` machine (`a2`, 144b) fails: all 4 minimal updates must occur on the exact same tick (`dt = 0`).
+- **Adapting all 10 `PL12#` chains to PL15/16 (`adapted_chains/`)**:
+  - 1-block gate-widening (`13 b/l`) widened 6 of 10 chains: `new_13_straight` (`PL14-40`, flat 2+2), `new_11_diagonal_down` (`PL14-38`), `chain_2` (`PL14-27`), `chain_1` (`PL14-23`), `new_3_diagonal_down` (`PL13-26`), and `chain_4` (`PL14-18`, flat 3+1). Remaining 4 (`chain_0, 7, 9`, `new_15_diagonal_up`) adapted to `PL15#` (`15 b/l`) and `PL16#` (`16 b/l`) via ballast.
+  - 15 zero-adapter engine starts verified on adapted 2+2 chains (`PL15-40`, `PL15-38`, `PL16-38`, `PL15#`, `PL16#`).
+- **Closed `engine + chain + engine` records below `PL18` (`hook_pl16/`, `hook_pl16_allN/`, `hook_pl17/`, `hook_2plus2/`, `hook_pl15/`)**:
+  - **`PL16-28`** (900 gt): `e48` front + 3+1 chain (`f178`) + `v2`/`fm987` rear (only 1 added slime block on rear) across `N = 4` (`154b`), `9` (`224b`), `14` (`294b`), `19` (`364b`); other `N mod 5` not found. The `N = 19` machine also starts a resting PL15 engine from its middle chain at `PL16-28`.
+  - **`PL17-28`** (`271b` at `N=12`, `411b` at `N=22`, starts resting PL15 engine at `PL17-26`) and zero-transient **`PL17#`** (`239b` at `N=10`, `384b` at `N=20`).
+  - **2+2 hooks & loops**: `PL16-26+` rear hooks on flat and diag-down 2+2 chains; first closed 2+2 loops at `PL22-38` (flat) and `PL22-27` (diag-down). `3+1 -> 2+2` hybrid transition reached 1 block shy of cycle 0 at `PL16` and full cycle 0 at `PL17`.
+  - **PL15**: **`PL15-28`** front hook works (`e48m` pulling 24L 3+1 chain); no closed `PL15` machine or non-engine tail cap found across all 27,618 3+1 shapes or split-segment 2+2 (`90/91` cycle 0 at `PL15`, weight-feasible).
