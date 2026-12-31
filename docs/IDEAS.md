@@ -25,6 +25,11 @@ Words: one slot = 3 gt. 5.333 b/s = 4 moves and 1 rest in 5 slots (15 gt). A cha
   if there is room, then 15; (3) start at the back with the slot in which three layers lack a move; (4) if one chain cannot do it, put a mirrored second chain beside it and try all 5 time offsets.
 - Blind annealing on the ends (`closeit`, 45 s each): front 76 -> 15 errors, back 80 -> 45. Most of that is probably step 1 only. `closeit` does not have the update rules of `chainfind` yet, and it
   also judges the open far end in the engine: fix both first.
+- **2026-12-31 Neon red-team audit (NO-GO at PL12 for 2 parallel backward chains):** verified directly on `tr` traces of all `2+2` and `3+1` chains:
+  - `2+2` end bodies (`b = 8`) carry `[4,3,1,0]` (front) / `[0,1,3,4]` (rear) seam riders across slots `1..4`, so slot-by-slot conservation forces **`PL >= 14`** (`d = 2, 3`) or **`PL >= 15`** (`d = 1, 4`); shrinking `b <= 7` breaks the `PL12#` gate push (`13 -> 12`) and `b = 6` cannot span the 5-block height. Widening to `13 b/l` (`b = 9`) pushes the coupler floor to `PL >= 15`.
+  - 0-tick `Q2` pullers require their carrier to move away in the same tick, but for every `d in {1,2,3,4}` one of the 4 front pulls always lands on the partner's rest slot.
+  - A mod-5 balance proof kills adding any number of `b = 8` helper layers at the ends; `3+1` (`yours`/`chain_4`) or `3+1 + 2+2` still has a 2–10 ride rear deficit; a horizontal `+X -> -X` turn at the same `Y` collides/glue-sticks/QC-crosses between `L_{k-1}` and `L_{k+1}` (`dz = 3..4`).
+  - Only a true front-to-rear loop (`v_F(0) + v_R(4) = 0`) via a **forward (`+2`) or sideways (`+1`) chain** has zero conservation obstruction.
 
 **A2. One big loop of a backward and a forward chain** (dryhb). It may be far bigger than we first thought: 10, 15, 20 or more layers.
 - In a loop of 5 every layer pays for the closing (estimate push limit 14 to 15). In a big loop only the turns pay, so push limit 12 stays possible.
@@ -44,6 +49,13 @@ State: **not found, and not ruled out.** (Next layer sits: forward +2 along the 
 - **How good the search is**: from nothing it found running 2-move chains, backward (11 blocks) and forward (10 blocks, Pingu's has 11). It did not find the 2-move sideways one, and Pingu's
   `backward4` only for about 4 slots in 70 s. So "nothing found" with 4 moves is weak evidence.
 - Next: longer runs with (0,1) and (-1,0); then the sideways steps; then push limit 15 down to 13. How to run: `CHAINS.md`.
+- **2026-12-31 exhaustive connected-body `PL12–14` search (12 cores, `big/jsim` + `tr`, simulator only):** **0** verified 4-in-15 forward (`dz_base=+1`, `Δz_5=+6`; steep `dz_base=+2`) or sideways (`dz_base=0`, `Δz_5=+1`) chains found across the entire connected single-body periodic class up to `g <= 8` (`b <= 10`, both Slime/Honey alternating and all-slime):
+  - Controls passed (`chain_0` reproduced at `PL12#` for `90L x 114gt` = `304/304`, and 2-in-9 `forward_2moves_10blocks` reproduced).
+  - Bug found in old `chainfind.rs`: its `wrong()` paper gate falsely rejects real `PL12#` chains (`chain_0` scores `wrong=53`).
+  - Covered: all 16 forward + 16 opposite-polarity seam modes (`pure_fwd`, `g=3..7` & sideways `g=5..8`), all 32 rigid `L_0`-glued specs (`4+0`, `0+4`, `2+2`, `g<=8`), generalized multi-layer carriers `L_{-4}..L_{+4}` (`gen_fwd`, exhaustive `g=8` Z-bridges with all 16 sticky masks × 48 kick orders), and ~3.9M structural mutations (`repair_fwd`/`repair_side`).
+  - Best near-misses: forward `0` RS-covered at `PL12`, `3/48` at `PL13`, **`17/48`** at `PL14`; sideways `0` at `PL12`, `14/48` at `PL13`, **`30/48`** at `PL14` (all stall within 1–6 slots).
+  - **Why:** backward layers sit 2 blocks apart so pistons fit between them (`6 glue + 2 RS = 8 -> PL12`), while forward `dz_base=+1` layers sit 1 block apart, forcing a 3-block Z-bridge (`>= 8 glue + 2 RS = 10 -> PL14` with 0 spare blocks for 0-tick unpowering or gate refusal).
+  - **Still open for `PL12–14`:** `g=9` + 1 RS (`PL14`), mixed Slime+Honey / disconnected multi-component bodies, and period-2 non-identical layers (`L_even != L_odd`).
 - Easiest way out: ask Pingu if one exists.
 
 ## C. The 4push train (Pingu), largest stroke 12 (higher limits not run), 4.44 b/s
@@ -76,4 +88,10 @@ State: **not found, and not ruled out.** (Next layer sits: forward +2 along the 
 - From `engine_PL15_48` itself (every pair of nearby changes, about 660,000 tries per run): nothing with fewer blocks, nothing at push limit 14.
 - It and `fm987` laid over each other differ in 34 places (15 of them hold a piston). No mix within 6 cells of either one is better. This search does not find the
   known PL15 from `fm987`, so "no push limit 15" from it says little.
+- 0-tick sticky-piston instant teleportation (`{P_back, P_front}` 2-shot pushers), 2026-12-31 (simulator only, low priority):
+  - Verified a zero-updater 1-piston-triggered teleport unit (Variant A, 6 strokes in 1 tick) in `jsim`.
+  - Proved `finalTick()` only teleports the single block at `P_back + 2*dir` (not a slime-attached multi-piston group), so each pair still costs 2 pistons for 2 shots (`1.0` shot/piston) and does not cut total piston count below `4N`.
+  - Surgical replacement on `fm987` / `e48` (`[4,4,3,0]` rests) cannot reach PL12 (and makes `seg 2` heavier, `16 -> 17`, since `P_back` cannot switch carriers).
+  - Only arithmetically helps on scratch `[0,1,2,3]` + 2 pairs (`7.67` own/seg for PL12) or `[0,1,2,3,4]` Ring of 5 + 5 pairs (`8.25` own/seg); scratch SA stalled (`hard=61..88`), so it would require integrating Variant A into `tools/src/construct/`.
+- `branch_32` parallel arms (`backward4` slime + honey shifted `(-2,+2,+1)`), 2026-12-31 (simulator only): without the 7 fork-joint blocks the parallel arms run at `PL12` (fail at `PL11`); cutting A only broke B because A's stationary RS jammed B, and deleting either RS from B breaks B even at `PL12`.
 

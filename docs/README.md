@@ -22,10 +22,14 @@ Push limits of machines: `PL12` needs 12 or more, `PL12#` exactly 12, `PL13-30` 
   - **3+1 forks (finished)**: `branch_{32,85}` and separating `fork_apart_{416,long}`, all **`PL17-19`**.
   - **2+2 forks (`PL12#`, negative)**: 0 working forks found across `forkit`, `forkb..e`, `once`, and `once_fixed`.
 - No forward or sideways chain at 5.333 b/s found yet. Not ruled out.
+- **2026-12-31 PL12 feasibility audits & searches (simulator only; details in [IDEAS.md](IDEAS.md)):**
+  - **0-tick sticky-piston instant teleportation (`{P_back, P_front}`):** verified a zero-updater 1-piston-triggered unit in `jsim`, but `finalTick()` only teleports 1 block (still `1.0` shot/piston, no total piston savings) and grafting onto `fm987`/`e48` cannot reach PL12 (makes `seg 2` heavier, `16 -> 17`).
+  - **2 parallel backward `PL12#` chains (Neon red-team audit — NO-GO at PL12):** slot-by-slot ride conservation forces `PL >= 14` (`d=2,3`) or `PL >= 15` (`d=1,4`), shrinking end bodies breaks `PL12#` gate refusal (`13 -> 12`), a resting-partner `Q2` conflict hits all `d in {1..4}`, a mod-5 theorem kills `b=8` helper caps, and horizontal `+X -> -X` turns collide/QC-cross (`dz = 3..4`). Also verified `branch_32`'s parallel arms alone run at `PL12` (the `PL17` came from the 7 fork-joint blocks; dropping either RS from Arm B breaks it even at PL12).
+  - **Exhaustive single-connected-body forward (`+2`) & sideways (`+1`) `PL12–14` search (12 cores):** 0 verified chains up to `g <= 8` (`b <= 10`) across all `2+2`, `3+1`, `1+3`, `4+0`, rigid, and multi-layer-carrier modes + ~3.9M mutations (best near-misses: `17/48` forward `PL14`, `30/48` sideways `PL14`, `14/48` sideways `PL13`, `3/48` forward `PL13`); forward's 1-block inter-layer gap forces a 3-block Z-bridge (`>= 8 glue + 2 RS = 10 -> PL14`). Still open: mixed Slime+Honey / split bodies, `L_even != L_odd`, or `g=9 + 1 RS` (`PL14`).
 
 **First things to do when picking it up**
 1. Solve a `PL15` split-segment 2+2 rear hook + `3+1 -> 2+2` transition (or find a `PL15` engine with a `<= 12` rear segment) to close `engine + chain + engine` at `PL15`.
-2. Longer search for a 4-in-15 forward (`+2`) or sideways (`+1`) chain at push limits 16 down to 12 (`IDEAS.md`, B).
+2. For `PL12–14` forward/sideways chains: search outside connected single-body `g <= 8` (mixed Slime+Honey / split bodies, `L_even != L_odd`, or `g=9 + 1 RS`), or check non-chain `6+`-segment / `5.185 b/s` (`7 in 27`) / vertical designs (`IDEAS.md`, B & D).
 3. Test the exported Version 7 `.litematic` showcase files in Minecraft Java 26.3.
 
 | file | what is in it |
