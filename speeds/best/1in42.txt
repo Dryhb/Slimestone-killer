@@ -1,0 +1,28 @@
+32770 32749 32767 slime_block
+32769 32748 32766 slime_block
+32769 32749 32766 slime_block
+32772 32748 32766 slime_block
+32775 32748 32766 slime_block
+32776 32748 32766 slime_block
+32775 32748 32767 honey_block
+32774 32748 32768 slime_block
+32773 32748 32769 slime_block
+32773 32749 32769 slime_block
+32772 32749 32768 slime_block
+32776 32749 32766 observer facing=north powered=0
+32772 32750 32768 observer facing=south powered=0
+32774 32748 32767 redstone_block
+32770 32750 32767 observer facing=south powered=0
+32775 32749 32767 observer facing=north powered=0
+32774 32749 32768 observer facing=north powered=0
+32773 32750 32769 observer facing=south powered=0
+32770 32748 32767 redstone_block
+32776 32748 32767 piston sticky=1 facing=west extended=0
+32775 32748 32768 piston sticky=1 facing=west extended=0
+32774 32748 32769 piston sticky=1 facing=west extended=0
+32773 32749 32768 piston sticky=1 facing=west extended=0
+32773 32748 32766 piston sticky=0 facing=east extended=0
+32772 32749 32767 piston sticky=1 facing=west extended=0
+32770 32749 32766 piston sticky=1 facing=west extended=0
+32770 32748 32766 piston sticky=0 facing=east extended=0
+fire 32772 32750 32768

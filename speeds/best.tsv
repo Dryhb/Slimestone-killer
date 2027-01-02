@@ -1,0 +1,4 @@
+gt	bps	blocks	pl	box	honey	every_block_needed
+33	0.606	23	5	6x3x4	0	yes
+100	0.200	70	5	11x5x10	3	yes
+199	0.101	172	7	12x13x14	38	yes

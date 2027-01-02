@@ -1,0 +1,40 @@
+32784 32756 32751 slime_block
+32784 32755 32751 slime_block
+32786 32755 32753 slime_block
+32786 32755 32752 slime_block
+32785 32755 32754 slime_block
+32784 32755 32754 slime_block
+32786 32755 32755 honey_block
+32786 32756 32755 honey_block
+32785 32756 32756 slime_block
+32785 32757 32756 slime_block
+32787 32757 32755 slime_block
+32787 32757 32754 slime_block
+32786 32757 32753 slime_block
+32789 32757 32752 slime_block
+32788 32757 32751 slime_block
+32788 32756 32751 slime_block
+32786 32756 32750 slime_block
+32787 32756 32750 slime_block
+32786 32757 32750 observer facing=north powered=0
+32787 32758 32754 observer facing=south powered=0
+32786 32756 32753 observer facing=north powered=0
+32786 32755 32756 observer facing=down powered=0
+32784 32756 32752 observer facing=up powered=0
+32788 32757 32752 glass
+32789 32758 32752 observer facing=south powered=0
+32786 32758 32753 observer facing=south powered=0
+32784 32756 32754 observer facing=north powered=0
+32785 32758 32756 observer facing=south powered=0
+32788 32757 32750 observer facing=up powered=0
+32784 32755 32755 piston sticky=0 facing=east extended=0
+32787 32757 32753 piston sticky=1 facing=west extended=0
+32785 32757 32755 piston sticky=0 facing=east extended=0
+32788 32756 32750 piston sticky=1 facing=west extended=0
+32789 32757 32751 piston sticky=1 facing=west extended=0
+32786 32756 32756 piston sticky=1 facing=west extended=0
+32786 32756 32751 piston sticky=1 facing=west extended=0
+32786 32757 32752 piston sticky=0 facing=east extended=0
+32786 32755 32754 piston sticky=1 facing=west extended=0
+32784 32755 32752 piston sticky=0 facing=east extended=0
+fire 32786 32757 32750

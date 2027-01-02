@@ -1,0 +1,29 @@
+32691 32618 32734 honey_block
+32690 32618 32735 honey_block
+32689 32618 32735 slime_block
+32689 32618 32736 slime_block
+32688 32619 32736 slime_block
+32687 32619 32734 honey_block
+32688 32619 32734 honey_block
+32687 32619 32735 honey_block
+32688 32618 32733 slime_block
+32687 32618 32733 slime_block
+32689 32618 32733 slime_block
+32687 32619 32733 slime_block
+32692 32618 32733 slime_block
+32693 32618 32733 slime_block
+32691 32619 32734 observer facing=north powered=0
+32690 32619 32735 observer facing=north powered=0
+32689 32619 32735 observer facing=north powered=0
+32688 32620 32736 observer facing=south powered=0
+32688 32620 32734 observer facing=south powered=0
+32693 32619 32733 observer facing=north powered=0
+32690 32618 32734 redstone_block
+32688 32619 32735 piston sticky=1 facing=west extended=0
+32693 32618 32734 piston sticky=1 facing=west extended=0
+32688 32619 32733 piston sticky=1 facing=west extended=0
+32691 32618 32735 piston sticky=1 facing=west extended=0
+32690 32618 32736 piston sticky=1 facing=west extended=0
+32689 32619 32736 piston sticky=1 facing=west extended=0
+32690 32618 32733 piston sticky=0 facing=east extended=0
+fire 32693 32619 32733

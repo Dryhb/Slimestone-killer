@@ -1,0 +1,87 @@
+32767 32763 32768 slime_block
+32767 32765 32767 slime_block
+32767 32765 32769 slime_block
+32767 32763 32767 slime_block
+32767 32764 32767 slime_block
+32767 32764 32769 slime_block
+32767 32763 32769 slime_block
+32769 32761 32768 slime_block
+32768 32761 32768 slime_block
+32765 32763 32768 slime_block
+32767 32761 32768 slime_block
+32765 32764 32768 slime_block
+32766 32762 32768 slime_block
+32766 32764 32768 slime_block
+32765 32762 32768 slime_block
+32766 32761 32768 slime_block
+32773 32763 32767 honey_block
+32773 32763 32769 honey_block
+32773 32761 32768 honey_block
+32773 32762 32768 honey_block
+32772 32761 32768 honey_block
+32773 32764 32769 honey_block
+32773 32762 32767 honey_block
+32773 32762 32769 honey_block
+32773 32764 32767 honey_block
+32772 32767 32767 slime_block
+32772 32763 32768 slime_block
+32772 32766 32767 slime_block
+32772 32763 32769 slime_block
+32772 32763 32767 slime_block
+32772 32765 32769 slime_block
+32772 32764 32769 slime_block
+32772 32765 32767 slime_block
+32772 32766 32769 slime_block
+32772 32764 32767 slime_block
+32766 32769 32768 slime_block
+32771 32767 32768 slime_block
+32767 32769 32768 slime_block
+32766 32767 32768 slime_block
+32771 32769 32768 slime_block
+32768 32769 32768 slime_block
+32766 32768 32768 slime_block
+32770 32769 32768 slime_block
+32769 32769 32768 slime_block
+32771 32768 32768 slime_block
+32771 32764 32769 honey_block
+32771 32765 32767 honey_block
+32770 32767 32768 honey_block
+32771 32765 32769 honey_block
+32771 32766 32769 honey_block
+32771 32764 32767 honey_block
+32771 32766 32768 honey_block
+32771 32766 32767 honey_block
+32770 32766 32768 honey_block
+32770 32763 32769 slime_block
+32770 32764 32769 slime_block
+32770 32765 32767 slime_block
+32770 32763 32767 slime_block
+32770 32762 32767 slime_block
+32770 32765 32769 slime_block
+32770 32764 32767 slime_block
+32770 32765 32768 slime_block
+32769 32762 32769 honey_block
+32769 32764 32767 honey_block
+32769 32763 32767 honey_block
+32769 32764 32769 honey_block
+32769 32762 32767 honey_block
+32769 32763 32769 honey_block
+32769 32762 32768 honey_block
+32771 32764 32768 observer facing=down powered=0
+32772 32766 32768 observer facing=down powered=0
+32769 32764 32768 observer facing=up powered=0
+32767 32765 32768 observer facing=up powered=0
+32769 32767 32768 redstone_block
+32772 32762 32768 redstone_block
+32768 32768 32768 observer facing=east powered=0
+32770 32764 32768 observer facing=up powered=0
+32773 32764 32768 observer facing=up powered=0
+32773 32763 32768 piston sticky=1 facing=west extended=0
+32767 32764 32768 piston sticky=1 facing=west extended=0
+32772 32767 32768 piston sticky=1 facing=west extended=0
+32771 32765 32768 piston sticky=1 facing=west extended=0
+32770 32762 32768 piston sticky=1 facing=west extended=0
+32769 32763 32768 piston sticky=1 facing=west extended=0
+32770 32761 32768 piston sticky=0 facing=east extended=0
+32767 32767 32768 piston sticky=0 facing=east extended=0
+fire 32769 32764 32768

@@ -1,0 +1,28 @@
+32816 32336 32666 slime_block
+32816 32335 32666 slime_block
+32815 32336 32665 slime_block
+32814 32336 32664 slime_block
+32813 32336 32664 slime_block
+32815 32337 32664 honey_block
+32815 32338 32664 honey_block
+32814 32338 32665 slime_block
+32813 32338 32666 slime_block
+32813 32338 32667 slime_block
+32815 32336 32667 slime_block
+32815 32335 32667 slime_block
+32815 32337 32667 slime_block
+32815 32337 32665 observer facing=south powered=0
+32816 32337 32666 observer facing=south powered=0
+32815 32335 32665 redstone_block
+32813 32337 32666 observer facing=north powered=0
+32814 32337 32665 redstone_block
+32815 32339 32664 observer facing=north powered=0
+32814 32339 32665 observer facing=north powered=0
+32815 32336 32664 piston sticky=1 facing=west extended=0
+32816 32336 32665 piston sticky=1 facing=west extended=0
+32813 32337 32664 piston sticky=0 facing=east extended=0
+32814 32338 32666 piston sticky=1 facing=west extended=0
+32815 32338 32665 piston sticky=1 facing=west extended=0
+32815 32335 32666 piston sticky=0 facing=east extended=0
+32813 32337 32667 piston sticky=0 facing=east extended=0
+update 32815 32335 32666

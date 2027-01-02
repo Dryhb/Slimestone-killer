@@ -1,0 +1,65 @@
+32726 32744 32778 honey_block
+32726 32744 32777 honey_block
+32725 32743 32777 slime_block
+32725 32742 32777 slime_block
+32726 32742 32777 slime_block
+32725 32742 32776 honey_block
+32726 32741 32776 honey_block
+32725 32741 32776 honey_block
+32727 32741 32774 slime_block
+32725 32741 32775 slime_block
+32726 32741 32774 slime_block
+32725 32741 32774 slime_block
+32727 32741 32772 honey_block
+32728 32741 32772 honey_block
+32726 32741 32773 honey_block
+32726 32741 32772 honey_block
+32727 32741 32771 slime_block
+32727 32742 32771 slime_block
+32726 32742 32770 slime_block
+32726 32742 32769 slime_block
+32725 32743 32768 slime_block
+32725 32743 32769 slime_block
+32724 32744 32770 slime_block
+32724 32744 32769 slime_block
+32723 32744 32771 slime_block
+32724 32744 32772 slime_block
+32726 32744 32772 slime_block
+32723 32744 32772 slime_block
+32725 32744 32772 slime_block
+32729 32744 32772 slime_block
+32730 32744 32772 slime_block
+32729 32744 32773 honey_block
+32728 32744 32774 slime_block
+32728 32744 32776 slime_block
+32727 32744 32776 slime_block
+32727 32744 32775 slime_block
+32728 32742 32772 observer facing=south powered=0
+32729 32745 32773 observer facing=north powered=0
+32730 32745 32772 observer facing=north powered=0
+32725 32744 32768 observer facing=north powered=0
+32728 32745 32774 observer facing=north powered=0
+32726 32743 32778 observer facing=south powered=0
+32725 32743 32776 observer facing=west powered=0
+32727 32741 32770 observer facing=down powered=0
+32728 32745 32776 observer facing=north powered=0
+32727 32742 32774 observer facing=south powered=0
+32726 32743 32770 observer facing=south powered=0
+32725 32742 32775 observer facing=west powered=0
+32728 32744 32773 redstone_block
+32724 32745 32770 observer facing=north powered=0
+32728 32744 32775 piston sticky=1 facing=west extended=0
+32726 32742 32776 piston sticky=1 facing=west extended=0
+32725 32744 32769 piston sticky=1 facing=west extended=0
+32727 32741 32773 piston sticky=1 facing=west extended=0
+32727 32742 32770 piston sticky=1 facing=west extended=0
+32729 32744 32774 piston sticky=1 facing=west extended=0
+32728 32741 32771 piston sticky=1 facing=west extended=0
+32726 32743 32769 piston sticky=1 facing=west extended=0
+32727 32744 32772 piston sticky=0 facing=east extended=0
+32724 32744 32771 piston sticky=1 facing=west extended=0
+32730 32744 32773 piston sticky=1 facing=west extended=0
+32728 32744 32777 piston sticky=1 facing=west extended=0
+32726 32741 32775 piston sticky=1 facing=west extended=0
+32726 32743 32777 piston sticky=1 facing=west extended=0
+fire 32728 32745 32776

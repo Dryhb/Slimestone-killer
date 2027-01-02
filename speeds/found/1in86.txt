@@ -1,0 +1,60 @@
+32770 32764 32768 slime_block
+32769 32764 32768 slime_block
+32776 32764 32768 slime_block
+32774 32764 32768 slime_block
+32775 32764 32768 slime_block
+32775 32764 32767 honey_block
+32774 32764 32766 slime_block
+32774 32764 32765 slime_block
+32773 32764 32764 slime_block
+32773 32764 32762 slime_block
+32772 32764 32763 slime_block
+32772 32764 32762 slime_block
+32772 32764 32761 honey_block
+32771 32764 32760 slime_block
+32771 32764 32759 slime_block
+32770 32765 32760 slime_block
+32771 32765 32761 slime_block
+32770 32765 32761 slime_block
+32770 32765 32762 honey_block
+32769 32765 32763 slime_block
+32768 32765 32764 slime_block
+32767 32765 32765 slime_block
+32766 32765 32766 slime_block
+32766 32764 32766 slime_block
+32767 32764 32766 slime_block
+32766 32764 32768 honey_block
+32766 32764 32767 honey_block
+32769 32766 32763 observer facing=north powered=0
+32773 32764 32768 redstone_block
+32774 32765 32765 observer facing=south powered=0
+32771 32766 32761 observer facing=north powered=0
+32773 32765 32762 observer facing=south powered=0
+32768 32766 32764 observer facing=north powered=0
+32775 32765 32767 observer facing=south powered=0
+32770 32766 32762 observer facing=north powered=0
+32773 32765 32764 observer facing=south powered=0
+32771 32765 32759 observer facing=north powered=0
+32767 32766 32765 observer facing=north powered=0
+32776 32765 32768 observer facing=south powered=0
+32772 32765 32761 observer facing=south powered=0
+32766 32765 32767 observer facing=west powered=0
+32768 32764 32768 redstone_block
+32766 32765 32768 observer facing=west powered=0
+32770 32765 32768 observer facing=west powered=0
+32771 32765 32762 piston sticky=1 facing=west extended=0
+32776 32764 32767 piston sticky=1 facing=west extended=0
+32773 32764 32761 piston sticky=1 facing=west extended=0
+32770 32765 32763 piston sticky=1 facing=west extended=0
+32769 32765 32764 piston sticky=1 facing=west extended=0
+32768 32765 32765 piston sticky=1 facing=west extended=0
+32767 32765 32766 piston sticky=1 facing=west extended=0
+32767 32764 32768 piston sticky=0 facing=east extended=0
+32773 32764 32763 piston sticky=1 facing=west extended=0
+32772 32764 32760 piston sticky=1 facing=west extended=0
+32771 32765 32760 piston sticky=1 facing=west extended=0
+32774 32764 32764 piston sticky=1 facing=west extended=0
+32775 32764 32766 piston sticky=1 facing=west extended=0
+32767 32764 32767 piston sticky=1 facing=west extended=0
+32771 32764 32768 piston sticky=0 facing=east extended=0
+fire 32766 32765 32768

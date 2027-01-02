@@ -1,0 +1,16 @@
+# Hunt for engines at the speeds that fmdb does not have yet (1 block in T gt first).
+#   source ./env.sh; taskset -c 0-9 cargo build -j10 --release --manifest-path speeds/Cargo.toml --target-dir target
+[package]
+name = "speeds"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+jsim = { path = "../jsim" }
+slimestone-tools = { path = "../tools" }
+
+[workspace]
+
+[profile.release]
+debug = false

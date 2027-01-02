@@ -1,0 +1,25 @@
+32764 32740 32786 honey_block
+32763 32740 32785 slime_block
+32762 32740 32784 honey_block
+32761 32740 32784 slime_block
+32761 32740 32783 slime_block
+32760 32740 32786 slime_block
+32760 32740 32785 slime_block
+32762 32740 32787 slime_block
+32765 32740 32787 slime_block
+32766 32740 32787 slime_block
+32763 32741 32785 observer facing=south powered=0
+32760 32741 32786 observer facing=north powered=0
+32766 32741 32787 observer facing=south powered=0
+32762 32741 32784 observer facing=south powered=0
+32764 32741 32786 observer facing=south powered=0
+32761 32741 32784 observer facing=north powered=0
+32762 32741 32787 observer facing=west powered=0
+32762 32740 32783 piston sticky=1 facing=west extended=0
+32761 32740 32785 piston sticky=1 facing=west extended=0
+32764 32740 32785 piston sticky=1 facing=west extended=0
+32760 32740 32787 piston sticky=0 facing=east extended=0
+32763 32740 32784 piston sticky=1 facing=west extended=0
+32766 32740 32786 piston sticky=1 facing=west extended=0
+32763 32740 32787 piston sticky=0 facing=east extended=0
+fire 32766 32741 32787

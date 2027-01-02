@@ -1,0 +1,52 @@
+32735 32724 32770 slime_block
+32735 32724 32771 slime_block
+32735 32725 32771 slime_block
+32735 32726 32771 slime_block
+32738 32725 32770 slime_block
+32737 32726 32770 slime_block
+32737 32725 32770 slime_block
+32738 32724 32770 slime_block
+32739 32726 32770 honey_block
+32737 32725 32769 honey_block
+32739 32726 32771 honey_block
+32739 32726 32769 honey_block
+32738 32726 32769 honey_block
+32737 32726 32769 honey_block
+32736 32728 32769 slime_block
+32739 32727 32769 slime_block
+32737 32728 32769 slime_block
+32738 32728 32769 slime_block
+32735 32728 32769 slime_block
+32739 32728 32769 slime_block
+32737 32728 32768 honey_block
+32737 32728 32767 honey_block
+32738 32728 32768 honey_block
+32736 32728 32767 honey_block
+32735 32728 32767 honey_block
+32736 32726 32767 slime_block
+32737 32726 32767 slime_block
+32734 32726 32767 slime_block
+32733 32726 32767 slime_block
+32735 32726 32767 slime_block
+32737 32727 32767 slime_block
+32734 32726 32769 honey_block
+32735 32726 32769 honey_block
+32734 32726 32770 honey_block
+32735 32726 32768 honey_block
+32736 32726 32768 honey_block
+32738 32724 32769 observer facing=down powered=0
+32736 32724 32771 observer facing=south powered=0
+32736 32727 32768 redstone_block
+32738 32727 32768 redstone_block
+32737 32725 32771 redstone_block
+32734 32725 32771 redstone_block
+32734 32727 32769 redstone_block
+32735 32728 32768 piston sticky=0 facing=east extended=0
+32736 32724 32770 piston sticky=0 facing=east extended=0
+32735 32727 32767 piston sticky=0 facing=east extended=0
+32738 32725 32769 piston sticky=1 facing=west extended=0
+32736 32726 32771 piston sticky=0 facing=east extended=0
+32737 32727 32769 piston sticky=0 facing=east extended=0
+32734 32726 32771 piston sticky=0 facing=east extended=0
+32733 32726 32768 piston sticky=0 facing=east extended=0
+update 32734 32726 32771

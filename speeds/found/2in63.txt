@@ -1,0 +1,45 @@
+32755 32727 32757 slime_block
+32753 32729 32757 slime_block
+32754 32729 32757 slime_block
+32753 32729 32758 slime_block
+32755 32728 32757 slime_block
+32755 32729 32757 slime_block
+32753 32729 32760 honey_block
+32753 32728 32761 honey_block
+32752 32729 32759 honey_block
+32753 32729 32761 honey_block
+32753 32727 32761 honey_block
+32752 32729 32760 honey_block
+32753 32727 32760 honey_block
+32752 32726 32761 honey_block
+32752 32726 32759 honey_block
+32752 32726 32760 honey_block
+32751 32725 32760 slime_block
+32751 32726 32760 slime_block
+32751 32727 32760 slime_block
+32752 32727 32758 slime_block
+32750 32727 32759 slime_block
+32753 32727 32759 slime_block
+32751 32727 32758 slime_block
+32750 32727 32758 slime_block
+32753 32727 32758 slime_block
+32754 32728 32756 honey_block
+32754 32728 32758 honey_block
+32754 32728 32757 honey_block
+32755 32728 32759 honey_block
+32755 32728 32758 honey_block
+32752 32725 32759 observer facing=north powered=0
+32753 32726 32760 observer facing=north powered=0
+32754 32727 32756 redstone_block
+32753 32728 32760 redstone_block
+32751 32728 32760 observer facing=south powered=0
+32755 32729 32759 observer facing=south powered=0
+32753 32730 32758 observer facing=north powered=0
+32752 32725 32760 piston sticky=1 facing=west extended=0
+32753 32726 32761 piston sticky=1 facing=west extended=0
+32755 32729 32758 piston sticky=1 facing=west extended=0
+32753 32728 32759 piston sticky=0 facing=east extended=0
+32751 32727 32759 piston sticky=1 facing=west extended=0
+32753 32729 32759 piston sticky=1 facing=west extended=0
+32753 32727 32757 piston sticky=0 facing=east extended=0
+fire 32755 32729 32759

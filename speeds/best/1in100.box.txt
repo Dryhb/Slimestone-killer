@@ -1,0 +1,81 @@
+32713 32710 32773 slime_block
+32712 32711 32773 slime_block
+32712 32710 32773 slime_block
+32712 32709 32774 honey_block
+32713 32709 32774 honey_block
+32712 32710 32774 honey_block
+32714 32709 32776 slime_block
+32712 32709 32776 slime_block
+32713 32709 32776 slime_block
+32712 32709 32775 slime_block
+32720 32709 32776 slime_block
+32719 32709 32776 slime_block
+32718 32709 32776 slime_block
+32719 32709 32774 honey_block
+32720 32709 32774 honey_block
+32719 32709 32775 honey_block
+32719 32710 32773 slime_block
+32719 32710 32774 slime_block
+32719 32709 32773 slime_block
+32718 32711 32774 slime_block
+32717 32711 32775 slime_block
+32717 32710 32775 slime_block
+32717 32710 32776 slime_block
+32716 32710 32777 slime_block
+32717 32710 32778 slime_block
+32716 32710 32778 slime_block
+32716 32710 32779 honey_block
+32715 32710 32780 slime_block
+32715 32710 32779 slime_block
+32716 32712 32779 slime_block
+32715 32712 32779 slime_block
+32714 32712 32779 slime_block
+32714 32711 32779 slime_block
+32715 32712 32778 honey_block
+32716 32712 32776 slime_block
+32714 32712 32776 slime_block
+32715 32712 32776 slime_block
+32714 32712 32777 slime_block
+32715 32713 32775 honey_block
+32716 32713 32775 honey_block
+32715 32712 32775 honey_block
+32715 32712 32774 slime_block
+32715 32713 32774 slime_block
+32714 32712 32773 honey_block
+32714 32712 32774 honey_block
+32718 32712 32774 observer facing=north powered=0
+32714 32711 32774 observer facing=south powered=0
+32720 32710 32776 observer facing=south powered=0
+32715 32713 32778 observer facing=south powered=0
+32715 32711 32780 observer facing=south powered=0
+32719 32711 32773 observer facing=north powered=0
+32712 32710 32775 observer facing=west powered=0
+32717 32709 32776 redstone_block
+32717 32711 32776 observer facing=north powered=0
+32714 32710 32776 observer facing=west powered=0
+32716 32714 32775 observer facing=south powered=0
+32715 32713 32773 observer facing=up powered=0
+32712 32711 32774 observer facing=west powered=0
+32720 32710 32774 observer facing=south powered=0
+32716 32713 32779 observer facing=south powered=0
+32716 32711 32779 observer facing=north powered=0
+32716 32713 32776 observer facing=south powered=0
+32717 32711 32778 observer facing=north powered=0
+32718 32711 32775 piston sticky=1 facing=west extended=0
+32714 32711 32773 piston sticky=1 facing=west extended=0
+32715 32712 32773 piston sticky=1 facing=west extended=0
+32720 32709 32775 piston sticky=1 facing=west extended=0
+32713 32710 32774 piston sticky=1 facing=west extended=0
+32713 32709 32775 piston sticky=1 facing=west extended=0
+32720 32709 32773 piston sticky=1 facing=west extended=0
+32716 32713 32774 piston sticky=1 facing=west extended=0
+32719 32711 32774 piston sticky=1 facing=west extended=0
+32717 32710 32779 piston sticky=1 facing=west extended=0
+32715 32709 32776 piston sticky=0 facing=east extended=0
+32716 32712 32775 piston sticky=1 facing=west extended=0
+32715 32712 32777 piston sticky=1 facing=west extended=0
+32715 32711 32779 piston sticky=1 facing=west extended=0
+32717 32710 32777 piston sticky=1 facing=west extended=0
+32716 32710 32780 piston sticky=1 facing=west extended=0
+32716 32712 32778 piston sticky=1 facing=west extended=0
+fire 32714 32711 32774

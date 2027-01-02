@@ -1,0 +1,38 @@
+32761 32764 32769 honey_block
+32764 32764 32769 honey_block
+32764 32763 32769 honey_block
+32762 32764 32769 honey_block
+32763 32764 32769 honey_block
+32763 32764 32767 slime_block
+32763 32764 32768 slime_block
+32763 32763 32766 slime_block
+32763 32763 32767 slime_block
+32764 32762 32765 honey_block
+32764 32761 32765 honey_block
+32765 32762 32765 honey_block
+32765 32763 32765 honey_block
+32766 32762 32766 slime_block
+32768 32762 32765 slime_block
+32766 32762 32767 slime_block
+32767 32762 32766 slime_block
+32768 32762 32766 slime_block
+32765 32762 32769 slime_block
+32764 32762 32769 slime_block
+32768 32762 32769 slime_block
+32767 32762 32769 slime_block
+32766 32762 32769 slime_block
+32768 32762 32768 slime_block
+32763 32762 32769 slime_block
+32763 32763 32768 redstone_block
+32764 32761 32766 redstone_block
+32766 32763 32767 observer facing=north powered=0
+32761 32765 32769 observer facing=south powered=0
+32766 32763 32765 observer facing=up powered=0
+32765 32764 32765 redstone_block
+32766 32762 32768 piston sticky=0 facing=east extended=0
+32761 32764 32768 piston sticky=0 facing=east extended=0
+32766 32762 32765 piston sticky=0 facing=east extended=0
+32763 32763 32769 piston sticky=0 facing=east extended=0
+32763 32763 32765 piston sticky=0 facing=east extended=0
+32763 32762 32766 piston sticky=0 facing=east extended=0
+update 32763 32763 32769

@@ -1,0 +1,30 @@
+32729 32528 32723 slime_block
+32728 32528 32723 slime_block
+32728 32528 32722 slime_block
+32729 32528 32725 honey_block
+32728 32528 32724 honey_block
+32728 32528 32725 honey_block
+32733 32528 32725 slime_block
+32732 32528 32723 slime_block
+32733 32528 32723 slime_block
+32732 32528 32724 slime_block
+32732 32528 32722 honey_block
+32731 32528 32721 honey_block
+32730 32528 32721 slime_block
+32730 32528 32720 slime_block
+32732 32528 32725 redstone_block
+32729 32529 32725 observer facing=west powered=0
+32732 32529 32722 observer facing=south powered=0
+32733 32529 32723 observer facing=south powered=0
+32731 32529 32721 observer facing=south powered=0
+32733 32529 32725 observer facing=south powered=0
+32729 32529 32723 observer facing=north powered=0
+32730 32529 32721 observer facing=north powered=0
+32733 32528 32722 piston sticky=1 facing=west extended=0
+32732 32528 32721 piston sticky=1 facing=west extended=0
+32731 32528 32720 piston sticky=1 facing=west extended=0
+32730 32528 32722 piston sticky=1 facing=west extended=0
+32733 32528 32724 piston sticky=1 facing=west extended=0
+32729 32528 32724 piston sticky=1 facing=west extended=0
+32730 32528 32725 piston sticky=0 facing=east extended=0
+fire 32730 32529 32721

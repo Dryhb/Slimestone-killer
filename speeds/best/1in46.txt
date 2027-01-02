@@ -1,0 +1,32 @@
+32815 32639 32736 slime_block
+32815 32640 32736 slime_block
+32817 32640 32735 slime_block
+32820 32640 32735 slime_block
+32819 32640 32736 slime_block
+32819 32639 32736 slime_block
+32822 32639 32737 slime_block
+32822 32639 32736 slime_block
+32821 32639 32738 slime_block
+32820 32639 32739 slime_block
+32819 32639 32739 slime_block
+32818 32639 32738 slime_block
+32817 32639 32737 slime_block
+32819 32640 32739 observer facing=south powered=0
+32818 32640 32738 observer facing=south powered=0
+32820 32639 32735 redstone_block
+32820 32641 32735 observer facing=north powered=0
+32821 32640 32738 observer facing=north powered=0
+32819 32639 32735 redstone_block
+32822 32640 32737 observer facing=north powered=0
+32815 32639 32735 observer facing=down powered=0
+32817 32640 32737 observer facing=south powered=0
+32819 32639 32738 piston sticky=1 facing=west extended=0
+32821 32639 32739 piston sticky=1 facing=west extended=0
+32818 32639 32737 piston sticky=1 facing=west extended=0
+32820 32639 32736 piston sticky=0 facing=east extended=0
+32820 32640 32736 piston sticky=1 facing=west extended=0
+32822 32639 32738 piston sticky=1 facing=west extended=0
+32817 32639 32736 piston sticky=1 facing=west extended=0
+32818 32640 32735 piston sticky=0 facing=east extended=0
+32815 32640 32735 piston sticky=0 facing=east extended=0
+fire 32817 32640 32737

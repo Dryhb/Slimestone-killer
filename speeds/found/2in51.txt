@@ -1,0 +1,37 @@
+32781 32699 32746 slime_block
+32781 32699 32747 slime_block
+32780 32699 32747 slime_block
+32780 32699 32748 slime_block
+32782 32700 32748 honey_block
+32780 32698 32747 honey_block
+32780 32698 32748 honey_block
+32781 32698 32748 honey_block
+32782 32698 32748 honey_block
+32782 32699 32748 honey_block
+32782 32698 32749 slime_block
+32782 32698 32750 slime_block
+32784 32699 32750 slime_block
+32784 32700 32750 slime_block
+32784 32700 32751 slime_block
+32781 32701 32749 slime_block
+32782 32701 32750 slime_block
+32782 32701 32749 slime_block
+32783 32701 32750 slime_block
+32780 32700 32746 slime_block
+32780 32701 32746 slime_block
+32780 32701 32747 slime_block
+32780 32701 32748 slime_block
+32783 32700 32751 redstone_block
+32780 32700 32747 redstone_block
+32781 32702 32749 observer facing=south powered=0
+32781 32698 32746 observer facing=north powered=0
+32784 32701 32751 observer facing=south powered=0
+32781 32698 32750 redstone_block
+32780 32699 32746 piston sticky=0 facing=east extended=0
+32780 32698 32749 piston sticky=0 facing=east extended=0
+32781 32698 32747 piston sticky=1 facing=west extended=0
+32782 32699 32750 piston sticky=0 facing=east extended=0
+32784 32701 32750 piston sticky=1 facing=west extended=0
+32781 32701 32748 piston sticky=1 facing=west extended=0
+32780 32700 32748 piston sticky=0 facing=east extended=0
+update 32780 32699 32746

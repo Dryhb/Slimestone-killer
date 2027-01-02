@@ -1,0 +1,41 @@
+32721 32722 32760 honey_block
+32721 32722 32761 honey_block
+32720 32721 32761 slime_block
+32720 32720 32761 slime_block
+32721 32720 32761 slime_block
+32722 32720 32761 slime_block
+32723 32720 32761 slime_block
+32723 32720 32763 honey_block
+32722 32720 32763 honey_block
+32722 32720 32762 honey_block
+32724 32720 32763 honey_block
+32723 32720 32764 slime_block
+32724 32720 32765 slime_block
+32723 32720 32765 slime_block
+32725 32720 32765 slime_block
+32724 32720 32766 honey_block
+32724 32721 32765 honey_block
+32724 32721 32766 honey_block
+32723 32722 32765 slime_block
+32722 32722 32764 slime_block
+32723 32722 32762 slime_block
+32721 32722 32762 slime_block
+32721 32722 32763 slime_block
+32722 32722 32762 slime_block
+32725 32721 32765 observer facing=north powered=0
+32722 32723 32764 observer facing=south powered=0
+32724 32721 32763 observer facing=north powered=0
+32723 32721 32761 observer facing=north powered=0
+32723 32723 32765 observer facing=south powered=0
+32723 32723 32762 observer facing=south powered=0
+32721 32721 32760 observer facing=north powered=0
+32724 32722 32766 observer facing=south powered=0
+32724 32722 32765 piston sticky=1 facing=west extended=0
+32725 32720 32766 piston sticky=1 facing=west extended=0
+32722 32722 32763 piston sticky=1 facing=west extended=0
+32724 32720 32764 piston sticky=1 facing=west extended=0
+32723 32720 32762 piston sticky=1 facing=west extended=0
+32723 32722 32764 piston sticky=1 facing=west extended=0
+32721 32721 32761 piston sticky=1 facing=west extended=0
+32723 32722 32761 piston sticky=1 facing=west extended=0
+fire 32723 32723 32762
