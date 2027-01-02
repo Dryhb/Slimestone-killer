@@ -1,6 +1,6 @@
 # Known Java machines
 
-Out of [Flying Machine DB](https://github.com/KK-mp4/fmdb) (fmdb, AGPL-3.0; the machines are by the people named in `index.tsv`), commit `6f6f1f5353fc8b751c8c6023e155de28323c1689`.
+Out of [Flying Machine DB](https://github.com/KK-mp4/fmdb) (fmdb, AGPL-3.0; the machines are by the people named in `index.tsv`), commit `8458db5ae25a3c16e5785ba8fb742112ec23e125`.
 Written by `py/update_catalog.py`; do not edit by hand.
 
 - `index.tsv`: a line for each way (mode) in which a machine flies: how far (x y z) in a cycle of so many gt, `pl` the push limit that it needs, `in26` whether fmdb

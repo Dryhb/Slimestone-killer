@@ -1,0 +1,197 @@
+0 0 2 observer facing=north powered=0
+0 0 3 piston sticky=0 facing=up extended=1
+0 0 4 glass
+0 0 5 observer facing=north powered=0
+2 0 5 observer facing=north powered=0
+0 0 6 piston sticky=1 facing=south extended=1
+2 0 6 redstone_lamp lit=0
+3 0 6 piston sticky=0 facing=up extended=0
+0 0 7 piston_head sticky=1 facing=south short=0
+2 0 7 observer facing=north powered=0
+3 0 7 piston sticky=1 facing=south extended=0
+0 0 8 piston sticky=0 facing=north extended=0
+2 0 8 sandstone
+3 0 8 piston sticky=0 facing=north extended=0
+2 0 9 observer facing=north powered=0
+2 0 10 piston sticky=1 facing=south extended=0
+2 0 11 piston sticky=0 facing=north extended=0
+1 1 0 redstone_block
+2 1 0 glass
+2 1 1 glass
+1 1 2 piston sticky=0 facing=north extended=0
+2 1 2 observer facing=north powered=0
+0 1 3 piston_head sticky=0 facing=up short=0
+1 1 3 observer facing=south powered=0
+2 1 3 piston sticky=1 facing=south extended=0
+0 1 4 piston sticky=1 facing=south extended=0
+1 1 4 glass
+1 1 5 sandstone
+2 1 5 piston sticky=0 facing=north extended=0
+0 1 6 piston sticky=1 facing=south extended=0
+1 1 6 observer facing=south powered=0
+0 1 7 piston sticky=1 facing=south extended=0
+1 1 7 piston sticky=1 facing=south extended=0
+3 1 7 piston sticky=1 facing=south extended=0
+1 1 8 piston sticky=0 facing=north extended=0
+2 1 8 piston sticky=1 facing=up extended=0
+3 1 8 piston sticky=1 facing=south extended=0
+0 1 9 piston sticky=1 facing=south extended=0
+2 1 9 glass
+4 1 9 observer facing=north powered=0
+0 1 10 piston sticky=1 facing=south extended=0
+2 1 10 observer facing=north powered=0
+3 1 10 piston sticky=1 facing=south extended=0
+4 1 10 piston sticky=1 facing=south extended=0
+2 1 11 observer facing=down powered=0
+3 1 11 piston sticky=1 facing=west extended=0
+4 1 11 piston sticky=0 facing=north extended=0
+0 1 12 piston sticky=1 facing=east extended=0
+2 1 12 piston sticky=1 facing=south extended=0
+2 1 14 piston sticky=0 facing=north extended=0
+1 2 0 piston_head sticky=0 facing=down short=0
+2 2 0 observer facing=down powered=0
+1 2 1 piston sticky=1 facing=up extended=1
+2 2 1 observer facing=down powered=0
+1 2 2 glass
+2 2 2 glass
+0 2 3 piston sticky=1 facing=south extended=0
+1 2 3 piston sticky=0 facing=north extended=0
+2 2 3 glass
+0 2 4 observer facing=south powered=0
+1 2 4 observer facing=east powered=0
+2 2 4 glass
+3 2 4 observer facing=north powered=0
+0 2 5 glass
+1 2 5 redstone_block
+2 2 5 glass
+3 2 5 piston sticky=1 facing=south extended=0
+0 2 6 glass
+1 2 6 glass
+2 2 6 piston sticky=0 facing=north extended=0
+3 2 6 observer facing=up powered=0
+0 2 7 observer facing=north powered=0
+1 2 7 observer facing=east powered=0
+2 2 7 glass
+3 2 7 glass
+0 2 8 sandstone
+1 2 8 sandstone
+2 2 8 piston sticky=1 facing=south extended=0
+3 2 8 note_block instrument=harp note=0 powered=0
+0 2 9 piston sticky=1 facing=south extended=0
+1 2 9 glass
+2 2 9 glass
+3 2 9 glass
+0 2 10 piston sticky=0 facing=north extended=0
+1 2 10 observer facing=east powered=0
+2 2 10 glass
+3 2 10 observer facing=south powered=0
+1 2 11 observer facing=east powered=0
+2 2 11 note_block instrument=harp note=0 powered=0
+3 2 11 observer facing=west powered=0
+1 2 12 piston sticky=1 facing=south extended=0
+2 2 12 piston sticky=1 facing=south extended=0
+3 2 12 piston sticky=1 facing=south extended=0
+1 2 14 piston sticky=0 facing=north extended=0
+2 2 14 piston sticky=0 facing=north extended=0
+3 2 14 piston sticky=0 facing=north extended=0
+1 3 0 piston sticky=0 facing=down extended=1
+2 3 0 sandstone
+1 3 1 piston_head sticky=1 facing=up short=0
+2 3 1 sandstone
+0 3 2 piston sticky=1 facing=down extended=0
+1 3 2 glass
+2 3 2 observer facing=north powered=0
+0 3 3 sandstone
+2 3 3 piston sticky=1 facing=south extended=0
+0 3 4 observer facing=south powered=0
+1 3 4 piston sticky=0 facing=north extended=0
+2 3 4 piston sticky=0 facing=north extended=0
+3 3 4 observer facing=east powered=0
+0 3 5 glass
+1 3 5 glass
+3 3 5 piston sticky=1 facing=down extended=0
+0 3 6 glass
+1 3 6 piston sticky=0 facing=east extended=0
+3 3 6 observer facing=east powered=0
+0 3 7 glass
+1 3 7 glass
+3 3 7 glass
+0 3 8 piston sticky=1 facing=south extended=0
+1 3 8 observer facing=down powered=0
+3 3 8 sandstone
+0 3 9 piston_head sticky=0 facing=north short=0
+1 3 9 observer facing=up powered=0
+3 3 9 observer facing=south powered=0
+0 3 10 piston sticky=0 facing=north extended=1
+1 3 10 observer facing=down powered=0
+2 3 10 piston sticky=1 facing=south extended=0
+3 3 10 glass
+1 3 11 piston sticky=0 facing=north extended=0
+3 3 11 glass
+1 3 12 piston sticky=1 facing=south extended=0
+2 3 12 piston sticky=1 facing=south extended=0
+3 3 12 piston sticky=1 facing=south extended=0
+2 3 13 redstone_block
+1 3 14 piston sticky=0 facing=north extended=0
+3 3 14 piston sticky=0 facing=north extended=0
+0 4 1 observer facing=west powered=0
+1 4 1 piston sticky=1 facing=south extended=0
+0 4 2 glass
+1 4 2 piston sticky=1 facing=south extended=0
+2 4 2 observer facing=east powered=0
+0 4 3 piston sticky=0 facing=north extended=0
+2 4 3 observer facing=east powered=0
+3 4 3 glass
+0 4 4 glass
+1 4 4 piston sticky=1 facing=south extended=0
+2 4 4 glass
+3 4 4 sandstone
+0 4 5 glass
+1 4 5 piston sticky=1 facing=south extended=0
+2 4 5 observer facing=east powered=0
+3 4 5 observer facing=south powered=0
+0 4 6 glass
+2 4 6 observer facing=east powered=0
+3 4 6 cobblestone_wall up=1 north=low east=none south=low west=low
+0 4 7 observer facing=north powered=0
+1 4 7 piston sticky=1 facing=south extended=0
+2 4 7 glass
+3 4 7 glass
+0 4 8 piston sticky=1 facing=south extended=0
+1 4 8 piston sticky=1 facing=south extended=1
+2 4 8 observer facing=west powered=0
+3 4 8 observer facing=north powered=0
+0 4 9 piston_head sticky=0 facing=north short=0
+1 4 9 piston_head sticky=1 facing=south short=0
+2 4 9 observer facing=north powered=0
+3 4 9 piston sticky=1 facing=south extended=0
+0 4 10 piston sticky=0 facing=north extended=1
+1 4 10 sandstone
+2 4 10 sandstone
+3 4 10 piston sticky=0 facing=north extended=0
+2 4 11 glass
+2 4 12 piston sticky=1 facing=south extended=0
+2 4 14 piston sticky=0 facing=north extended=0
+update 2 0 7
+update 3 3 6
+update 3 3 9
+update 2 4 2
+update 2 4 3
+update 2 4 5
+update 2 4 6
+update 2 4 9
+update 1 2 4
+update 1 2 7
+update 1 2 10
+update 3 2 4
+update 3 2 6
+update 2 1 10
+power 2 2 14 2
+power 2 3 4 2
+power 2 1 3 2
+power 3 3 5 2
+power 2 3 10 0
+power 1 3 11 1
+at 1 update 0 4 7
+at 2 update 0 3 4
+at 5 power 2 2 12 1
