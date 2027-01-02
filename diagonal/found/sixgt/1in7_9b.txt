@@ -1,0 +1,10 @@
+# flies [-1, 0, 0] in 7 gt from update [1, -1, 0], push limit 12
+0 -1 0 observer facing=down powered=0
+0 0 1 slime_block
+1 0 -1 slime_block
+1 0 0 piston sticky=0 facing=west extended=0
+-1 0 -1 piston sticky=1 facing=east extended=0
+1 -1 -1 slime_block
+1 0 1 redstone_block
+0 0 0 slime_block
+1 -1 0 piston sticky=1 facing=west extended=0

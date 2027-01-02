@@ -1,0 +1,15 @@
+# Engines that fly in any direction: along an axis, diagonal (1,1,0) or spatial diagonal (1,1,1).
+#   source ./env.sh; taskset -c 0-9 cargo build -j10 --release --manifest-path diagonal/Cargo.toml --target-dir target
+[package]
+name = "diagonal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+jsim = { path = "../jsim" }
+
+[profile.release]
+debug = 1
+
+[workspace]

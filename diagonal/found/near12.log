@@ -1,0 +1,64 @@
+bi13_slime +x+y+z (score 100): 3335 edits, 5562780 candidates
+  done in 50 s, found so far: 0
+bi13_slime +y+x+z (score 301): 3335 edits, 5562780 candidates
+  done in 51 s, found so far: 0
+bi13_slime -y+x+z (score 301): 3335 edits, 5562780 candidates
+  done in 50 s, found so far: 0
+bi13_slime +y+x-z (score 301): 3335 edits, 5562780 candidates
+  done in 53 s, found so far: 0
+bi13_slime -y+x-z (score 301): 3335 edits, 5562780 candidates
+  done in 53 s, found so far: 0
+bi13_slime +z+x+y (score 301): 3335 edits, 5562780 candidates
+  done in 42 s, found so far: 0
+bi13_slime -z+x+y (score 301): 3335 edits, 5562780 candidates
+  done in 41 s, found so far: 0
+bi13_slime +z+x-y (score 301): 3335 edits, 5562780 candidates
+  done in 42 s, found so far: 0
+fm2041_honey +x+y+z (score 0): 2907 edits, 4226778 candidates
+  done in 16 s, found so far: 0
+fm2041_honey -x+y+z (score 0): 2907 edits, 4226778 candidates
+  done in 15 s, found so far: 0
+fm2041_honey +x-y+z (score 0): 2907 edits, 4226778 candidates
+  done in 12 s, found so far: 0
+fm2041_honey -x-y+z (score 0): 2907 edits, 4226778 candidates
+  done in 12 s, found so far: 0
+fm2041_honey +x+y-z (score 0): 2907 edits, 4226778 candidates
+  done in 15 s, found so far: 0
+fm2041_honey -x+y-z (score 0): 2907 edits, 4226778 candidates
+  done in 15 s, found so far: 0
+fm2041_honey +x-y-z (score 0): 2907 edits, 4226778 candidates
+  done in 12 s, found so far: 0
+fm2041_honey -x-y-z (score 0): 2907 edits, 4226778 candidates
+  done in 12 s, found so far: 0
+uni_sticky +x+y+z (score 1300): 2821 edits, 3980431 candidates
+  done in 53 s, found so far: 0
+uni_sticky +x+y-z (score 1300): 2821 edits, 3980431 candidates
+  done in 52 s, found so far: 0
+uni_sticky +x-y+z (score 600): 2821 edits, 3980431 candidates
+  done in 53 s, found so far: 0
+uni_sticky -x-y+z (score 600): 2821 edits, 3980431 candidates
+  done in 53 s, found so far: 0
+uni_sticky +x-y-z (score 600): 2821 edits, 3980431 candidates
+  done in 53 s, found so far: 0
+uni_sticky -x-y-z (score 600): 2821 edits, 3980431 candidates
+  done in 52 s, found so far: 0
+uni_sticky +z+y+x (score 600): 2821 edits, 3980431 candidates
+  done in 51 s, found so far: 0
+uni_sticky -z+y+x (score 600): 2821 edits, 3980431 candidates
+  done in 53 s, found so far: 0
+fm2036_uni +x+y+z (score 1300): 2821 edits, 3980431 candidates
+  done in 36 s, found so far: 0
+fm2036_uni +x+y-z (score 1300): 2821 edits, 3980431 candidates
+  done in 36 s, found so far: 0
+fm2036_uni +x-y+z (score 600): 2821 edits, 3980431 candidates
+  done in 37 s, found so far: 0
+fm2036_uni -x-y+z (score 600): 2821 edits, 3980431 candidates
+  done in 37 s, found so far: 0
+fm2036_uni +x-y-z (score 600): 2821 edits, 3980431 candidates
+  done in 37 s, found so far: 0
+fm2036_uni -x-y-z (score 600): 2821 edits, 3980431 candidates
+  done in 37 s, found so far: 0
+fm2036_uni +z+y+x (score 600): 2821 edits, 3980431 candidates
+  done in 37 s, found so far: 0
+fm2036_uni -z+y+x (score 600): 2821 edits, 3980431 candidates
+  done in 36 s, found so far: 0

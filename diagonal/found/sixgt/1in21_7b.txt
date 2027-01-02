@@ -1,0 +1,8 @@
+# flies [-1, 0, 0] in 21 gt from update [-1, 14, -12], push limit 12
+-2 13 -12 piston sticky=1 facing=east extended=0
+-2 15 -12 redstone_block
+-2 14 -11 piston sticky=1 facing=north extended=0
+-2 14 -12 slime_block
+-1 14 -12 piston sticky=1 facing=west extended=0
+-1 13 -12 slime_block
+-2 13 -11 piston sticky=1 facing=down extended=0

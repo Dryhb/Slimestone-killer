@@ -1,0 +1,10 @@
+# flies [1, 0, 0] in 12 gt from update [33, 40, 4], push limit 12
+35 40 3 slime_block
+33 40 4 piston sticky=1 facing=west extended=0
+36 41 4 redstone_block
+33 39 4 piston sticky=1 facing=north extended=0
+34 40 4 piston sticky=0 facing=east extended=0
+35 40 4 slime_block
+30 40 4 piston sticky=0 facing=east extended=0
+32 41 4 redstone_block
+32 40 4 slime_block
