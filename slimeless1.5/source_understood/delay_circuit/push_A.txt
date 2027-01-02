@@ -1,0 +1,2 @@
+# input A: power A1 from behind
+poke -1 10 0 redstone_block

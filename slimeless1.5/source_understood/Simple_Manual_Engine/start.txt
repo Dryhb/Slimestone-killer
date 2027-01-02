@@ -1,0 +1,108 @@
+# from source/Simple_Manual_Engine.zip, as saved (may not be at rest). World coordinates. Stained glass is glass.
+# -30 5 -622: sandstone stands in for iron_block
+-31 5 -624 redstone_block
+-35 5 -623 piston facing=east extended=false
+-34 5 -623 piston_head facing=west type=sticky
+-33 5 -623 sticky_piston facing=west extended=true
+-32 5 -623 glass
+-31 5 -623 piston_head facing=north type=sticky
+-30 5 -623 glass
+-29 5 -623 glass
+-28 5 -623 redstone_block
+-34 5 -622 piston facing=east extended=false
+-33 5 -622 piston_head facing=west type=sticky
+-32 5 -622 sticky_piston facing=west extended=true
+-31 5 -622 sticky_piston facing=north extended=true
+-30 5 -622 sandstone
+-29 5 -622 piston facing=east extended=true
+-28 5 -622 piston_head facing=east type=normal
+-27 5 -622 glass
+-26 5 -622 redstone_block
+-30 5 -621 lever facing=south powered=true
+-34 6 -624 piston facing=east extended=false
+-33 6 -624 piston_head facing=west type=sticky
+-32 6 -624 sticky_piston facing=west extended=true
+-31 6 -624 sticky_piston facing=east extended=true
+-30 6 -624 piston_head facing=east type=sticky
+-29 6 -624 redstone_block
+-28 6 -624 glass
+-27 6 -624 glass
+-26 6 -624 redstone_block
+-25 6 -624 glass
+-24 6 -624 glass
+-23 6 -624 redstone_block
+-22 6 -624 glass
+-21 6 -624 glass
+-20 6 -624 redstone_block
+-32 6 -623 redstone_block
+-31 6 -623 sticky_piston facing=west extended=false
+-30 6 -623 sticky_piston facing=west extended=false
+-29 6 -623 piston_head facing=west type=sticky
+-28 6 -623 sticky_piston facing=west extended=true
+-27 6 -623 sticky_piston facing=west extended=false
+-26 6 -623 piston_head facing=west type=sticky
+-25 6 -623 sticky_piston facing=west extended=true
+-24 6 -623 sticky_piston facing=west extended=false
+-23 6 -623 piston_head facing=west type=sticky
+-22 6 -623 sticky_piston facing=west extended=true
+-21 6 -623 sticky_piston facing=west extended=false
+-20 6 -623 piston_head facing=west type=sticky
+-19 6 -623 sticky_piston facing=west extended=true
+-18 6 -623 sticky_piston facing=west extended=false
+-17 6 -623 piston_head facing=west type=sticky
+-16 6 -623 sticky_piston facing=west extended=true
+-34 6 -622 piston facing=east extended=false
+-33 6 -622 piston_head facing=west type=sticky
+-32 6 -622 sticky_piston facing=west extended=true
+-31 6 -622 glass
+-30 6 -622 glass
+-29 6 -622 glass
+-28 6 -622 glass
+-27 6 -622 piston facing=east extended=false
+-25 6 -622 redstone_block
+-24 6 -622 glass
+-23 6 -622 glass
+-22 6 -622 redstone_block
+-21 6 -622 glass
+-20 6 -622 glass
+-19 6 -622 redstone_block
+-18 6 -622 glass
+-17 6 -622 glass
+-16 6 -622 redstone_block
+-30 7 -624 piston facing=east extended=false
+-28 7 -624 sticky_piston facing=west extended=false
+-27 7 -624 glass
+-26 7 -624 sticky_piston facing=east extended=true
+-25 7 -624 piston_head facing=east type=sticky
+-24 7 -624 redstone_block
+-23 7 -624 glass
+-22 7 -624 glass
+-21 7 -624 redstone_block
+-20 7 -624 glass
+-19 7 -624 glass
+-18 7 -624 glass
+-17 7 -624 redstone_block
+-26 7 -623 piston facing=east extended=false
+-25 7 -623 piston_head facing=west type=sticky
+-24 7 -623 sticky_piston facing=west extended=true
+-23 7 -623 glass
+-22 7 -623 piston facing=east extended=false
+-20 7 -623 piston facing=east extended=false
+-18 7 -623 glass
+-17 7 -623 glass
+-16 7 -623 piston_head facing=down type=sticky
+-26 8 -624 piston facing=east extended=false
+-25 8 -624 piston_head facing=west type=sticky
+-24 8 -624 sticky_piston facing=west extended=true
+-23 8 -624 glass
+-22 8 -624 sticky_piston facing=east extended=false
+-21 8 -624 redstone_block
+-19 8 -624 glass
+-18 8 -624 redstone_block
+-17 8 -624 glass
+-16 8 -624 redstone_block
+-20 8 -623 piston facing=east extended=false
+-19 8 -623 piston_head facing=west type=sticky
+-18 8 -623 sticky_piston facing=west extended=true
+-17 8 -623 glass
+-16 8 -623 sticky_piston facing=down extended=true

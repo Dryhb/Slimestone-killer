@@ -1,0 +1,59 @@
+# from source/BACKWARDS_WIRE.png (top view, resting state). Column n is x = n - 1.
+# row A is z = 0, B is z = 1; y = 10
+5 10 0 piston facing=east extended=false
+6 10 0 piston_head facing=west type=sticky
+7 10 0 sticky_piston facing=west extended=true
+8 10 0 piston facing=east extended=false
+10 10 0 glass
+11 10 0 glass
+12 10 0 redstone_block
+13 10 0 glass
+14 10 0 glass
+15 10 0 glass
+16 10 0 redstone_block
+17 10 0 glass
+18 10 0 glass
+19 10 0 redstone_block
+20 10 0 piston facing=west extended=false
+23 10 0 piston facing=east extended=false
+24 10 0 piston_head facing=west type=sticky
+25 10 0 sticky_piston facing=west extended=true
+26 10 0 piston facing=east extended=false
+28 10 0 glass
+29 10 0 glass
+30 10 0 redstone_block
+31 10 0 glass
+32 10 0 glass
+33 10 0 glass
+34 10 0 redstone_block
+35 10 0 glass
+36 10 0 glass
+37 10 0 redstone_block
+38 10 0 piston facing=west extended=false
+0 10 1 piston facing=east extended=false
+1 10 1 glass
+2 10 1 glass
+3 10 1 glass
+4 10 1 glass
+5 10 1 glass
+6 10 1 glass
+7 10 1 redstone_block
+8 10 1 glass
+9 10 1 glass
+10 10 1 redstone_block
+11 10 1 piston facing=west extended=false
+14 10 1 piston facing=east extended=false
+15 10 1 piston_head facing=west type=sticky
+16 10 1 sticky_piston facing=west extended=true
+17 10 1 piston facing=east extended=false
+19 10 1 glass
+20 10 1 glass
+21 10 1 redstone_block
+22 10 1 glass
+23 10 1 glass
+24 10 1 glass
+25 10 1 redstone_block
+26 10 1 glass
+27 10 1 glass
+28 10 1 redstone_block
+29 10 1 piston facing=west extended=false

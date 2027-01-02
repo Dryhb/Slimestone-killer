@@ -1,0 +1,208 @@
+# from source/V1.5_18gtEngineStartTimings.schematic; y is 10 + the schematic's y
+# 4 12 4: wall sign, left out
+# sign: Place  redstone block ↓↓↓↓↓↓↓↓↓↓
+0 10 2 piston facing=south extended=false
+0 10 3 piston_head facing=north type=sticky
+0 10 4 sticky_piston facing=north extended=true
+1 10 4 piston facing=south extended=true
+0 10 5 glass
+1 10 5 piston_head facing=south type=normal
+0 10 6 redstone_block
+1 10 6 sticky_piston facing=north extended=false
+2 10 6 piston facing=south extended=true
+0 10 7 glass
+1 10 7 glass
+2 10 7 piston_head facing=south type=normal
+3 10 7 piston facing=south extended=false
+0 10 8 redstone_block
+1 10 8 piston facing=south extended=true
+2 10 8 sticky_piston facing=north extended=false
+3 10 8 piston_head facing=north type=sticky
+0 10 9 glass
+1 10 9 piston_head facing=south type=normal
+2 10 9 piston facing=west extended=false
+3 10 9 sticky_piston facing=north extended=true
+0 10 10 glass
+1 10 10 sticky_piston facing=up extended=true
+2 10 10 glass
+3 10 10 glass
+0 10 11 piston facing=south extended=false
+1 10 11 glass
+2 10 11 glass
+3 10 11 piston facing=south extended=false
+1 10 12 redstone_block
+2 10 12 redstone_block
+0 10 13 glass
+1 10 13 glass
+2 10 13 glass
+3 10 13 redstone_block
+0 10 14 redstone_block
+1 10 14 piston facing=south extended=true
+2 10 14 glass
+1 10 15 piston_head facing=south type=normal
+2 10 15 redstone_block
+2 10 16 glass
+2 10 17 glass
+2 10 18 glass
+2 10 19 redstone_block
+1 11 0 piston facing=south extended=false
+1 11 1 piston_head facing=north type=sticky
+2 11 1 piston facing=south extended=false
+1 11 2 sticky_piston facing=north extended=true
+1 11 3 glass
+2 11 3 sticky_piston facing=north extended=false
+1 11 4 redstone_block
+2 11 4 sticky_piston facing=west extended=false
+3 11 4 piston facing=south extended=false
+1 11 5 glass
+2 11 5 glass
+3 11 5 piston_head facing=north type=sticky
+4 11 5 piston facing=south extended=false
+1 11 6 glass
+2 11 6 glass
+3 11 6 sticky_piston facing=north extended=true
+4 11 6 glass
+1 11 7 piston facing=south extended=false
+2 11 7 glass
+3 11 7 piston facing=south extended=false
+4 11 7 glass
+2 11 8 glass
+3 11 8 piston_head facing=north type=sticky
+4 11 8 glass
+1 11 9 glass
+2 11 9 glass
+3 11 9 sticky_piston facing=north extended=true
+4 11 9 glass
+1 11 10 piston_head facing=up type=sticky
+2 11 10 redstone_block
+3 11 10 glass
+4 11 10 glass
+3 11 11 glass
+4 11 11 glass
+2 11 12 piston facing=south extended=false
+3 11 12 piston facing=south extended=false
+4 11 12 glass
+2 11 13 piston_head facing=north type=sticky
+3 11 13 redstone_block
+4 11 13 glass
+1 11 14 piston facing=south extended=false
+2 11 14 sticky_piston facing=north extended=true
+3 11 14 glass
+4 11 14 glass
+1 11 15 piston_head facing=north type=sticky
+2 11 15 glass
+3 11 15 glass
+4 11 15 glass
+1 11 16 sticky_piston facing=north extended=true
+2 11 16 redstone_block
+3 11 16 glass
+2 11 17 glass
+3 11 17 piston_head facing=west type=normal
+4 11 17 piston facing=west extended=true
+2 11 18 sticky_piston facing=south extended=false
+3 11 18 glass
+2 11 19 redstone_block
+3 11 19 glass
+3 11 20 piston facing=north extended=false
+2 12 1 piston facing=south extended=false
+1 12 2 redstone_block
+1 12 3 piston_head facing=north type=sticky
+2 12 3 sticky_piston facing=north extended=false
+0 12 4 piston facing=south extended=false
+1 12 4 sticky_piston facing=north extended=true
+2 12 4 piston facing=south extended=false
+3 12 4 piston facing=south extended=false
+0 12 5 sticky_piston facing=north extended=false
+1 12 5 piston_head facing=north type=sticky
+3 12 5 piston_head facing=north type=sticky
+0 12 6 glass
+1 12 6 sticky_piston facing=north extended=true
+2 12 6 redstone_block
+3 12 6 sticky_piston facing=north extended=true
+0 12 7 glass
+1 12 7 sticky_piston facing=north extended=false
+2 12 7 glass
+3 12 7 piston facing=south extended=false
+0 12 8 glass
+1 12 8 sticky_piston facing=north extended=false
+2 12 8 redstone_block
+0 12 9 glass
+1 12 9 piston_head facing=north type=sticky
+2 12 9 glass
+3 12 9 redstone_block
+0 12 10 glass
+1 12 10 sticky_piston facing=north extended=true
+2 12 10 glass
+3 12 10 glass
+0 12 11 glass
+1 12 11 piston facing=south extended=true
+2 12 11 glass
+3 12 11 glass
+0 12 12 glass
+1 12 12 piston_head facing=south type=normal
+2 12 12 redstone_block
+3 12 12 glass
+0 12 13 glass
+1 12 13 sticky_piston facing=north extended=false
+2 12 13 redstone_block
+3 12 13 glass
+0 12 14 glass
+1 12 14 glass
+2 12 14 glass
+3 12 14 piston facing=up extended=false
+0 12 15 redstone_block
+1 12 15 glass
+2 12 15 redstone_block
+3 12 15 sticky_piston facing=north extended=false
+4 12 15 piston facing=south extended=true
+1 12 16 glass
+2 12 16 piston facing=north extended=false
+4 12 16 piston_head facing=south type=normal
+1 12 17 sticky_piston facing=east extended=false
+2 12 17 glass
+3 12 17 piston_head facing=west type=sticky
+4 12 17 sticky_piston facing=west extended=true
+1 13 1 piston facing=south extended=false
+1 13 3 sticky_piston facing=north extended=false
+1 13 4 glass
+3 13 4 piston facing=south extended=false
+1 13 5 piston facing=south extended=false
+3 13 5 piston_head facing=north type=sticky
+0 13 6 piston facing=south extended=false
+1 13 6 redstone_block
+2 13 6 redstone_block
+3 13 6 sticky_piston facing=north extended=true
+0 13 7 sticky_piston facing=north extended=false
+1 13 7 glass
+2 13 7 sticky_piston facing=north extended=false
+3 13 7 glass
+0 13 8 glass
+1 13 8 glass
+2 13 8 piston_head facing=north type=sticky
+3 13 8 glass
+0 13 9 glass
+1 13 9 redstone_block
+2 13 9 sticky_piston facing=north extended=true
+3 13 9 piston facing=south extended=true
+0 13 10 glass
+1 13 10 piston_head facing=north type=sticky
+2 13 10 sticky_piston facing=north extended=false
+3 13 10 piston_head facing=south type=normal
+0 13 11 redstone_block
+1 13 11 sticky_piston facing=north extended=true
+2 13 11 piston_head facing=north type=sticky
+3 13 11 redstone_block
+0 13 12 glass
+1 13 12 glass
+2 13 12 sticky_piston facing=north extended=true
+0 13 13 redstone_block
+1 13 13 piston facing=south extended=false
+2 13 13 sticky_piston facing=north extended=false
+0 13 14 glass
+1 13 14 glass
+2 13 14 piston_head facing=north type=sticky
+0 13 15 sticky_piston facing=east extended=true
+1 13 15 piston_head facing=east type=sticky
+2 13 15 sticky_piston facing=north extended=true
+0 13 16 glass
+0 13 17 redstone_block

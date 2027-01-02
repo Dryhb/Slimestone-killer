@@ -1,0 +1,3 @@
+# push B first; A is blocked until B has moved the redstone under A9
+poke -1 10 1 redstone_block
+at 12 poke -1 10 0 redstone_block

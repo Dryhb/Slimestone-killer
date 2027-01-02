@@ -1,0 +1,23 @@
+# from source/2 Way Infinitely Expendable Piston Bridge.png (top view, resting state). Column n is x = n - 1.
+# row A is z = 0, B is z = 1; y = 10
+0 10 0 piston facing=east extended=false
+1 10 0 glass
+2 10 0 glass
+3 10 0 redstone_block
+4 10 0 glass
+5 10 0 glass
+6 10 0 piston facing=east extended=false
+7 10 0 piston_head facing=west type=normal
+8 10 0 piston facing=west extended=true
+9 10 0 glass
+11 10 0 piston facing=west extended=false
+0 10 1 piston facing=east extended=false
+1 10 1 glass
+2 10 1 piston facing=east extended=false
+4 10 1 piston facing=west extended=false
+5 10 1 glass
+6 10 1 redstone_block
+7 10 1 glass
+8 10 1 redstone_block
+9 10 1 glass
+11 10 1 piston facing=west extended=false

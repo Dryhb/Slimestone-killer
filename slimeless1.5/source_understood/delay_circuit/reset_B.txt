@@ -1,0 +1,5 @@
+# later reset: power B1 from behind (A released first)
+poke -1 10 0 redstone_block
+at 10 poke -1 10 0 air
+at 100 poke -1 10 1 redstone_block
+at 110 poke -1 10 1 air

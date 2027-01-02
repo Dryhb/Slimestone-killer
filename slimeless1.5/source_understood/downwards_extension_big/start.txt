@@ -1,0 +1,73 @@
+# from source/Downwards Extension.png (side view, resting state). Column n is x = n - 1.
+# row A is y = 20, each row below is one less; z = 0
+29 13 0 piston_head facing=down type=sticky
+23 14 0 piston_head facing=down type=sticky
+24 14 0 piston facing=east extended=true
+25 14 0 piston_head facing=east type=normal
+26 14 0 sticky_piston facing=west extended=false
+27 14 0 glass
+28 14 0 glass
+29 14 0 sticky_piston facing=down extended=true
+17 15 0 piston_head facing=down type=sticky
+18 15 0 piston facing=east extended=true
+19 15 0 piston_head facing=east type=normal
+20 15 0 sticky_piston facing=west extended=false
+21 15 0 glass
+22 15 0 glass
+23 15 0 sticky_piston facing=down extended=true
+24 15 0 glass
+25 15 0 glass
+26 15 0 redstone_block
+27 15 0 glass
+28 15 0 glass
+29 15 0 glass
+30 15 0 redstone_block
+11 16 0 piston_head facing=down type=sticky
+12 16 0 piston facing=east extended=true
+13 16 0 piston_head facing=east type=normal
+14 16 0 sticky_piston facing=west extended=false
+15 16 0 glass
+16 16 0 glass
+17 16 0 sticky_piston facing=down extended=true
+18 16 0 glass
+19 16 0 glass
+20 16 0 redstone_block
+21 16 0 glass
+22 16 0 glass
+23 16 0 glass
+24 16 0 redstone_block
+5 17 0 piston_head facing=down type=sticky
+6 17 0 piston facing=east extended=true
+7 17 0 piston_head facing=east type=normal
+8 17 0 sticky_piston facing=west extended=false
+9 17 0 glass
+10 17 0 glass
+11 17 0 sticky_piston facing=down extended=true
+12 17 0 glass
+13 17 0 glass
+14 17 0 redstone_block
+15 17 0 glass
+16 17 0 glass
+17 17 0 glass
+18 17 0 redstone_block
+0 18 0 piston facing=east extended=true
+1 18 0 piston_head facing=east type=normal
+2 18 0 sticky_piston facing=west extended=false
+3 18 0 glass
+4 18 0 glass
+5 18 0 sticky_piston facing=down extended=true
+6 18 0 glass
+7 18 0 glass
+8 18 0 redstone_block
+9 18 0 glass
+10 18 0 glass
+11 18 0 glass
+12 18 0 redstone_block
+0 19 0 glass
+1 19 0 glass
+2 19 0 redstone_block
+3 19 0 glass
+4 19 0 glass
+5 19 0 glass
+6 19 0 redstone_block
+0 20 0 redstone_block

@@ -1,0 +1,152 @@
+# Every stroke of one period of the 18gt engine, in the order it happens inside each beat.
+# beat = gt in the period | line = blocks pushed, nearest first (g glass, R redstone, P piston, S sticky)
+# power = redstone blocks that power it (side / qc) | set off by = the stroke or landing whose update fired it
+# slack = gt to spare below 18 (0 = on the clock, - = on no loop)
+# 174 piston events fire in the period, 146 do something
+beat | piston | pos | way | action | line | pulls | power | set off by | slack
+1 | sticky | (0,13,7) | north | push |  |  | (1,13,7) side | landing of rsb at (1,13,7) | 3
+1 | sticky | (2,13,15) | north | push |  |  | (2,12,15) side | landing of rsb at (2,12,15) | 0
+1 | sticky | (3,12,6) | north | push |  |  | (2,12,6) side (2,13,6) qc | landing of rsb at (2,12,6) | 6
+1 | plain | (1,10,8) | south | push | SgRgP |  | (0,10,8) side | landing of piston at (1,10,8) | 3
+1 | plain | (1,11,7) | south | push | gS |  | (1,13,7) qc | landing of glass at (1,10,7) | 3
+1 | sticky | (1,12,7) | north | push |  |  | (1,13,7) side | push of (1,11,7) | 3
+1 | sticky | (3,12,15) | north | push | PggggR |  | (2,12,15) side | landing of piston at (3,12,14) | 0
+1 | plain | (1,12,11) | south | push | SgggS |  | (1,13,10) qc (0,13,11) qc | landing of piston at (1,12,11) | 6
+1 | sticky | (1,13,11) | north | push | RggR |  | (0,13,11) side | push of (1,12,11) | 3
+1 | sticky | (2,13,11) | north | push |  |  | (3,13,11) side | push of (1,13,11) | 12
+1 | sticky | (3,13,6) | north | push |  |  | (2,13,6) side | push of (3,12,6) | 3
+1 | plain | (2,10,6) | south | push | SPggRggRgggR |  | (2,12,6) qc | landing of piston at (2,10,6) | 0
+1 | sticky | (1,12,4) | north | push |  |  | (1,11,4) side | landing of sticky at (1,12,4) | 3
+1 | sticky | (3,11,6) | north | push |  |  | (2,12,6) qc | push of (3,12,6) | 0
+1 | plain | (0,10,11) | south | retract |  |  |  | push of (1,10,8) | 3
+1 | sticky | (3,11,9) | north | retract |  | P |  | push of (3,12,15) | 9
+1 | plain | (3,13,9) | south | retract |  |  |  | push of (3,12,15) | 6
+1 | plain | (2,12,16) | north | push | RgRRgggRgR |  | (2,11,16) side | push of (1,12,11) | 0
+1 | plain | (1,11,14) | south | retract |  |  |  | push of (1,12,11) | 6
+1 | sticky | (0,13,7) | north | retract |  | P |  | push of (1,13,11) | 9
+1 | sticky | (1,12,7) | north | retract |  | S |  | push of (1,13,11) | 9
+1 | sticky | (2,11,18) | south | retract |  | R |  | push of (2,10,6) | 3
+1 | plain | (3,10,11) | south | retract |  |  |  | push of (2,10,6) | 6
+1 | sticky | (3,10,9) | north | retract |  | P |  | push of (2,10,6) | 12
+1 | sticky | (2,11,14) | north | retract |  | P |  | push of (2,12,16) | 3
+1 | sticky | (3,12,15) | north | retract |  |  |  | push of (2,12,16) | 6
+1 | sticky | (2,13,15) | north | retract |  | S |  | push of (2,12,16) | 3
+1 | sticky | (1,11,16) | north | push |  |  | (2,11,16) side | retraction of (1,11,14) | 6
+1 | plain | (1,11,7) | south | retract |  |  |  | retraction of (1,12,7) | 3
+1 | plain | (3,11,20) | north | retract |  |  |  | retraction of (2,11,18) | 6
+1 | plain | (3,12,13) | up | push |  |  | (3,11,13) side | retraction of (3,12,15) | 6
+4 | plain | (1,10,14) | south | push |  |  | (0,10,14) side | landing of piston at (1,10,14) | 12
+4 | sticky | (1,10,10) | up | push | S |  | (2,11,10) qc | landing of sticky at (1,11,10) | 6
+4 | sticky | (1,12,17) | east | push | g |  | (0,13,17) qc | landing of sticky at (1,12,17) | 6
+4 | sticky | (2,13,9) | north | push |  |  | (1,13,9) side | landing of rsb at (1,13,9) | 9
+4 | plain | (2,10,6) | south | retract |  |  |  | landing of head at (2,10,7) | 12
+4 | sticky | (3,11,6) | north | retract |  | P |  | landing of head at (3,11,5) | 3
+4 | plain | (3,11,8) | south | push | SggPRggggg |  | (3,12,8) side | landing of piston at (3,11,8) | 3
+4 | sticky | (2,13,7) | north | push | R |  | (2,12,7) side | landing of rsb at (2,12,7) | 0
+4 | sticky | (1,12,6) | north | push |  |  | (1,13,6) side | landing of sticky at (1,12,6) | 9
+4 | plain | (3,10,8) | south | push | SgP |  | (3,12,8) qc | push of (3,11,8) | 6
+4 | plain | (2,11,13) | south | push | SgRgSR |  | (2,12,12) qc (2,12,14) qc | push of (3,11,8) | 3
+4 | sticky | (2,13,14) | north | push |  |  | (2,12,14) side | landing of sticky at (2,13,14) | 3
+4 | plain | (1,11,7) | south | push |  |  | (2,12,7) qc | landing of piston at (1,11,7) | 3
+4 | sticky | (2,11,4) | west | push | R |  | (2,12,5) qc | retraction of (3,11,6) | 0
+4 | plain | (3,12,13) | up | retract |  |  |  | push of (3,11,8) | 3
+4 | sticky | (3,13,6) | north | retract |  | P |  | push of (2,13,7) | 3
+4 | sticky | (1,11,16) | north | retract |  | P |  | push of (2,11,13) | 9
+4 | plain | (2,12,16) | north | retract |  |  |  | push of (2,11,13) | 3
+4 | plain | (1,10,4) | south | retract |  |  |  | push of (2,11,4) | 3
+4 | sticky | (1,12,4) | north | retract |  | R |  | push of (2,11,4) | 3
+4 | sticky | (3,12,6) | north | retract |  | P |  | retraction of (3,13,6) | 3
+4 | sticky | (0,10,4) | north | retract |  | P |  | retraction of (1,10,4) | 0
+4 | sticky | (1,10,6) | north | push |  |  | (0,10,6) side | retraction of (1,10,4) | 3
+4 | sticky | (1,11,2) | north | retract |  | P |  | retraction of (1,12,4) | 3
+7 | sticky | (1,12,10) | north | push |  |  | (1,13,9) qc | landing of sticky at (1,12,10) | 6
+7 | plain | (3,11,5) | south | push | S |  | (2,12,5) qc | landing of piston at (3,11,5) | 3
+7 | plain | (3,11,13) | south | push | RgggggP |  | (3,10,13) side | landing of piston at (3,11,13) | 9
+7 | plain | (3,10,12) | south | push | R |  | (2,10,12) side | landing of piston at (3,10,12) | 12
+7 | sticky | (2,11,19) | south | push | R |  | (2,10,19) side | push of (3,11,13) | 9
+7 | plain | (0,12,4) | south | push | SgggggggggR |  | (0,11,4) side | landing of rsb at (0,11,4) | 0
+7 | plain | (3,13,5) | south | push | SggP |  | (2,13,5) side | landing of piston at (3,13,5) | 3
+7 | plain | (2,12,4) | south | push | RgRgggRRgR |  | (2,13,5) qc | landing of sticky at (1,12,4) | 0
+7 | sticky | (2,12,3) | north | push |  |  | (1,12,3) side | push of (2,12,4) | 3
+7 | sticky | (1,13,3) | north | push |  |  | (1,12,3) side | landing of rsb at (1,12,3) | 3
+7 | plain | (3,12,5) | south | push | SPRggggP |  | (2,13,5) qc | push of (3,11,5) | 3
+7 | plain | (0,10,3) | south | push | SgRgRggP |  | (0,11,4) qc | landing of piston at (0,10,3) | 0
+7 | sticky | (1,11,2) | north | push | P |  | (1,12,3) qc | landing of piston at (1,11,1) | 3
+7 | plain | (3,11,13) | south | retract |  |  |  | push of (3,10,12) | 12
+7 | sticky | (0,13,15) | east | retract |  | S |  | push of (0,12,4) | 3
+7 | plain | (2,11,13) | south | retract |  |  |  | push of (2,12,4) | 12
+7 | sticky | (2,13,14) | north | retract |  | S |  | push of (2,12,4) | 6
+7 | sticky | (2,13,7) | north | retract |  | R |  | push of (2,12,4) | 3
+7 | sticky | (2,11,4) | west | retract |  | R |  | push of (2,12,4) | 0
+7 | sticky | (2,11,3) | north | push |  |  | (1,12,3) qc | push of (2,12,3) | 3
+7 | plain | (3,11,8) | south | retract |  |  |  | push of (3,12,5) | 9
+7 | plain | (3,11,5) | south | retract |  |  |  | push of (3,12,5) | 12
+7 | plain | (1,10,8) | south | retract |  |  |  | push of (0,10,3) | 9
+7 | sticky | (1,10,6) | north | retract |  | P |  | push of (0,10,3) | 9
+7 | sticky | (2,11,15) | north | push |  |  | (2,10,15) side | retraction of (2,11,13) | 12
+7 | plain | (3,13,5) | south | retract |  |  |  | retraction of (2,13,7) | 12
+7 | plain | (2,12,4) | south | retract |  |  |  | retraction of (2,11,4) | 3
+7 | plain | (0,12,4) | south | retract |  |  |  | retraction of (2,11,4) | 9
+7 | plain | (3,10,8) | south | retract |  |  |  | retraction of (3,11,8) | 9
+7 | sticky | (3,11,10) | north | push |  |  | (2,11,10) side | retraction of (3,11,8) | 9
+7 | plain | (3,12,5) | south | retract |  |  |  | retraction of (3,11,5) | 12
+7 | plain | (1,11,7) | south | retract |  |  |  | retraction of (1,10,8) | 6
+7 | plain | (2,10,9) | west | push |  |  | (2,11,10) qc | retraction of (1,10,8) | 9
+7 | sticky | (3,10,10) | north | push |  |  | (2,11,10) qc | retraction of (3,10,8) | 9
+10 | plain | (3,11,21) | north | push | gggggR |  | (2,11,21) side | landing of rsb at (2,11,21) | 9
+10 | sticky | (0,12,6) | north | push |  |  | (1,13,6) qc | landing of sticky at (0,12,6) | 6
+10 | plain | (3,12,8) | south | push | RggggPS |  | (2,12,8) side | landing of piston at (3,12,8) | 3
+10 | plain | (0,10,12) | south | push | gR |  | (1,10,12) side | landing of piston at (0,10,12) | 9
+10 | plain | (0,10,3) | south | retract |  |  |  | landing of head at (0,10,4) | 12
+10 | sticky | (2,13,13) | north | push |  |  | (2,12,13) side | landing of sticky at (2,13,13) | 6
+10 | plain | (1,13,13) | south | push | gS |  | (0,13,13) side | push of (2,13,13) | 3
+10 | sticky | (1,12,4) | north | push | R |  | (1,11,4) side | landing of rsb at (1,11,4) | 0
+10 | sticky | (2,10,8) | north | push |  |  | (2,12,8) qc | landing of piston at (1,10,8) | 6
+10 | plain | (0,13,6) | south | push | SgggRgRgSgR |  | (1,13,6) side | push of (0,12,6) | 3
+10 | plain | (1,10,14) | south | retract |  |  |  | push of (0,10,12) | 9
+10 | sticky | (2,12,3) | north | retract |  | P |  | push of (1,12,4) | 0
+10 | sticky | (1,13,3) | north | retract |  | P |  | push of (1,12,4) | 3
+10 | plain | (1,13,13) | south | retract |  |  |  | push of (0,13,6) | 6
+10 | sticky | (1,13,11) | north | retract |  | R |  | push of (0,13,6) | 3
+10 | plain | (1,11,15) | south | push | S |  | (2,12,15) qc | retraction of (1,10,14) | 6
+10 | sticky | (2,11,3) | north | retract |  | P |  | retraction of (2,12,3) | 3
+10 | plain | (1,12,11) | south | retract |  |  |  | retraction of (1,13,11) | 6
+10 | sticky | (2,13,9) | north | retract |  | S |  | retraction of (1,13,11) | 3
+10 | sticky | (1,12,10) | north | retract |  | S |  | retraction of (1,13,11) | 6
+10 | sticky | (1,11,2) | north | retract |  | P |  | retraction of (2,11,3) | 3
+10 | sticky | (1,12,13) | north | push |  |  | (2,12,13) side | retraction of (1,12,11) | 6
+13 | plain | (3,12,15) | up | push |  |  | (2,12,15) side | landing of piston at (3,12,15) | 3
+13 | plain | (3,13,10) | south | push | R |  | (3,12,10) side | landing of rsb at (3,12,10) | 6
+13 | sticky | (0,13,16) | east | push | S |  | (0,12,16) side | landing of sticky at (0,13,16) | 3
+13 | plain | (2,12,2) | south | push | SP |  | (1,12,2) side | landing of piston at (2,12,2) | 0
+13 | plain | (1,13,2) | south | push | SgPRgg |  | (1,12,2) side | landing of piston at (1,13,2) | 3
+13 | sticky | (1,12,17) | east | retract |  | g |  | landing of sticky at (1,11,17) | 3
+13 | plain | (2,11,2) | south | push | SSgggggR |  | (1,12,2) qc | push of (2,12,2) | 3
+13 | sticky | (2,13,8) | north | push |  |  | (2,12,8) side | push of (1,13,2) | 3
+13 | sticky | (1,12,9) | north | push |  |  | (1,13,10) qc | landing of sticky at (1,12,9) | 6
+13 | plain | (1,11,1) | south | push | SgRggP |  | (1,12,2) qc | landing of piston at (1,11,1) | 3
+13 | sticky | (2,13,11) | north | retract |  | S |  | push of (3,13,10) | 12
+13 | plain | (0,13,6) | south | retract |  |  |  | push of (1,13,2) | 9
+13 | sticky | (1,10,10) | up | retract |  | S |  | push of (2,11,2) | 6
+13 | plain | (2,10,9) | west | retract |  |  |  | push of (2,11,2) | 3
+13 | sticky | (1,12,4) | north | retract |  | R |  | push of (1,11,1) | 3
+13 | sticky | (0,12,6) | north | retract |  | P |  | retraction of (0,13,6) | 9
+13 | plain | (2,12,2) | south | retract |  |  |  | retraction of (1,12,4) | 12
+13 | plain | (1,13,2) | south | retract |  |  |  | retraction of (1,12,4) | 12
+13 | plain | (2,11,2) | south | retract |  |  |  | retraction of (2,12,2) | 12
+16 | plain | (1,13,6) | south | push | RggRSgP |  | (2,13,6) side | landing of piston at (1,13,6) | 3
+16 | plain | (2,12,5) | south | push | RgRgggRRgRPg |  | (2,13,6) qc | landing of sticky at (2,11,5) | 0
+16 | plain | (1,10,5) | south | push | SgP |  | (1,11,5) side | landing of rsb at (1,11,5) | 3
+16 | plain | (1,11,1) | south | retract |  |  |  | landing of head at (1,11,2) | 6
+16 | sticky | (1,12,9) | north | retract |  | S |  | push of (1,13,6) | 3
+16 | plain | (3,12,15) | up | retract |  |  |  | push of (2,12,5) | 0
+16 | sticky | (1,12,13) | north | retract |  | P |  | push of (2,12,5) | 6
+16 | sticky | (2,13,13) | north | retract |  | S |  | push of (2,12,5) | 12
+16 | plain | (3,12,8) | south | retract |  |  |  | push of (2,12,5) | 3
+16 | sticky | (2,13,8) | north | retract |  | R |  | push of (2,12,5) | 3
+16 | sticky | (2,10,8) | north | retract |  | P |  | push of (1,10,5) | 0
+16 | sticky | (0,10,5) | north | push |  |  | (1,11,5) qc | push of (1,10,5) | 6
+16 | sticky | (1,11,3) | north | push |  |  | (1,12,3) side | retraction of (1,11,1) | 6
+16 | plain | (1,13,6) | south | retract |  |  |  | retraction of (2,13,8) | 6
+16 | sticky | (1,12,6) | north | retract |  | S |  | retraction of (1,13,6) | 3
+16 | plain | (2,12,5) | south | retract |  |  |  | retraction of (1,12,6) | 3

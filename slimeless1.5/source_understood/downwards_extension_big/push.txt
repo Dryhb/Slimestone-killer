@@ -1,0 +1,8 @@
+# inferred, not in the image: a piston at (-1,20) pushes the A1 redstone away, C1 gets an update, then a piston pushes row B
+poke -2 20 0 redstone_block
+poke -1 20 0 piston facing=east
+update -1 20 0
+at 12 update 0 18 0
+at 24 poke -2 19 0 redstone_block
+at 24 poke -1 19 0 piston facing=east
+at 24 update -1 19 0

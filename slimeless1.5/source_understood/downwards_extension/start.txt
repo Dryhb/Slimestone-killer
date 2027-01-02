@@ -1,0 +1,75 @@
+# from source/downwards_extension.schematic; y is 10 + the schematic's y
+# 0 10 4: sandstone stands in for iron_block
+# 1 11 4: sandstone stands in for iron_block
+# 0 12 4: sandstone stands in for iron_block
+# 0 12 6: sandstone stands in for iron_block
+# 0 12 10: sandstone stands in for iron_block
+# 1 13 10: sandstone stands in for iron_block
+# 0 14 10: sandstone stands in for iron_block
+# 0 14 12: sandstone stands in for iron_block
+# 0 14 16: sandstone stands in for iron_block
+# 1 15 16: sandstone stands in for iron_block
+# 0 16 16: sandstone stands in for iron_block
+# 0 16 18: sandstone stands in for iron_block
+0 10 1 redstone_block
+0 10 2 piston_head facing=north type=sticky
+0 10 3 sticky_piston facing=north extended=true
+0 10 4 sandstone
+0 10 5 sticky_piston facing=south extended=false
+0 10 6 piston_head facing=north type=normal
+0 10 7 piston facing=north extended=true
+0 11 3 piston_head facing=west type=normal
+1 11 3 piston facing=west extended=true
+1 11 4 sandstone
+0 11 5 sticky_piston facing=south extended=false
+1 11 5 sticky_piston facing=south extended=false
+0 11 6 piston_head facing=north type=normal
+1 11 6 piston_head facing=north type=normal
+0 11 7 piston facing=north extended=true
+1 11 7 piston facing=north extended=true
+0 12 3 redstone_block
+0 12 4 sandstone
+0 12 5 redstone_block
+0 12 6 sandstone
+0 12 7 redstone_block
+0 12 8 piston_head facing=north type=sticky
+0 12 9 sticky_piston facing=north extended=true
+0 12 10 sandstone
+0 12 11 sticky_piston facing=south extended=false
+0 12 12 piston_head facing=north type=normal
+0 12 13 piston facing=north extended=true
+0 13 9 piston_head facing=west type=normal
+1 13 9 piston facing=west extended=true
+1 13 10 sandstone
+0 13 11 sticky_piston facing=south extended=false
+1 13 11 sticky_piston facing=south extended=false
+0 13 12 piston_head facing=north type=normal
+1 13 12 piston_head facing=north type=normal
+0 13 13 piston facing=north extended=true
+1 13 13 piston facing=north extended=true
+0 14 9 redstone_block
+0 14 10 sandstone
+0 14 11 redstone_block
+0 14 12 sandstone
+0 14 13 redstone_block
+0 14 14 piston_head facing=north type=sticky
+0 14 15 sticky_piston facing=north extended=true
+0 14 16 sandstone
+0 14 17 sticky_piston facing=south extended=true
+0 14 18 piston_head facing=south type=sticky
+0 14 19 piston facing=north extended=false
+0 15 15 piston_head facing=west type=normal
+1 15 15 piston facing=west extended=true
+1 15 16 sandstone
+0 15 17 sticky_piston facing=south extended=true
+1 15 17 sticky_piston facing=south extended=true
+0 15 18 piston_head facing=south type=sticky
+1 15 18 piston_head facing=south type=sticky
+0 15 19 piston facing=north extended=false
+1 15 19 piston facing=north extended=false
+0 16 15 redstone_block
+0 16 16 sandstone
+0 16 17 redstone_block
+0 16 18 sandstone
+0 16 20 redstone_block
+0 16 21 sticky_piston facing=north extended=false

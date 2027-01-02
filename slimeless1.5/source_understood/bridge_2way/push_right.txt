@@ -1,0 +1,9 @@
+# the drawn state is the LEFT position, so: push left, release, then push from the right (B12, then A12), release
+poke -1 10 1 redstone_block
+at 12 poke -1 10 0 redstone_block
+at 30 poke -1 10 0 air
+at 30 poke -1 10 1 air
+at 40 poke 12 10 1 redstone_block
+at 52 poke 12 10 0 redstone_block
+at 70 poke 12 10 0 air
+at 70 poke 12 10 1 air

@@ -1,0 +1,2 @@
+# the sign: Place redstone block, arrows down (cell below the sign)
+poke 4 11 4 redstone_block

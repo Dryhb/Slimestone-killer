@@ -1,0 +1,2 @@
+# from the RIGHT end: power the last piston of row A from behind
+poke 39 10 0 redstone_block

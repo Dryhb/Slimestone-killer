@@ -1,0 +1,33 @@
+# from source/Downwards Extension2.png (side view, resting state). Column n is x = n - 1.
+# row A is y = 20, each row below is one less; z = 0
+# glass at A3 is not in the image: added (your suggestion), without it nothing cascades
+10 15 0 piston facing=east extended=true
+11 15 0 piston_head facing=east type=normal
+12 15 0 sticky_piston facing=west extended=false
+13 15 0 glass
+14 15 0 redstone_block
+8 16 0 piston facing=east extended=true
+9 16 0 piston_head facing=east type=normal
+10 16 0 sticky_piston facing=west extended=false
+11 16 0 glass
+12 16 0 redstone_block
+6 17 0 piston facing=east extended=true
+7 17 0 piston_head facing=east type=normal
+8 17 0 sticky_piston facing=west extended=false
+9 17 0 glass
+10 17 0 redstone_block
+4 18 0 piston facing=east extended=true
+5 18 0 piston_head facing=east type=normal
+6 18 0 sticky_piston facing=west extended=false
+7 18 0 glass
+8 18 0 redstone_block
+2 19 0 piston facing=east extended=false
+3 19 0 piston_head facing=west type=sticky
+4 19 0 sticky_piston facing=west extended=true
+5 19 0 glass
+6 19 0 redstone_block
+0 20 0 sticky_piston facing=east extended=false
+1 20 0 redstone_block
+2 20 0 glass
+3 20 0 glass
+4 20 0 redstone_block

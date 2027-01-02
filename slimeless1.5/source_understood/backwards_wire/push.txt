@@ -1,0 +1,2 @@
+# from the left, as first understood: stops after the first step
+poke -1 10 1 redstone_block

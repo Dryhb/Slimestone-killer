@@ -1,0 +1,3 @@
+# the lever was saved on: off, then on again
+use -30 5 -621
+at 20 use -30 5 -621
