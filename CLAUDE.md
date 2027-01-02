@@ -4,8 +4,8 @@ Flying machine builder for Minecraft Java 26.3. What it is, how to build it and 
 
 ## Rules
 
-- **The project is halted** (2026-12-28). Start no searches or long simulations unless the user asks. Building, tests and flying a few machines for a task are fine.
-- **At most 10 CPU cores in total:** `taskset -c 0-9`, `cargo build -j10`, at most 10 jobs over everything that runs.
+- **The project is halted** (speed goal 2026-12-28, work on missing speeds 2027-01-01). Start no searches or long simulations unless the user asks. Building, tests and flying a few machines for a task are fine.
+- **At most 8 CPU cores in total:** `taskset -c 0-7`, `cargo build -j8`, at most 8 jobs over everything that runs.
 - **You may not be alone.** Another AI (Gemini) also works in this folder. Run `git status` before you edit, and do not revert or commit changes that are not yours.
   Commit only when the user asks.
 - **Folders outside this one are read only** (`../BedrockSimu`, `../Lean-MineCraft-Model`, `../fmdb`).
@@ -17,7 +17,8 @@ Flying machine builder for Minecraft Java 26.3. What it is, how to build it and 
 
 1. [docs/README.md](docs/README.md): state and next steps. [docs/IDEAS.md](docs/IDEAS.md): every idea and what became of it. Read it before you try one.
 2. [PROGRESS.md](PROGRESS.md): the model's rules ("Rules in short") and the traps ("Tricky things"). The module comment of `tools/src/construct/physics.rs` has the reasons.
-3. [docs/CHAINS.md](docs/CHAINS.md) and [docs/RING.md](docs/RING.md): the two lines of attack on push limit 12.
+3. [speeds/README.md](speeds/README.md): the search for missing speeds (newest work).
+4. [docs/CHAINS.md](docs/CHAINS.md) and [docs/RING.md](docs/RING.md): the two lines of attack on push limit 12.
 
 PROGRESS.md and BLOCK_BUILDING_PLAN.md are dated notes: check counts and file names in them before you rely on them.
 

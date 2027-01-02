@@ -1,9 +1,14 @@
-# Docs: where to start (updated 2026-12-31)
+# Docs: where to start (updated 2027-01-01)
 
 Push limits of machines: `PL12` needs 12 or more, `PL12#` exactly 12, `PL13-30` a range, `PL9.12.15` a set, `PL9-10.13-15` several ranges (`17+`: a last part with no end).
 "Push limit 12" is a limit that was set, for the game or a search.
 
-**Where we stand (simulator only; nothing tested in the game)**
+**Newest work, 2027-01-01 (stopped for the day)**
+- [../speeds/README.md](../speeds/README.md): engines for fmdb's missing speeds at push limit 12: `1 in T` 147/147, `2 in T` 41/190, `3 in T` none (two fly at PL13).
+  6 blocks per cycle: [../speeds/IDEAS-6.md](../speeds/IDEAS-6.md). Next would be the full `2 in T` run.
+- The `catalog/` was updated from fmdb (develop, `8458db5`): 256 machines; `web/data.js` and `search/limits.tsv` were made anew.
+
+**Where we stand on the 5 b/s goal (simulator only; nothing tested in the game)**
 - Best real engine above 5 b/s: 5.333 b/s at **PL15**, 48 blocks (`engine_PL15_48` in `search/imported/`). Ours is `fm987_4in15` / `v2` at **PL16** (45 blocks, standalone `PL16.17.20.25.30`, 15 breaks).
 - Best lead: samnrad's / Pingu's backward chain `backward4` (`yours`), 5.333 b/s with **PL12-37** (all-slime, 3+1).
 - **2026-12-31 chain-starting engines, PL15/16 chain adaptation & `PL16` closed record** (in `From_Pingu/chain_starting_engines/`, with 35 round-trip verified `.litematic` files in `showcase/`):

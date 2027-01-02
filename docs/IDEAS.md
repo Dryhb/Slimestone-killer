@@ -1,6 +1,7 @@
 # All ideas, sorted (project halted 2026-12-28)
 
 Goal: a flyer faster than 5 b/s with a push limit under 16, best 12. **Best real engine above 5 b/s: 5.333 b/s at PL15** (`engine_PL15_48` in `search/imported/`, not ours). Ours: PL16 (`search/suite/fm987_4in15_4in15_pl16.layout`).
+Ideas for other speeds (not this goal): [../speeds/IDEAS-6.md](../speeds/IDEAS-6.md).
 Start with [README.md](README.md). Measurements: [CHAINS.md](CHAINS.md), [RING.md](RING.md). Where the Discord ideas came from: `DISCORD_IDEAS.md` (kept out of git).
 
 Words: one slot = 3 gt. 5.333 b/s = 4 moves and 1 rest in 5 slots (15 gt). A chain = equal layers in a row with open ends; an engine = both ends closed.

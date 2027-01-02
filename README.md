@@ -9,7 +9,7 @@ flies every result in a simulator.
 
 **The goal:** a machine faster than 5 blocks per second at push limit 12, the limit of the unmodded game.
 
-## Where it stands (project halted 2026-12-28)
+## Where it stands (speed goal halted 2026-12-28)
 
 | speed | lightest engine here (click to view it) | push limit (PL) |
 |---|---|---|
@@ -25,6 +25,9 @@ Push limits are written like this: `PL12` needs 12 or more, `PL12#` exactly 12, 
 (`17+` ends a list that has no end). A limit that is set, for the game or a search, is written "push limit 12".
 
 All results are from the simulator here, not from the game.
+
+**Since then** (2027-01-01): [speeds/](speeds/README.md) builds engines for the speeds the Flying Machine DB did not have (open problem 13), at push limit 12: all 147 of
+"1 block in T gt", 41 of 190 of "2 blocks in T gt". [diagonal/](diagonal/README.md) is about engines that fly in all three axes at once.
 
 ## Look at the machines
 
@@ -95,6 +98,9 @@ cargo test --release --manifest-path jsim/Cargo.toml --target-dir target
 | `catalog/` | known machines |
 | `search/`, `flyers/` | machines found here (`search/pingu/`: Pingu's, `search/imported/`: others') |
 | `web/` | the website |
+| `speeds/` | the search for missing speeds, with its own tools and local web page |
+| `diagonal/` | diagonal engines |
+| `scratch/` | the list of missing speeds (`missing_speeds.md`) |
 | `cases/`, `py/` | test cases and scripts |
 | `docs/` | notes, ideas and findings |
 | `From_Pingu/` | files as Pingu sent them (kept out of git) |
